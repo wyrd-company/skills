@@ -18,6 +18,7 @@ Decide first who needs the change.
 - **Build scripts.** `/etc/devcontainer/local/scripts.d/` is writable, and every executable in it runs, in sorted order, when the image is built. When this workspace needs something installed, you may install it now, but also add a script there that installs it, so a rebuild keeps it.
 - **Web access.** The ingress's Caddy proxies requests for `*.$HOSTNAME` to this devcontainer, and Caddy inside it routes them. A snippet in `/etc/caddy/conf.d/<name>.caddy` gives a user access to a dev server or similar. A watcher validates the whole configuration and reloads Caddy; an invalid snippet leaves the running configuration as it was, so check that the new route answers.
 - **Workflows.** Local Dagu workflows go in `/workflows/local/dags`, as `/workflows/local/AGENTS.md` describes.
+- **Reacting to releases.** To run something when a GitHub repository publishes a release or tag, add a watch, not a one-off poller: `/workflows/main/skills/release-watch/SKILL.md` covers the watch list, the handler DAG and the shared steps it can use.
 - **Secrets.** A secret only this workspace needs is added to OpenBao and bound to this workspace alone. Adding it takes access the container does not have: ask the operator, naming the path and what reads it.
 - **Fork overlays.** On a workspace that runs on forks, changes to the workspace repositories go in their overlays: see [A workspace on forks](#a-workspace-on-forks).
 
