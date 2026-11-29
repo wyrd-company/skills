@@ -112,7 +112,9 @@ For each pointer:
 - **Name what a claim is judged against.** When a soft claim in the Definition of Done refers to a standard, a pattern or an example, it is listed here.
 - **Record the gaps you know of.** "There is no design document for the sync path" or "the README section on this is out of date" saves the search and stops the executor trusting a stale page.
 
-Link, do not copy: pasted content goes stale and hides its source. Check that each path and link resolves before the task is dispatched. List only what you know is relevant. The executor still investigates, and a long list is as much work as no list.
+Link to sources. Pasted content goes stale and hides where it came from. Before dispatch, check that each path and link resolves from the executor's workspace and points to the version the task refers to. When the executor cannot open the original, link to an accessible export of that version and name its source. When no accessible export exists, record the access the executor needs as a prerequisite. List only what you know is relevant. The executor still investigates, and a long list is as much work as no list.
+
+In Artifact Impact, check that each existing artifact is present at the task's base. Point to the specification or design that defines the contract. Mark the artifacts the task will create.
 
 ## Metadata
 
