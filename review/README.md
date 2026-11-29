@@ -7,24 +7,24 @@ How much review the work gets scales with its risk. Triage sets a level, `low`, 
 | File | What it is for |
 |---|---|
 | [SKILL.md](SKILL.md) | Levels, the round from claim to handoff, findings and severity, results, merging |
+| [references/merge.md](references/merge.md) | Merge authority, gates and handoff |
 | [references/triage.md](references/triage.md) | Setting the level from the work's risk |
 | [references/code.md](references/code.md) | Reviewing code, tests, scripts, configuration and CI |
+| [references/code-evidence.md](references/code-evidence.md) | Judging tests, measurements and guard proofs |
 | [references/documents.md](references/documents.md) | Reviewing prose: documentation, designs, specifications and agent instructions |
+| [references/designs.md](references/designs.md) | Checking designs and specifications |
+| [references/user-docs.md](references/user-docs.md) | Checking product documentation and release notes |
+| [references/agent-instructions.md](references/agent-instructions.md) | Checking instructions for agents |
 | [references/lenses.md](references/lenses.md) | Running lenses at `high`, and their catalogue |
+| [references/visual.md](references/visual.md) | Running the Visual lens and checking disputed renders |
 | [references/task-audit.md](references/task-audit.md) | Reading a task's log and transcript for what the operator should still scrutinize |
 | [references/council.md](references/council.md) | Running a council |
 | [references/surfaces.md](references/surfaces.md) | Approval and findings rules common to every review surface |
-| [references/epic.md](references/epic.md) | The reviewer's part in an epic |
-| [references/merge.md](references/merge.md) | Merge authority, gates and handoff |
-| [references/code-evidence.md](references/code-evidence.md) | Judging tests, measurements and guard proofs |
-| [references/designs.md](references/designs.md) | Checking designs and specifications |
-| [references/user-docs.md](references/user-docs.md) | Checking product documentation and release notes |
-| [references/agent-instructions.md](references/agent-instructions.md) | Walking instructions for agents |
-| [references/visual.md](references/visual.md) | Running the Visual lens and checking disputed renders |
 | [references/surface-github.md](references/surface-github.md) | Checking and recording GitHub pull request reviews |
 | [references/surface-gitpr.md](references/surface-gitpr.md) | Checking and recording repository-local reviews |
 | [references/surface-security.md](references/surface-security.md) | Keeping the review of a security fix private until publication |
 | [references/surface-evidence.md](references/surface-evidence.md) | Checking an approved review without a pull request |
+| [references/epic.md](references/epic.md) | The reviewer's part in an epic |
 | [assets/review-handoff.md](assets/review-handoff.md) | The template for the review handoff |
 
 ## Sources
