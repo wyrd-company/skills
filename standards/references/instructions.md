@@ -18,6 +18,8 @@ Read this when writing or reviewing anything an agent follows: a skill, an overl
 - **Give the reason, not capitals.** A reason lets the agent apply the rule to a case you did not foresee. "MUST" and "NEVER" in capitals tell it only that you were worried.
 - **Give a default, not a menu.** Name one way, and the case that calls for another: "use X; when Y, use Z".
 - **End each step on a criterion the agent can check,** and make it exhaustive: "every changed model accounted for", not "produce a list of changes". A vague end invites the agent to stop early.
+- **Write the principle, not the incident.** A lesson from one piece of work names its versions, pages, commands and errors. The rule names the behaviour that would have prevented it, in words that reach the next case. Keep an incident's detail only as the example that makes the rule clear.
+- **Sharpen before you add.** Before adding a line, find the sentence that already covers the case and make it cover this one. A new line earns its place by changing what an agent does in a case nothing covers yet.
 - **Keep each rule in one place.** Link to the skill or reference that holds it, by name. Two copies of a rule drift apart.
 - **Leave to the environment what the environment says.** Scripts, configuration, the directory layout and `--help` are already true; a copy of them goes stale. Write what the agent cannot find by looking: the convention, the reason, the trap.
 - **Cut what changes nothing.** A sentence that asks for what the agent does anyway costs every reader and does nothing. Delete the whole sentence. When people disagree whether a sentence matters, run the instructions with and without it.
@@ -34,6 +36,7 @@ A skill is a folder: `SKILL.md`, the `references/` it reads when a case calls fo
   - **Covers** names topics, never the steps. An agent given the workflow in the description follows that summary and skips the skill.
   - **Not for** names the neighbouring skill that takes each nearby case.
 - **`SKILL.md` holds what every case needs.** What only some cases need goes in a reference, and the line that links to it says when to read it. A reference is linked from `SKILL.md` or from the reference that sends the agent there, one level deep, never through a chain.
+- **Give each file one job.** A file holds one topic for one kind of case, so each reader loads what applies and nothing else, and links to the file that holds any other rule. Length is a cost to weigh, not a limit: a long file read whole for its one case is fine. When readers of a file skip most of it, it holds more than one job; split it, and when a line serves another file's job, move it there.
 - **Keep a topic together.** Its definition, rules and exceptions sit under one heading, so reading one part brings the rest.
 - **`SKILL.md` stays under 500 lines.** Past that, attention thins over the excess: move what only some cases need into references.
 - **Script what agents keep rewriting.** When agents write the same code for a skill again and again, or a sequence breaks when done by hand, put a script in `scripts/` and have the skill run it through its interpreter: `bash scripts/x.sh`.
@@ -66,7 +69,8 @@ Each kind of instruction has its own home:
 | A rule or pointer for one workspace, needed only when its skill is used | The skill's overlay in `/skills/<skill>/` |
 | A rule or pointer for one project, needed only when its skill is used | The skill's overlay in `<project>/.skills/<skill>/` |
 | A rule the work is held to, shared by executor and reviewer | A standard in `standards` |
-| Something learned and not yet settled, or knowledge across repositories | Memory, as an observation |
+| A lesson learned while working, settled or not | Memory, as an observation; the Kaizen process vets it and adopts it in one of these homes |
+| Knowledge that spans repositories | A shared skill, or a standard in `standards` |
 | A rule a program can check | A check: a linter, a hook, a test |
 
 ## Briefs to delegates
