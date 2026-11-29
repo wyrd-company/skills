@@ -21,6 +21,8 @@ Other documents refer to it by that slug, under `relationships`, with the relati
 
 One design document is not YAML: a product's visual language is `DESIGN.md`, in its own format. [Interface](interface.md#the-visual-language) covers it.
 
+When you need a Refinery type's fields or relationships, read its schema in the [ontology repository](https://github.com/wyrd-company/refinery-ontology), where the type declares which relationship names and target types it accepts. Check the document against that source in an environment with access. Keep the private schema files there.
+
 ## Where it goes
 
 - **A component's documents** go in its repository, under `docs/<folder>/<slug>.yml`.
@@ -46,6 +48,8 @@ One design document is not YAML: a product's visual language is `DESIGN.md`, in 
 | A threat to the outcome | `risk` | `risks/` | `slug`, `title`, `description`, `categories`, `likelihood` and `impact` from 1 to 5, the response, `status` |
 | A word with one meaning here | `term` | `terms/` | `title`, `description` |
 | A product's visual language and its tokens | `DESIGN.md` | The repository root | Tokens in the front matter; sections in the order the [format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) sets |
+
+A spike document holds the evidence needed to understand each finding after the experiment's scratch files and branch are gone.
 
 ## Specification definitions
 
