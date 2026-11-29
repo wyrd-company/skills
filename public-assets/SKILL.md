@@ -24,10 +24,10 @@ Name the object for what it belongs to:
 aws --profile assets-wyrd-foo s3 cp ./login.png s3://assets-wyrd-foo/example-repo/pr-123/login.png
 ```
 
-A successful upload does not prove the reader can fetch the file. Fetch the public URL without credentials:
+After the upload command exits successfully, fetch the exact public URL without credentials. A request before the upload completes can cache a 404.
 
 ```sh
 curl -s -o /dev/null -w '%{http_code}\n' https://assets.wyrd.foo/example-repo/pr-123/login.png
 ```
 
-Link the URL only after this prints `200`. When it prints anything else, the file is not available to the reader. Put the content inline instead, such as the script and its output in the comment, and report that the link failed.
+Link the URL only after this prints `200`. If an early request left the URL serving `404` after a successful upload, upload under a fresh object path and check its public URL. If no public URL passes the check, put the content inline, such as the script and its output in the comment, and report the failed link.
