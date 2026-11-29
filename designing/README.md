@@ -9,10 +9,13 @@ It covers technical design (modules, interfaces, data and state), product design
 | [SKILL.md](SKILL.md) | The steps: frame, chart, write, hand over |
 | [references/framing.md](references/framing.md) | Framing an outcome with the operator |
 | [references/charting.md](references/charting.md) | Resolving the decisions, and decision tasks for large designs |
-| [references/documents.md](references/documents.md) | Which document a decision belongs in, where it goes, and how specification metadata and raw definitions sit together |
+| [references/documents.md](references/documents.md) | Choosing and placing design documents and recording decisions |
+| [references/specification-definitions.md](references/specification-definitions.md) | Where specifications and their raw definitions go |
+| [references/converging-drafts.md](references/converging-drafts.md) | Reconciling several drafts of one design document |
 | [references/technical.md](references/technical.md) | Designs that shape code |
 | [references/product.md](references/product.md) | Designs that shape what users get |
-| [references/interface.md](references/interface.md) | Designs that shape an interface, alternatives for a judge to choose from, and `DESIGN.md` |
+| [references/interface.md](references/interface.md) | Designs that shape an interface and its visual language |
+| [references/prototypes.md](references/prototypes.md) | Rendering and comparing interface alternatives for a judge |
 | [references/excalidash-mood-boards.md](references/excalidash-mood-boards.md) | Create mood boards and collect operator diagrams with the ExcaliDash REST API |
 | [scripts/excalidash-board.py](scripts/excalidash-board.py) | List, read, publish, and add images using a key from OpenBao |
 
