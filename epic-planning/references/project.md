@@ -48,14 +48,12 @@ kanban-md create "$TITLE" --dir "$BOARD" --parent "$EPIC" --depends-on "$IDS" --
 
 - Each task leaves the epic's branch in a valid state: checks pass and nothing is half-wired.
 - Put the riskiest and least certain tasks early, so the plan fails fast if it is going to.
-- Where parallel tasks share a contract (an API, a schema, a file format), make defining the contract its own task, and make the tasks on either side depend on it.
+- Where parallel tasks share a contract (an API, a schema, a file format), make defining the contract its own task, and make the tasks on either side depend on it. When tests bind a specification to the current code, put the intended change in the design and assign the specification edit to the task that changes the code it describes.
 - Run in sequence what changes shared state: migrations, shared configuration, renames across the codebase.
 
 ### Phase: Checkpoints
 
 Add a checkpoint where several branches of the graph come together: a task whose definition of done is that the combined work runs end to end on the epic's branch. Problems between tasks are found there, not at the end.
-
-Look for the earliest point where a user could accept part of the work, such as a prototype or the first end-to-end slice, and make acceptance a goal of that task. See [user-acceptance-testing](../../executing/references/user-acceptance-testing.md).
 
 ### Phase: Epic task
 
