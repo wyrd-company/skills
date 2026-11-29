@@ -7,7 +7,7 @@ You run the council: you form it, brief it, combine what it returns, and hold th
 ## Form it
 
 - **Members:** the number the task's `council` sets, three when it gives none. One strong model from each provider, at high effort, unless the task or the operator names the members.
-- **Resolve them** with `orchestrator_capabilities`, and start each with `delegate_task`, in parallel. If a named member or a third provider is not available, say so to whoever dispatched you. Do not substitute.
+- **Resolve them** with `orchestrator_capabilities` in the environment that will run them. Start each with `delegate_task`, in parallel. If a required member cannot run, tell the dispatcher. The dispatcher asks the operator to rule on the council membership before it changes.
 - **Read-only.** Members review and report. They do not comment on the surface, change the work, or write to the task.
 
 Give each member the surface and its head, the contract, the level and the [skill](../SKILL.md) to review with, and ask for findings with severity, a verdict, and a score out of 10 when the task asks for scores. Do not give them each other's results.
