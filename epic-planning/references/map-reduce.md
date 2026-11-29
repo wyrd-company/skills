@@ -18,15 +18,15 @@ Split the work into independent chunks, work them in parallel with uniform mappe
 
 ### When to use
 
-- Large analysis that partitions cleanly: an audit across modules, processing many documents.
+- A large analysis can run in parallel across independent inputs, such as code modules or groups of documents.
 - Many changes of the same kind across a codebase.
 - Chunks are mostly independent, and a reducer can resolve what crosses them.
 
 ### When NOT to use
 
-- The work does not partition cleanly: a [Swarm](swarm.md) or a [Project](project.md).
-- Chunks depend on each other in sequence: a [Chain](chain.md).
-- Competing approaches to the same problem: an [Arena](arena.md).
+- Use an [Arena](arena.md) to compare competing approaches to one problem.
+- Use a [Chain](chain.md) when chunks have to run in dependency order.
+- Use a [Swarm](swarm.md) or a [Project](project.md) when the work resists a clean split.
 
 ## Planning
 
@@ -36,7 +36,7 @@ Split the work into independent chunks, work them in parallel with uniform mappe
 
 ### Phase: Split
 
-Choose how to divide the work.
+Choose how to split the epic's target, such as a codebase or a collection of documents.
 
 - `by-module`: the modules to be changed or created, one chunk each.
 - `by-deliverable`: the distinct deliverables of the epic, one chunk each.
@@ -47,7 +47,7 @@ Assign one mapper to each chunk.
 
 ### Phase: Batches
 
-Give each reducer the outputs of up to seven mappers. For a larger split, group the chunks into batches. Give each batch its own reducer and put another reducer above them to reconcile the batch results. Add more levels of reducers as needed.
+Give each reducer the outputs of up to seven mappers. For a larger split, group the chunks into batches. Give each batch its own reducer and put another reducer above the batch reducers to reconcile their results. Add more levels of reducers as needed.
 
 A later generation may split again and run another map-reduce on the result.
 
