@@ -51,4 +51,4 @@ Every drone's task merges into the epic branch on its own, through the queue in 
 | No open task under the epic, and no drone running | The swarm has stopped: go to [acceptance](acceptance.md), which checks whether the goal is met |
 | Drones undoing or duplicating each other's work | Escalate: the ruling redraws the boundaries |
 | Tasks being written faster than they close, or the same task written twice | Escalate: the swarm is not converging |
-| A race's end condition met | Stop the race, as below |
+| A race's end condition met | Stop the race as [Swarm races](swarm-races.md) describes |
