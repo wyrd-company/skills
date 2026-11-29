@@ -20,7 +20,9 @@ Point each flag at the log entry, commit or moment in the transcript it is about
 
 ## Deliver it
 
-On the issue, when there is one, as a comment that does not mention the task or the board:
+Always include the audit under **Task audit** in the round's handoff on the task. If an audit flag also identifies a defect in the work, report the defect on the review surface with its severity.
+
+When there is an issue, also post the audit there unless the task or dispatch excludes issue comments. Use this format and leave out any mention of the task or the board.
 
 ```markdown
 ## Task Audit
@@ -30,5 +32,3 @@ On the issue, when there is one, as a comment that does not mention the task or 
 ---
 Audited by <model>
 ```
-
-Always in the round's handoff on the task, under **Task audit**. An audit flag that is also a defect in the work is a finding too: report it on the surface with its severity.
