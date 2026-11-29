@@ -8,15 +8,15 @@ Lenses are the most expensive part of a review, so they are reserved for `high`,
 
 1. **Finish your own read first,** so you know where the work is weak and which questions matter.
 2. **Choose two to four lenses** from the catalogue below, for the work's kind and what triage found. Fewer, well-chosen lenses beat all of them.
-3. **Delegate each one** in parallel, read-only. A mid-tier model is usually enough for one narrow question; choose from [models.yml](~/models.yml). Give it only the surface, the contract, and its question, not your findings: a lens that is told what you found confirms it.
+3. **Delegate each one** in parallel, read-only. A mid-tier model is usually enough for one narrow question. Choose from [models.yml](~/models.yml). Give it only the surface, its question, and the contract with any agreed trust boundary. Withhold your findings so the lens can form its own judgment.
 
    ```text
    You are reviewing <surface> at <head>, read-only, for one question: <the lens's question>.
-   The contract it must meet: <task, issue, standard>.
+   The contract it must meet: <task, issue, standard, and any agreed trust boundary>.
    Report each problem with its location, why it matters, and a severity: P0, P1, P2, P3, or Q for a question. Report nothing outside your question. If you find no problem, say so.
    ```
 
-4. **Treat what comes back as leads.** Verify each one yourself before it becomes a finding, merge duplicates, and drop what you cannot confirm or what is outside the contract.
+4. **Treat what comes back as leads.** Verify each one yourself before it becomes a finding, merge duplicates, and drop what you cannot confirm or what is outside the contract. Check the original evidence and recorded decisions before rating a lead.
 5. **Record each lens in the handoff,** with what it found. A lens that failed or returned nothing is `not run`, not "no findings". Retry it once.
 
 ## Catalogue
@@ -36,8 +36,6 @@ Lenses are the most expensive part of a review, so they are reserved for `high`,
 | False compromise | Designs | Where does it accept a trade-off as unavoidable that is not? What would the alternative cost? |
 | Zoom out | Any | Does this solve the problem the issue states, at the right altitude, or a nearby problem? |
 | Economy | Documents, instructions | What can be removed without the reader losing anything they need? |
-| Visual | Interfaces | Shot by shot, how far is the render from its reference, on each dimension of the rubric, and what are the largest gaps? |
-
-The Visual lens sees the rendered result and nothing else: the shots the [interface standard](../../standards/references/interface.md#proving-it) describes, each beside its reference, and the rubric with its bar. It gets no code, no task history and no one's opinion of the work, including who built it. Run at least two, one from a provider other than the builder's, and take the median score per dimension. When two scores differ widely, run a third.
+| [Visual](visual.md) | Interfaces | Shot by shot, how far is the render from its reference, on each dimension of the rubric, and what are the largest gaps? |
 
 When a review needs a question this catalogue does not have, write it, and record the lens and what it found as an observation in memory tagged `review` and `lenses`.
