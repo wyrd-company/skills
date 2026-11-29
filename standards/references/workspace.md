@@ -37,6 +37,7 @@ A workspace may run on its own forks of the workspace repositories: `workspace-a
 
 - **Project folder:** `toha apply project <folder>` in `/workspace`. It checks out the project's `memory` and `tasks`, and registers the folder as a T3 Code project named `$WORKSPACE_NAME <folder>`, such as `Toolchain apps`. Then give that T3 project an icon that fits it: a Lucide icon, or an emoji or a monogram when no Lucide icon fits. Set it with the T3 tool `t3_project_update` (`projectIcon`).
 - **Repo folder:** `toha apply repo <repo>` in a project folder. It makes a bare clone, a `main` worktree (`fork` for a fork) and `worktrees/`, and registers the repo folder as a T3 Code project named for the repository. When `main` ships an icon, the template records it as `iconPath` in the repo folder's `t3.json`, and T3 Code shows it. When it does not, give the T3 project an icon as for a project folder.
+- **Additional worktrees:** When adding a worktree from the bare repository, pass an absolute checkout path under the repo folder's `worktrees/`. A relative path can put the checkout in Git's administrative directory. From the checkout, run `git rev-parse --git-common-dir` and confirm it names the intended bare repository. Before pushing a task branch, check that the push updates the intended remote branch.
 
 Both templates call `ensure-t3-project`, which registers a folder only when no T3 project has it yet. Run it to repair a folder made before the templates did this; its options are in the header of `/usr/local/bin/ensure-t3-project`. A T3 project belongs to the project folder or the repo folder, never to a worktree inside one.
 
@@ -95,8 +96,6 @@ Layers override each other. A value in `~/.codex/config.toml` overrides the defa
 Secrets are in OpenBao, and only there. The container reads them through the Wyrwood socket with `bao`. A secret never goes in a file, an environment file, generated configuration or source control. When an application needs a credential, have it fetch the credential from `bao` when it uses it, preferably through its own credential or header helper. The only exception is an application that has no way at all to take a secret from OpenBao, and it needs the operator's agreement.
 
 ## Check a branch apart from applying it
-
-Applying configuration and checking a branch are different things.
 
 - **Applying:** `ansible-sync` uses the source and ref set in `/etc/ansible-setup/settings`. A remote source is fetched into its managed checkout; a local absolute path is used as it is. The playbook then runs `chezmoi update --init`, which pulls the configured dotfiles repository before applying it. Neither picks up a worktree you are editing. Know which sources are configured, and which revisions were actually applied.
 - **Applying one file:** `chezmoi apply <target>` applies one `vscode`-owned file from its source directory, without pulling.
