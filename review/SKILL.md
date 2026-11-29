@@ -34,7 +34,7 @@ The task's `risk` sets the lowest level. Raise it when the review shows more ris
 
    Put your full thread id in the entry: the claim is released at the end of the round, and the entry is what points the next round, and the task audit, at your transcript. The round number is one more than the last result entry, `REVIEW ROUND <n>: <result>`, or 1 when there is none. The `STARTED` and `TRIAGE` entries do not count.
 
-2. **Check the surface before reading it.** Confirm it is [one you may review on](references/surfaces.md#which-surface). For work headed for integration, check the repository, target branch, task branch head and base. Pin the subject using the procedure for the surface. If a check fails, reject the surface and stop.
+2. **Check the surface before reading it.** Confirm it is [one you may review on](references/surfaces.md#which-surface). For work headed for integration, check the repository, target branch, task branch head and base. A review of a surface that will never merge is wasted. Pin the subject using the procedure for the surface. If a check fails, reject the surface and stop.
    - [GitHub pull request](references/surface-github.md) when reviewing a pull request.
    - [Repository-local review](references/surface-gitpr.md) when the review uses `gitpr`.
    - [Security fix](references/surface-security.md) when the fix uses a private advisory.
@@ -46,7 +46,7 @@ The task's `risk` sets the lowest level. Raise it when the review shows more ris
    - [documents](references/documents.md): documentation, designs, specifications, and instructions written for agents, such as skills, prompts and `AGENTS.md`.
    - [Designs and specifications](references/designs.md) when reviewing a design, specification or spike.
    - [User documentation](references/user-docs.md) when reviewing product documentation.
-   - [Agent instructions](references/agent-instructions.md) when reviewing skills, prompts, briefs or `AGENTS.md` files.
+   - [Agent instructions](references/agent-instructions.md) when reviewing skills, prompts, briefs or AGENTS.md files.
    - [Visual review](references/visual.md) when running a Visual lens.
 
    Round 1 reads the whole change. Later rounds at `low` and `normal` read what changed since the last round, and at `high` the whole change again. Read more when that change reaches into code you approved. A round after a rebase expected is the exception at every level: it checks what the rebase changed, as below.
@@ -121,7 +121,7 @@ kanban-md edit "$TASK_ID" --dir "$BOARD_DIR" --claim "$THREAD" --timestamp --app
 kanban-md edit "$TASK_ID" --dir "$BOARD_DIR" --release
 ```
 
-Check that the result is in the log before releasing the claim. After release, confirm that the result is still recorded, the task is in `review`, and the claim is clear.
+Check that the result is in the log before releasing the claim. A task left claimed by its reviewer cannot be picked up by anyone else. After release, confirm that the result is still recorded and the claim is clear. Verify the task is `done` if you merged and in `review` otherwise.
 
 Notify whoever dispatched the review. In an epic, the release wakes the next pass.
 
