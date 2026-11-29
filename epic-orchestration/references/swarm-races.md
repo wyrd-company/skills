@@ -1,6 +1,6 @@
 # Swarm races
 
-Read this when the Swarm pass handles a race.
+Read this when a Swarm pass handles a race.
 
 Arms of a race run the same task. Each delivers on its own branch.
 
