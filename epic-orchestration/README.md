@@ -8,10 +8,14 @@ This skill runs an epic from handoff through acceptance and cleanup. It covers t
 | [Start](references/start.md) | Claim, branches, pull requests, schedule and first dispatches |
 | [Dispatch](references/dispatch.md) and [Parallel siblings](references/parallel-siblings.md) | Dispatch preflight, prompts, model selection and integration between siblings |
 | [Review and merge](references/review-and-merge.md) | Review eligibility, checks, merge order and authority |
-| [Decide](references/decide.md) and [Recovery](references/recovery.md) | Rulings, stalled work and deferred findings |
+| [Decide](references/decide.md) | How to make and record a ruling |
+| [Recovery](references/recovery.md) | Blocked work, stale claims and incomplete handoffs |
+| [Deferred findings](references/deferred-findings.md) | How to resolve a finding a reviewer deferred |
 | [Acceptance](references/acceptance.md), [Finalize](references/finalize.md) and [Archive the board](references/archive-board.md) | Epic acceptance and closure |
 | [Devcontainer](references/devcontainer.md) and [event examples](assets/events/) | The shared event path and example configuration |
 | [Arena](references/arena.md), [Chain](references/chain.md), [Map-Reduce](references/map-reduce.md), [Project](references/project.md) and [Swarm](references/swarm.md) | How each pattern changes a pass |
+| [Arena judging](references/arena-judging.md) | Grading candidates and combining verdicts |
+| [Swarm races](references/swarm-races.md) | Choosing the winner and closing the losing arms |
 
 ## Sources
 
