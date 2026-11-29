@@ -7,6 +7,7 @@ The workspace installs the CLI and its OpenBao-backed wrapper through `workspace
 | File | What it is for |
 |---|---|
 | [SKILL.md](SKILL.md) | When to use a sandbox, the safe defaults, running, hosting, evidence and cleanup |
+| [references/proof-inputs.md](references/proof-inputs.md) | Preparing a Git checkout or tool installation the proof needs |
 
 ## Sources
 
