@@ -65,11 +65,11 @@ Read only what the step at hand needs.
 
 **The epic's pattern.** Read the one the epic task's **Pattern** section names, on every pass. It holds only what the pattern changes about the steps below, under these headings and in this order, leaving out the steps it does not change: How it moves, At Start, Dispatching, Review and merge, On each pass, Findings, Acceptance. After them come any sections only that pattern needs. For everything a pattern reference does not mention, follow the step's own reference.
 
-- [Arena](references/arena.md): when several gladiators build competing candidates to one brief, and when you are asked to judge them. It covers keeping the candidates independent, running the judging by council, operators or a single judge, and dispatching the synthesis.
+- [Arena](references/arena.md) — on each pass with competing candidates. It covers keeping candidates independent, starting the judging, and dispatching the synthesis.
 - [Chain](references/chain.md): when the epic advances one link at a time. Each link writes the next, so it covers dispatching the next link once the last has merged, and when the chain is done or should stop.
 - [Map-Reduce](references/map-reduce.md): when uniform workers take independent chunks and reducers combine them. It covers dispatching each reducer once its batch has merged, keeping the long merge queue moving, and dropping a chunk that cannot be delivered.
 - [Project](references/project.md): when the epic is a dependency graph of tasks. It covers dispatching what the graph makes ready, the order of the merges, and re-planning when the graph stops matching the work.
-- [Swarm](references/swarm.md): when drones decide the next steps among themselves. It covers keeping N drones running on what is ready, leaders that work their team in rounds, races, and deciding when the swarm has stopped.
+- [Swarm](references/swarm.md) — on each pass with drones that decide their next steps. It covers dispatch, leader rounds, and how to tell when the swarm has stopped.
 
 **The step at hand.**
 
@@ -77,7 +77,10 @@ Read only what the step at hand needs.
 - [Dispatch](references/dispatch.md): when a task is ready for its next agent to implement, remediate, review or accept it. It covers preflight, the prompt and the model.
 - [Parallel siblings](references/parallel-siblings.md): when dispatching children that share a base or an integration seam.
 - [Review and merge](references/review-and-merge.md): when a child has been released for review, a review is waiting its turn, or a merge has landed in the epic branch. It keeps the branch to one review at a time, in an order the record holds.
-- [Recovery](references/recovery.md): when the work has stopped moving by itself: a task is blocked, a session died or left its claim, a handoff looks incomplete, or a reviewer deferred a finding. It says what to check, what to repair and what to escalate.
+- [Recovery](references/recovery.md) — when a task is blocked, a session has stopped or left its claim, or a handoff looks incomplete.
+- [Deferred findings](references/deferred-findings.md) — when a reviewer deferred a finding and the epic needs a ruling on what to do with it.
+- [Arena judging](references/arena-judging.md) — when you are asked to judge arena candidates or combine the verdicts.
+- [Swarm races](references/swarm-races.md) — when a Swarm pass handles a race, selects its winner, or closes the losing arms.
 - [Acceptance](references/acceptance.md): when every child needed before merge has landed and no executor is active, or an acceptance task has closed. It takes the epic to pull requests ready for the default branch.
 - [Finalize](references/finalize.md): when the epic pull requests have merged into the default branch, or acceptance has passed for an epic without them. It closes the epic down and archives its board.
 - [Archive the board](references/archive-board.md): when closing a finished epic or setting up or debugging archive storage.
