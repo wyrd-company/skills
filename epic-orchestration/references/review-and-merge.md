@@ -1,13 +1,15 @@
 # Review and merge
 
-Read this when a child has been released for review, a review is waiting its turn, or a merge has landed in the epic branch. It keeps the epic branch to one review at a time, in an order the record holds.
+Read this when a child has been released for review, a review is waiting its turn, or a merge has landed in the branch the children target.
 
-Every child gets its own independent review, as in [executing](../../executing/SKILL.md). You dispatch it, in turn, never the executor: an executor of an epic's child releases its task for review and stops.
+Every child gets its own independent review, as in [executing](../../executing/SKILL.md). The executor completes the checks it owns, records any outstanding CI in the handoff, releases the task for review and stops. The pass dispatches the review in turn.
+
+Before dispatching a review, the pass verifies that required CI has passed at the live pull request head. Send CI failures to the executor for remediation. Before merging, the actor merging verifies that both the approval and the required CI apply to the live head and that the checks have passed.
 
 The merge goes to the reviewer only when the epic task's **Authority** section delegates merging into the branch the children target. Then the acceptance is the authorization, and the reviewer merges at the moment it accepts, when every precondition holds at once, and adds the merge to **What landed** on the epic pull request, when there is one. Without that authority, the reviewer accepts without merging and hands off. Notify the operator that the merge is theirs: they merge, and close the task, and the merge wakes the next pass. When the children target the default branch, this is a merge into the default branch, and needs authority for that.
 
-- **One review in flight per epic branch,** including remediation rounds. Queue the next until the previous one has merged.
-- **The merge queue lives in the epic task's log.** After each merge, log the new head and the remaining order. A reviewer reads it, and starts its final checks only once the merge ahead of it has landed.
+- **One active reviewer per target branch.** During remediation or a logged hold, let the next eligible child use the slot. Requeue a task when it is released again or its hold clears, using the pattern's queue order.
+- **The merge queue lives in the epic task's log.** After each merge, log the new head and remaining order. When a child reaches the front of the queue, compare its live diff with intervening merges. If it needs a rebase or needs to wire a sibling's changes, send it back to the executor with the current base and the changes to integrate. A reviewer reads the queue and starts final checks once any merge ordered ahead of it has landed.
 - **Ordering is yours to prevent.** If X must not merge before Y, do not dispatch X's review. If you miss it, the reviewer approves the change and rejects the review as "rebase expected", so the next round only checks the rebase.
 - **Check after each merge:** the head of the branch the children target, that nothing is unpushed, and, when there is an epic pull request, that **What landed** was updated.
 
