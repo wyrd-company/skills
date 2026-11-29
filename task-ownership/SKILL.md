@@ -66,6 +66,21 @@ kanban-md handoff "$TASK_ID" --dir "$BOARD_DIR" --timestamp --claim "$THREAD" --
 
 Check that the note is recorded, the task is in `review` and the claim is clear.
 
+## Pass a task to a named holder
+
+Use the same [`handoff --release` command and checks](#hand-off-for-a-review-round) as for a review round. In the note, name the next holder by full thread id and say where to resume. The task waits unclaimed in `review`, outside the `todo` queue.
+
+The named receiver reads the note and claims the task by id.
+
+```bash
+kanban-md edit "$TASK_ID" --dir "$BOARD_DIR" --claim "$THREAD"
+kanban-md show "$TASK_ID" --dir "$BOARD_DIR"
+```
+
+Continue only when `Claimed by` names your thread. If another thread holds the claim, leave it in place and escalate.
+
+`edit --release` leaves the task in its current column, where other agents can pick it up. Kanban-md refuses `edit --release --claim`. Without `--status`, `pick` searches all non-terminal columns, including `review`. Use `--status todo` when picking from the `todo` queue.
+
 ## Receive review
 
 ```bash
