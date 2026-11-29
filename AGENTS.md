@@ -1,6 +1,6 @@
 # Skills
 
-Each top-level folder is a skill. Skills are written to the [instructions standard](standards/references/instructions.md), which says how a skill is laid out and worded, and reviewed by the [checks for instructions](review/references/documents.md#instructions-for-agents).
+Each top-level folder is a skill. Skills are written to the [instructions standard](standards/references/instructions.md), which says how a skill is laid out and worded, and reviewed by the [checks for instructions](review/references/agent-instructions.md#instructions-for-agents).
 
 ## Design documents
 
