@@ -10,7 +10,7 @@ Read the record yourself, not a summary of it: the status, the claim, the blocke
 
 Confirm that any handoff before this one is complete and that the previous agent has stopped.
 
-Before dispatching a review or recheck, confirm that the task is in `review` with its claim released and that the latest handoff names the live head on the review surface. Verify that required CI has passed at that head. Ask the reviewer to recheck the task state and head at entry and return a stale dispatch to the pass. Use [Review and merge](review-and-merge.md) to order ready reviews.
+Before dispatching a review or recheck, confirm that the task is in `review` with its claim released and that the latest handoff names the live head on the review surface. Ask the reviewer to recheck the task state and head at entry and return a stale dispatch to the pass. Apply the CI gate and queue rules in [Review and merge](review-and-merge.md).
 
 ## The prompt
 
