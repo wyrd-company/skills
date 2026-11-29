@@ -4,7 +4,9 @@ Read this when the design shapes code: modules, interfaces, data structures and 
 
 ## Ground it first
 
-Know every part of the system the new code touches before you shape it: trace how it works today, not only which files it lives in. When the design moves ownership or layering, find out why the current shape is the way it is, so that reason becomes a constraint instead of a guess. Only work with no surrounding system skips this.
+Trace every part of the system the new code touches at the version or deployment the design depends on. For each state the design relies on, follow it from the authoritative read or write through the transformations that expose it. Name the operation that proves each precondition. When the design moves ownership or layering, find why it was put there so you can carry its constraints forward. Work with no surrounding system skips this trace.
+
+If a guarantee depends on evidence a system cannot provide, record the missing evidence and settle the guarantee before accepting the design.
 
 When the operator can clarify system boundaries, data flow, or state with a sketch, use the [ExcaliDash diagram workflow](excalidash-mood-boards.md#collect-a-diagram-from-the-operator) to collect it and check it against the system. To walk the operator through a proposed system shape, [publish an editable diagram](excalidash-mood-boards.md#publish-a-board-for-the-operator).
 
