@@ -20,9 +20,9 @@ Before ruling to remove or narrow a capability, check what the code supports at 
 
 ## Return the ruling
 
-Return each ruling to the pass that asked. The pass holds the epic task and logs it there: you do not write to the epic task, or to any task someone else holds. Unclaimed children a ruling adds or changes are yours to write.
+Return each ruling to the pass that asked. The pass holds the epic task and logs the ruling there. Write the unclaimed child tasks the ruling adds or changes when you have authority to edit them. When a child edit requires a claim you cannot take, give the pass the entry to log with the ruling and relay to the child's next authorized holder.
 
-Make the ruling stand alone, so a reviewer can check the authority from the log without your conversation, and the next pass can act on it. Say what the pass should do next.
+Make the ruling stand alone so a reviewer can check its authority from the log and the next pass can act on it. Name the next step and give each follow-up an owner and an observable completion check. The pass records each follow-up as open until it verifies that check against the live target.
 
 ## Bring in the operator
 
