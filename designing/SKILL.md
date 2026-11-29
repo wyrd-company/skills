@@ -24,7 +24,6 @@ Size the work, not the order. A small change may need only a frame the operator 
 - **One source of truth.** Each decision lives in one document, and the others link to it. A design that contradicts a document already in the repository changes that document in the same work, or it is wrong.
 - **Redesign, do not bolt on.** When a new requirement meets an existing design, ask what you would build had it been there from the start, and change every document that answer touches.
 - **Label what is not proven.** An assumption written as fact becomes a requirement nobody chose. Record it as an assumption, with what would prove it.
-- **Design is not planning.** Phases, sequencing and task lists belong to planning and the board, not to design documents.
 
 ## What to read
 
