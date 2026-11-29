@@ -8,6 +8,7 @@
 - Submitted review: {GitHub review URL}  <!-- GitHub reviews only, in the dispatcher handoff and task log -->
 - Reviewed head: {sha}
 - Base head: {sha, which any approval was made against}
+- Required checks at the reviewed head: {passed | list outstanding checks | not applicable}
 - Findings: {P0 n, P1 n, P2 n, P3 n, Q n}, {the top concern}
 - Previous round
   - {Finding}: {fixed | still open | rejection accepted | deferral accepted | answered}, {what you checked}
