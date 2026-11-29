@@ -2,8 +2,6 @@
 
 Read this when the Swarm pass handles a race.
 
-## Races
-
 Arms of a race run the same task. Each delivers on its own branch.
 
 - **`first pass`:** arms release for review as they finish. The first one accepted merges. Then stop the other arms' sessions, archive their tasks with the reason, and delete their branches.

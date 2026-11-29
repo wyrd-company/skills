@@ -1,8 +1,6 @@
 # Arena judging
 
-## Judging
-
-Read this when you have been asked to judge an arena.
+Read this when you have been asked to judge an arena or combine its verdicts.
 
 - **Grade every candidate,** end to end, against each criterion of the rubric in the epic task's **Pattern** section. Cite the evidence for each grade. Do not stop at the first candidate that passes: the comparison is the point.
 - **Judge the work, not who made it.** Read the candidates through their pull requests. Do not read the gladiators' tasks, or another judge's verdict.
