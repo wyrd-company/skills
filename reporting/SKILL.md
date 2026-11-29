@@ -42,8 +42,8 @@ Read the reference for the case in front of you:
 
 - **A short explanation in the thread:** [Text figures](references/text-figures.md) covers the inline forms and the diff variants.
 - **Explaining code or a system:** [Walkthroughs](references/walkthroughs.md) covers tracing one path through real code.
-- **Explaining an existing change, such as a pull request or a diff**. [Changes](references/changes.md) covers grouping by purpose, reading order, and before-and-after.
-- **Proposing a change**. [Change proposals](references/change-proposals.md) covers how to describe each candidate and state how strongly you recommend it.
+- **Explaining an existing change, such as a pull request or a diff:** Read [Changes](references/changes.md) for grouping by purpose, reading order, and before-and-after.
+- **Proposing a change:** Read [Change proposals](references/change-proposals.md) for how to describe each candidate and state how strongly you recommend it.
 - **A report or brief for someone outside the work:** [Briefs](references/briefs.md) covers the structure of a brief and what a manager needs from it.
 - **A diagram that has to stand on its own:** [Diagrams](references/diagrams.md) covers choosing the type and keeping it legible.
 - **An interactive page:** [Interactive pages](references/interactive.md) covers when interactivity earns its place and how to build the page.
