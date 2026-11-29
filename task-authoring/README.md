@@ -6,7 +6,8 @@ The skill sets the boundary between an issue, a task and a pull request, and whe
 
 | File | What it is for |
 |---|---|
-| [SKILL.md](SKILL.md) | The issue, task and pull request boundary, the contract, size, Definition of Done, context and metadata |
+| [SKILL.md](SKILL.md) | When work needs an issue, a task or a pull request |
+| [references/write-a-task.md](references/write-a-task.md) | Board search, contract, size, Definition of Done, context and metadata |
 | [assets/template.md](assets/template.md) | The template a task is written from |
 
 ## Sources
