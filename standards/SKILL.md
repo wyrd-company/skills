@@ -11,13 +11,16 @@ Read the standard for the work at hand:
 - [Documentation](references/documentation.md): how design documents are written: vision, specifications, technical designs, decision records and the other design documents.
 - [User documentation](references/user-documentation.md): documentation for users of a product and developers who build on it: audiences, tutorials, how-to guides, reference and explanation, generated reference, published links and interface captures.
 - [Instructions for agents](references/instructions.md): how skills, `AGENTS.md` files and briefs to delegates are written, and which home each kind of instruction belongs in.
-- [Interface](references/interface.md): how an interface a person uses is built: usability, accessibility, states, layout, colour, type, motion, copy, and terminal output.
+- [Interface](references/interface.md) covers building and reviewing graphical interfaces, including usability, accessibility, states, layout, colour, type, motion, copy and rendered proof.
+- [Terminal](references/terminal.md) covers building and reviewing command-line tools and terminal interfaces, including help, output, exit codes, prompts and keyboard controls.
 - [Stack](references/stack.md): what a website or a web application is built with, and the template it starts from.
 - [Application configuration](references/configuration.md): how published applications load, name, validate and document runtime configuration: files, environment variables, CLI flags, precedence and secret retrieval.
-- [Dependencies](references/dependencies.md): build-versus-adopt decisions, vetting, vendoring and forking, pinning dependencies, runtimes, container images and CI actions, supply-chain security, updating, reviewing and pruning.
+- [Dependencies](references/dependencies.md) covers choosing, vetting, vendoring, forking, pinning, updating, reviewing and pruning dependencies and infrastructure software.
+- [Dependency security](references/dependency-security.md) covers configuring and reviewing release cooldowns, install-script policy, vulnerability and license audits, and their enforcement.
 - [Maturity](references/maturity.md): how much ceremony a change needs at the repository's stage: decision records, migrations, hardening, and the depth of tests and review.
 - [Repository](references/repository.md): what every repository holds, and the templates it starts from: its README, `AGENTS.md`, `CONTRIBUTING.md`, license, automation with Task and Lefthook, configuration and layout, and how a fork is treated.
-- [Workspace](references/workspace.md): making project and repo folders and their T3 Code projects, fitting one workspace to its needs, keeping a workspace that runs on forks in step with upstream, where configuration shared by every workspace belongs, how it is applied, and how a change to it is made to last.
+- [Workspace](references/workspace.md) covers provisioning and configuring the workspace environment, including local extensions, workspaces on forks, where configuration belongs and how it is applied.
+- [Project setup](references/project-setup.md) covers scaffolding project and repository folders, registering T3 Code projects, placing worktrees and discovering and rebuilding skill overlays.
 
 When instructions conflict, apply them in this order: the repository's own `AGENTS.md` and docs, then its project's skill overlays, then the workspace's skill overlays, then the base skill or standard. Apply each overlay rule within the workspace or project it names.
 
