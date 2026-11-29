@@ -29,7 +29,7 @@ Prefer `boat run` when one command proves the claim. It creates a sandbox, copie
 boat run --no-env --type small --timeout 900 --push . ./install.sh
 ```
 
-`--push` copies files Git tracks or does not ignore, including uncommitted changes, without Git metadata. To prove a commit, run from a clean worktree checked out at that commit and record its SHA with the result. When the check needs Git metadata or a tool installed during setup, follow [Preparing proof inputs](references/proof-inputs.md).
+`boat run --push` and `boat push` copy files Git tracks or does not ignore, including uncommitted changes, without Git metadata. To prove a commit, run from a clean worktree checked out at that commit and record its SHA with the result. When the check needs Git metadata or a tool installed during setup, follow [Preparing proof inputs](references/proof-inputs.md).
 
 ## Several steps: `boat new`
 
@@ -41,8 +41,8 @@ boat new --no-env --type small --no-snapshots --ttl 3600 --name <task-or-branch>
 
 - **Use the sandbox's id everywhere.** Take it from the `created` line of the JSON output and pass it to every later command. Your shell does not keep state between tool calls, so `current` and `BOAT_CURRENT_ID` do not reach the next call.
 - **The wrapper records the sandbox in your thread's [ledger](../ledger/SKILL.md)** as `boat:sandbox/<id>`. Check `ledger list`; when it warns that it could not, record it yourself. When the work has a task, log the id there too.
-- **Get the work on it:** `boat push <id> <dir>`.
-- **Run commands.** Put options before the sandbox id in `boat exec --timeout <secs> <id> <command>`. Arguments after the command go to the command. The default timeout is 30 seconds. For a long run, start it with `--detach`, omit `--timeout`, and record the returned PID. Run `boat exec --attach <pid> <id>` for the command's output and exit code. When a foreground run streams with `--json`, read one event per line and use the `exit` event for the result. Use `boat ssh -t <id> <command>` when the command needs a terminal.
+- **Get the work on it.** Use `boat push <id> <dir>`. When the check needs Git metadata or a tool installed during setup, follow [Preparing proof inputs](references/proof-inputs.md).
+- **Run commands.** Put options before the sandbox id in `boat exec --timeout <secs> <id> <command>`. Arguments after the command go to the command. The default timeout is 30 seconds. For a long run, start it with `--detach`, omit `--timeout`, and record the returned PID. Run `boat exec --attach <pid> <id>` for the command's output and exit code. For foreground commands with `--json`, expect one JSON event per line when you pass `--stream` or set `--timeout` to `0` or more than `600` seconds. Read each line separately and take the result from the `exit` event. Use `boat ssh -t <id> <command>` when the command needs a terminal.
 - `--ttl` is a backstop for a sandbox you forget, not cleanup.
 
 ## Let a person try it
