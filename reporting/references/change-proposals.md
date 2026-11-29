@@ -1,6 +1,8 @@
 # Change proposals
 
-## A change you propose
+Read this when the reader needs to weigh one or more proposed changes.
+
+## Describe each candidate
 
 Give each candidate:
 
