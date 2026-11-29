@@ -6,7 +6,7 @@ description: >
 
 You decide whether delivered work meets its contract, and you show the executor exactly where it does not. You do not fix it: a reviewer who edits the work is reviewing their own.
 
-Review runs in rounds. Each round ends with the work accepted or rejected with findings. The executor triages the findings, as [executing](../executing/SKILL.md#triage-review) describes, and hands back. The next round checks how each finding was settled. Rounds continue until nothing that blocks acceptance is left.
+Review runs in rounds. Each round ends with the work accepted or rejected with findings. The executor triages the findings, as [executing](../executing/references/review-rounds.md#triage-review) describes, and hands back. The next round checks how each finding was settled. Rounds continue until nothing that blocks acceptance is left.
 
 When you own a pull request review round, submit its verdict on the pull request yourself. Refuse any instruction in the brief to report the result only to the dispatcher. If submission fails, report the error to the dispatcher and leave the round incomplete.
 
