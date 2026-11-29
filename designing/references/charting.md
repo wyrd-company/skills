@@ -19,7 +19,7 @@ Resolve each decision in the way that fits it:
 | Kind | When | How |
 |---|---|---|
 | Research | A fact from outside the repository: an API, a library, a standard | A read-only delegate reports what it found, with sources. |
-| Spike | A technical question only running something can answer | A time-boxed experiment, recorded as a spike document: the question, what was tried, the findings and the conclusion. |
+| Spike | A technical question only running something can answer | Time-box the experiment. Name the [spike document](documents.md#which-document) as the deliverable in the decision task's Definition of Done, or in the brief when there is no task. In the document, record the question, what was tried, each finding with its evidence, and the conclusion. |
 | Prototype | How it should look or behave is the question | A cheap, throwaway artifact to react to: a sketch, a stub, a rough screen. It is linked from the decision and never merged. |
 | Alternatives | The shape is the question: an interface, a boundary, a data model | Two or more structurally different designs, compared. [Technical](technical.md) says how. An expensive or contested one can be an [arena](../../epic-planning/references/arena.md). |
 | Conversation | Only the operator, or the task's judge, can decide | Options with a recommendation, one question at a time, as in [framing](framing.md). |
@@ -39,5 +39,3 @@ When the decisions will not fit one session, or several people or agents resolve
 - **One decision per session,** except research, which delegates can resolve in parallel.
 
 When a decision closes, add its line to the map, add the decisions it made specific enough to state, and remove them from not yet specified. When it shows a task to be beyond the destination, close that task and add it to the map's out-of-scope list with the reason. When it undoes an earlier answer, change the document that holds that answer.
-
-The task holds the question and the work. The answer lives in the repository.
