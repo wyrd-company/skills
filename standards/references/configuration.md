@@ -1,6 +1,6 @@
 # Application configuration
 
-Read this when designing, implementing or reviewing runtime configuration for a published or released application: a command-line tool, a client, or a self-hosted daemon or service. Configuration specifications and their native definitions are placed by [designing](../../designing/references/documents.md#specification-definitions), and generated reference documentation follows the [user documentation standard](user-documentation.md#reference). Not for workspace environment configuration ([workspace](workspace.md)), deployed internal services and their user settings, or CI/CD settings.
+Read this when designing, implementing or reviewing runtime configuration for a published or released application: a command-line tool, a client, or a self-hosted daemon or service. Configuration specifications and their native definitions are placed by [designing](../../designing/references/specification-definitions.md), and generated reference documentation follows the [user documentation standard](user-documentation.md#reference). Not for workspace environment configuration ([workspace](workspace.md)), deployed internal services and their user settings, or CI/CD settings.
 
 ## Files and locations
 
@@ -114,7 +114,7 @@ Read this when designing, implementing or reviewing runtime configuration for a 
 
 ## Shape, validation and diagnostics
 
-- **One source of truth:** Describe the configuration contract in `docs/specifications/configuration.yml` and define it in JSON Schema beside it (one schema, or one schema per mode matching each mode's name), placed by [specification definitions](../../designing/references/documents.md#specification-definitions). Generate reference documentation from the schema ([reference](user-documentation.md#reference)), validate committed examples in `docs/user/` against it ([published links](user-documentation.md#published-links)), and generate derived configuration flags in the command-line specification from the schema or fail `task check` when the two disagree.
+- **One source of truth:** Describe the configuration contract in `docs/specifications/configuration.yml` and define it in JSON Schema beside it (one schema, or one schema per mode matching each mode's name), placed by [specification definitions](../../designing/references/specification-definitions.md). Generate reference documentation from the schema ([reference](user-documentation.md#reference)), validate committed examples in `docs/user/` against it ([published links](user-documentation.md#published-links)), and generate derived configuration flags in the command-line specification from the schema or fail `task check` when the two disagree.
 - **Keep the shape concise and user-centred:**
   - Group fields by user concept rather than internal code packages, and keep nesting shallow (two to three levels deep, excluding the shared secret-source mapping itself).
   - Choose safe defaults so a minimal working configuration is only a few lines.
