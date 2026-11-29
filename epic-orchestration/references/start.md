@@ -12,8 +12,9 @@ The workspace manager hands you the epic in the thread that will run its passes.
    Run a pass of epic task <id> on board <dir>, with the epic-orchestration skill.
    ```
 
-4. **Register the epic for events.** Record the schedule's id, the epic branch and the repositories on the epic task. The devcontainer's [event path](devcontainer.md) uses these properties for epics in `in-progress` or `review`. As relevant board and GitHub events arrive, verify that each route wakes a pass and record each verified route on the epic task. Use the [pass wake check](../SKILL.md#passes) to cover the next transition.
-5. **Release the children.** Keep children with an explicit launch hold in `backlog` and record each release condition on the epic task. The pass that verifies the condition releases the child. Release the other children from `backlog` to `todo` as the epic's pattern calls for them.
+4. **Register the epic for events.** Record the schedule's id, the epic branch and the repositories on the epic task. The devcontainer's [event path](devcontainer.md) uses these properties for epics in `in-progress` or `review`.
+5. **Release the children.** Keep children with an explicit launch hold in `backlog` and [record the holds](../SKILL.md#control). Release the other children from `backlog` to `todo` as the epic's pattern calls for them.
+6. **Verify the event routes before ending Start.** Use one real board event, such as a child move in step 5, and one GitHub event on the recorded branch, such as an update to the epic pull request description. For each event, check that the matching Dagu `epic-event` run successfully triggered this epic's schedule. Record both routes on the epic task with their verification status. Include the matching run for a verified route. Mark a route unverified if Start has no event to use or cannot confirm a wake. Use the [pass wake check](../SKILL.md#passes) to cover the next transition.
 
 ```bash
 kanban-md config set claim_timeout 24h --dir "$BOARD"   # longer than the interval
