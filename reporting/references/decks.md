@@ -1,6 +1,6 @@
 # Decks
 
-Read this when the reader asked for slides, will present the material, or wants a brief to read as a deck. A deck is built from an HTML fragment of sections by [build-deck.py](../scripts/build-deck.py). The script wraps the fragment in reveal.js and highlight.js, which are vendored under [assets/deck](../assets/deck/VERSIONS.md), and can upload the result to [Postplan](postplan.md).
+Read this when the reader asked for slides, will present the material, or wants a brief to read as a deck. A deck is built from an HTML fragment of sections by [build-deck.py](../scripts/build-deck.py). The script wraps the fragment in reveal.js and highlight.js, which are vendored under [assets/deck](../assets/deck/VERSIONS.md), and can upload the result to [Postplan](postplan.md#publish-a-deck).
 
 ## Content
 
@@ -17,7 +17,7 @@ Read this when the reader asked for slides, will present the material, or wants 
 - Inside sections, use only semantic HTML: `p`, `ul`, `ol`, `table` with `thead` and `tbody`, `pre`, `code`, `strong`, `em`. The deck provides the classes `muted`, `tag` (with `warn` and `err`), `two` for two columns, `check` for an acceptance box, and `kicker`.
 - Leave out `<style>`, `<script>` and external resources. Embed images as data URLs, or link them from the [public assets bucket](../../public-assets/SKILL.md). Draw diagrams as inline SVG.
 
-Keep the source fragment somewhere that outlives the container, not in `/tmp`: in `/workspace/briefings/<task>/` when that folder exists, otherwise beside the work it reports on. Record its path with the Postplan draft id. Later revisions are rebuilt from the source, not reconstructed from the published page.
+Keep the source fragment somewhere that outlives the container, not in `/tmp`: in `/workspace/briefings/<task>/` when that folder exists, otherwise beside the work it reports on. Later revisions are rebuilt from the source, not reconstructed from the published page.
 
 ## Build
 
