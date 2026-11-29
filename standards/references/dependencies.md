@@ -28,6 +28,8 @@ Read this when evaluating, adopting, vendoring, forking, pinning, auditing, upda
   - **Container base images:** pin by digest (`image:tag@sha256:...`), keeping the tag for readability.
   - **CI actions:** pin third-party GitHub Actions to a full commit SHA with a trailing version comment (`uses: owner/action@<40-char-sha> # vX.Y.Z`).
 
+- **Verify the pinned toolchain.** When a pin changes, run the affected checks in a clean environment and verify that they use the pinned versions.
+
 ## Supply-chain security
 
 - **Enforce a 3-day release cooldown.** Require newly published package versions to soak for 3 days before Renovate proposes them or a package manager installs them (for example `minimumReleaseAge: "3 days"` in Renovate and `minimumReleaseAge: 4320` minutes in pnpm), so fresh account-takeover and typosquatting releases are caught upstream before landing. Bypass the cooldown only for an urgent security fix, naming the advisory in the pull request.
