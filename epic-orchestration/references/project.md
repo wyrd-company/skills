@@ -17,11 +17,11 @@ kanban-md list --dir "$BOARD" --parent "$EPIC" --status todo --unblocked --uncla
 
 ## At Start
 
-Release every child to `todo`. Its dependencies keep it waiting until it is ready.
+Release every child needed before merge to `todo`. Its dependencies keep it waiting until it is ready. Keep any release child the Pattern names as post-merge in `backlog` under an explicit launch hold until the accepted release input reaches the default branch.
 
 ## Dispatching
 
-Dispatch every ready child, unless the **Pattern** section limits how many run at once: then dispatch up to the limit, in the order of `list`. Children running at once share a base and cannot see each other's work, so name the surfaces in play in each prompt, as [dispatch](dispatch.md) describes.
+Dispatch every ready child, unless the **Pattern** section limits how many run at once: then dispatch up to the limit, in the order of `list`. For children sharing a base, name the surfaces in play in each prompt as [Parallel siblings](parallel-siblings.md) describes.
 
 A checkpoint is dispatched like any other child. Its work is to run the combined branches end to end. When it carries an acceptance goal, notify the operator once it is ready for them.
 
@@ -35,7 +35,7 @@ Several children can be released for review at once. Queue them, one review in f
 |---|---|
 | A ready child | Dispatch it |
 | A child released for review | Queue its review |
-| Every child `done`, checkpoints included | Go to [acceptance](acceptance.md) |
+| Every child needed before merge is `done`, checkpoints included | Go to [acceptance](acceptance.md) |
 | Children in `todo`, none ready, and nothing in flight | Escalate: the graph is stuck, on a cycle or on a dependency that cannot finish |
 | An executor, reviewer or checkpoint reports that the way the graph assumed does not hold | Escalate to re-plan |
 
