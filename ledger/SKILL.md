@@ -8,7 +8,7 @@ Each thread keeps a ledger: a list of everything it acquired, with the command o
 
 ## Which ledger
 
-Your thread's ledger is the default: `ledger` uses `$T3CODE_THREAD_ID`. When a resource belongs to a task rather than to one thread, such as a sandbox the next task in an epic will use, or a branch whose pull request is still open when your thread ends, it belongs in the task's ledger, `task-<id>`: hand it off there (see [Hand off](#hand-off)).
+When `--db` and `LEDGER_DB` are unset, `ledger` uses `$T3CODE_THREAD_ID`. When a resource belongs to a task, such as a sandbox the next task in an epic will use or a branch whose pull request is still open, hand it off to `task-<board>-<id>` (see [Hand off](#hand-off)). Use the board directory name for `<board>`, such as `memory-backlog`, so tasks with the same number on different boards keep separate ledgers.
 
 ## Record
 
@@ -16,7 +16,7 @@ Record a resource right after you create it, before anything else can fail:
 
 ```sh
 ledger acquire worktree:/workspace/r/worktrees/x \
-  --cleanup "git -C /workspace/r worktree remove --force /workspace/r/worktrees/x" \
+  --cleanup "git -C /workspace/r worktree remove /workspace/r/worktrees/x" \
   --verify "test -d /workspace/r/worktrees/x || exit 1"
 ledger acquire gh:pr/wyrd-company/r/12 --instructions "Close PR #12 if it was not merged, then delete branch feat-x"
 ```
@@ -25,29 +25,30 @@ ledger acquire gh:pr/wyrd-company/r/12 --instructions "Close PR #12 if it was no
 - **`--cleanup`** is one shell command that removes the resource completely, with absolute paths and explicit ids, because it runs later from any directory. It must be safe to run twice: a resource handed off halfway can end up in two ledgers. Give `--cleanup` whenever a command can do the job.
 - **`--instructions`** replaces `--cleanup` when removing the resource needs judgement or a person: closing an unmerged pull request, deleting data someone may still want.
 - **`--verify`** is optional. It exits 0 while the resource exists and 1 once it is gone. `ledger clean` uses it to release what was already removed without running the cleanup. Make any other failure exit with another status, so that an error is never read as "gone".
+- **Processes.** Record the PID when starting the process, or use its exact service identity. Check that the identity still belongs to the process you started before stopping it. A broad command-line pattern can match the cleanup shell because the shell receives the whole command as an argument.
 
 Boat sandboxes record themselves: the `boat` wrapper acquires the sandbox after `boat new` and `boat fork`, and releases it after `boat delete`. Check `ledger list` once after creating one; the wrapper warns rather than fails when it cannot record.
 
-When you remove a resource yourself, rather than through `ledger clean`, run `ledger release <key>`.
-
 ## Hand off
 
-When a resource has to outlive your thread, move it to the ledger that is now responsible for it, and say so in the handover:
+When a resource has to outlive your thread, move it to the ledger that is now responsible for it. Record the exact destination ledger name in the handoff.
 
 ```sh
-ledger handoff --to task-42 boat:sandbox/sbx_123
+ledger handoff --to task-release-tests-42 boat:sandbox/sbx_123
 ```
 
 Hand off to the thread or task that will use it next, and when nothing will, to the task the work belongs to. The receiving thread's own work then decides when it is removed.
 
 ## Clean up
 
-When the work is finished, which for a thread means it is settled and for a task means it is closed:
+Use `ledger release <key>` after confirming a resource is gone. To remove a specific resource, preview with `ledger clean --dry-run <key>` and run `ledger clean <key>`. When resources depend on each other, clean them by key in the order they can be removed. For a checked-out branch, follow [Removing a worktree and its branch](references/worktree-cleanup.md).
 
-1. `ledger list` shows what is left. Hand off anything something else still needs.
-2. `ledger clean --dry-run`, then `ledger clean`. It releases each resource that `--verify` shows is gone, and runs the cleanup of the rest, releasing those that succeed.
-3. Each resource it keeps is a failed cleanup or a set of instructions. Do what each one says, then `ledger release` it. What you cannot remove, such as a pull request still under review, you hand off to the task's ledger.
+With no keys, `ledger clean` tears down the entire selected ledger. Use it when every entry is in scope for teardown and the thread is settled or the task is closed.
 
-The step is done when `ledger list` is empty.
+1. Run `ledger list` and hand off anything other work still needs.
+2. Run `ledger clean --dry-run` to preview the whole ledger, then `ledger clean`. It releases entries whose `--verify` says they are gone and runs cleanup for the rest, releasing those that succeed.
+3. Follow any instructions on entries it keeps, and retry failed cleanup by key. Release a key once its resource is gone. Hand off what you cannot remove, such as a pull request still under review.
 
-To clean up another thread's or task's ledger, pass `--db <name>`, and only once that thread is settled or that task is closed. `ledger list --all` shows every ledger.
+Teardown is done when `ledger list` is empty.
+
+To clean up another thread's or task's ledger, pass `--db <name>` after the thread settles or the task closes. `ledger list --all` shows every ledger. If an older task ledger uses only a number, match its keys to the board's task record first. In a shared ledger, clean only the keys whose ownership you verified.
