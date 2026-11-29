@@ -68,18 +68,11 @@ Check that the note is recorded, the task is in `review` and the claim is clear.
 
 ## Pass a task to a named holder
 
-Use the same [`handoff --release` command and checks](#hand-off-for-a-review-round) as for a review round. In the note, name the next holder by full thread id and say where to resume. The task waits unclaimed in `review`, outside the `todo` queue.
+1. **Sender.** Give the receiver the board, task id and your full thread id. If the receiver needs a thread, start it with those details and tell it to wait for your confirmation.
+2. **Sender.** Use the same [`handoff --release` command and checks](#hand-off-for-a-review-round) as for a review round. Start the note with `TASK HANDOFF from <sender thread id> to <receiver thread id>`, using both full thread ids, and say where to resume. The marker tells [epic orchestration](../epic-orchestration/SKILL.md#control) the task is waiting for the receiver. Once the note is saved and the claim is clear in `review`, tell the receiver to proceed.
+3. **Receiver.** Wait for the sender's confirmation and read the note naming your thread. Use [Resume](#resume) to claim the task, log the claim and move it to `in-progress`. Run `kanban-md show` and continue only when `Claimed by` names your thread. If the sender still holds the claim, wait for the handoff before retrying. If a third thread holds it, leave the claim in place and escalate.
 
-The named receiver reads the note and claims the task by id.
-
-```bash
-kanban-md edit "$TASK_ID" --dir "$BOARD_DIR" --claim "$THREAD"
-kanban-md show "$TASK_ID" --dir "$BOARD_DIR"
-```
-
-Continue only when `Claimed by` names your thread. If another thread holds the claim, leave it in place and escalate.
-
-`edit --release` leaves the task in its current column, where other agents can pick it up. Kanban-md refuses `edit --release --claim`. Without `--status`, `pick` searches all non-terminal columns, including `review`. Use `--status todo` when picking from the `todo` queue.
+`edit --release` leaves the task in its current column, where other agents can pick it up. The `kanban-md` CLI refuses `edit --release --claim`. An unrestricted `pick` can also claim a task in `review`.
 
 ## Receive review
 
@@ -90,7 +83,7 @@ kanban-md edit "$TASK_ID" --dir "$BOARD_DIR" --status in-progress --timestamp --
 ## Resume
 
 ```bash
-kanban-md edit "$TASK_ID" --dir "$BOARD_DIR" --status in-progress --timestamp --claim "$THREAD" --append-body "TASK RESUMED"
+kanban-md edit "$TASK_ID" --dir "$BOARD_DIR" --status in-progress --timestamp --claim "$THREAD" --append-body "TASK RESUMED by $THREAD"
 ```
 
 Take the claim, then read the last handoff or blocked entry. Clear the blocked mark only when the blocker has gone, and say in the log what cleared it.
