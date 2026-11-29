@@ -12,6 +12,22 @@ Read this when you publish a static page or deck to Postplan, or when someone gi
 
 A folder with an `index.html` uploads as a multi-page document, with pages linked by relative paths.
 
+## Publish a deck
+
+Use [Decks](decks.md) for the source, local build and visual checks.
+
+Run the build from a checkout of the repository the deck is about, with `--out` inside it. Postplan reads the repository from the Git checkout that contains the uploaded file. Check that the checkout's `origin` is the repository you expect.
+
+```sh
+python3 <skill-dir>/scripts/build-deck.py SOURCE.html \
+  --title "Session storage spike" --out ./deck.html \
+  --upload --description "Delivery brief: session storage spike"
+```
+
+- The first upload, without `--draft`, creates a draft and prints its URL and id. Record the id with the source path.
+- Later rounds pass `--draft <id>` to update the same URL.
+- After uploading, run `postplan list` and check that the draft shows the expected repository. When it shows `no repo` or the wrong one, upload again from the right checkout.
+
 ## Update
 
 Uploading the same absolute path again on the same machine updates the same page. To update from another path or machine, pass `--draft <id>`. Give a page a stable custom URL with `--slug <name>` when the account allows custom URLs. Use `--new` only when the reader wants a separate page. To edit a page you do not have locally, use `postplan download <url> --json`.
