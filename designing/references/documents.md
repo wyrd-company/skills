@@ -38,7 +38,7 @@ When you need a Refinery type's fields or relationships, read its schema in the 
 | What users are trying to get done | `job-to-be-done` | `jobs/`, in the product repository | `description`, the job statement; the job map; `outcomes`, ranked |
 | Who the users are | `persona` | `personas/`, in the product repository | `description`, `goals`, `frustrations` |
 | The domain: its commands, its events, and where consistency is enforced | `domain-model` | `domain-models/` | `description`, `aggregates` |
-| A contract that implementations conform to: an API, a format, a command line | `specification` | `specifications/` | `description`, `format`, `validation-criteria`; its raw definition shares its slug, as [below](#specification-definitions) |
+| A contract that implementations conform to: an API, a format, a command line | `specification` | `specifications/` | `description`, `format`, `validation-criteria`; its raw definition shares its slug, as [Specification definitions](specification-definitions.md) describes |
 | How it will be built | `technical-design` | `technical-designs/` | `objective`, `background`, `design-challenges`, `proposed-design` |
 | What a user can do, as scenarios | `feature` | `features/` | `world-schema`, `background`, `rules`, `scenarios` |
 | What a module's public contract guarantees, as scenarios | `behavior` | `behaviors/` | `world-schema`, `background`, `scenarios` |
@@ -51,29 +51,6 @@ When you need a Refinery type's fields or relationships, read its schema in the 
 
 A spike document holds the evidence needed to understand each finding after the experiment's scratch files and branch are gone.
 
-## Specification definitions
-
-A specification has a design document at `docs/specifications/<slug>.yml` and its raw definition beside it, in the definition's native format. The default is one flat file per definition, named `<slug>.<name>.<format>`, with a format or version suffix after the slug:
-
-```text
-docs/specifications/configuration.yml
-docs/specifications/configuration.schema.v1.json
-docs/specifications/http-api.yml
-docs/specifications/http-api.openapi.yml
-docs/specifications/command-line.yml
-docs/specifications/command-line.cli.json
-docs/specifications/grpc-api.yml
-docs/specifications/grpc-api/deck/v1/deck.proto
-```
-
-- **The `.yml` describes the contract; the raw file defines it.** The design document identifies its definition files and how conformance is checked. Generators and validators read the raw definition.
-- **Flat definitions always add a suffix after the slug.** When a specification has several flat definition files, each starts with its slug and a distinguishing name, such as `configuration.client.schema.v1.json` and `configuration.service.schema.v1.json` beside `configuration.yml`. There is no `assets/` folder.
-- **When the format's tooling fixes filenames or directories, preserve its native tree.** Put that tree in a folder named by the slug beside `<slug>.yml`, normally with that folder as its module root. For example, a proto package's directory and lower_snake_case filenames stay intact under `grpc-api/`. The folder holds only that native tree, never examples or fixtures.
-- **Design-document tools select names.** Read only immediate `<slug>.yml` files whose names have no further dot; never descend into the `<slug>/` definition folders. This keeps a definition such as `http-api.openapi.yml` separate from `http-api.yml`.
-- **Check examples against their definitions** as the [user documentation standard](../../standards/references/user-documentation.md#published-links) requires. Tests use those same files when they need valid examples.
-- **Invalid fixtures belong in tests,** in the repository's test layout, with assertions for the validation errors they exercise.
-- **Published reference is generated from the definitions.** Its pages live with the user documentation; published pages link to that reference as the [user documentation standard](../../standards/references/user-documentation.md#reference) requires.
-
 ## Decisions land where they shape the work
 
 Most decisions are not decision records. A choice of storage is part of the technical design; the shape of a response is part of the specification; what an order is belongs in the domain model and its terms. Write each decision into the document it shapes, as a statement of what the thing is.
@@ -81,13 +58,3 @@ Most decisions are not decision records. A choice of storage is part of the tech
 Write a decision record only for a real trade-off: options that were each viable, where choosing one gave something up, and where a later reader would otherwise reopen the choice. The record names the options, the one chosen and why, and what it costs. The documents it shapes link to it.
 
 Whether a record is written at all, and what changing a settled decision takes, depends on the repository's stage: the [maturity standard](../../standards/references/maturity.md) says which.
-
-## Converging drafts
-
-When several drafts of one document exist, they become one.
-
-1. **Treat the drafts as peers.** The newest is not automatically right: reconcile them section by section.
-2. **List where they diverge.** Where one simply has more, fold it in. Where they point in opposite directions, that is a fork.
-3. **Take forks to the owner.** Present each with the options and a recommended reconciliation. Do not settle a fork by preference.
-4. **Check what you carried over.** A sentence kept from a draft is a claim the converged document now makes. Check each promise it keeps, such as compatibility, ordering or support for older inputs, against the scope that was decided. Cut what the scope does not build, or raise it with the owner.
-5. **Retire the drafts.** The converged document is the only one, and shows no trace of the drafts.
