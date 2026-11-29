@@ -20,7 +20,6 @@ The skill is written in our own words. Swarm keeps pstack's race names `first pa
 | Source | License | What we drew on |
 | --- | --- | --- |
 | [cursor/plugins](https://github.com/cursor/plugins/tree/ae5650febf4320793844c12c4adaa937f417f8da/pstack/skills), `pstack`'s `arena` and `swarm`, read through the [pstack-portable](https://github.com/theoklitosBam7/pstack-portable/tree/ca3b1f2ee559fa15c3e9d2fbda01ac98560ade84/skills) port | MIT | In Arena, candidates see only their task. Judges read each submission in full, grade it against each criterion and refer to candidates by label. The judge chooses a base, incorporates the best ideas from the other candidates and can judge the remaining candidates when one drops out. Swarm runs races among arms working on one brief and decides them by `first pass`, `rank all` or `best-of`. |
-| [ben-alkov/the_swarm](https://github.com/ben-alkov/the_swarm/tree/54773289162ee71300e7b6e800634b7be0dd806b/src/skills), `swarm-map-reduce` and `swarm-swarm` | GPL-3.0-or-later, with the Geographic Use Restriction Addendum | Map-Reduce draws on its ideas for assigning mappers independent chunks, having a reducer wait for the mappers and batching a large split. Swarm draws on its idea of workers choosing and claiming their own tasks in a common queue, with a set number of workers active at once. |
 
 The rest is our own. Our earlier `epic-orchestration` skill, developed from May to October 2026 in our previous skills repository, supplied the pass rules.
 
