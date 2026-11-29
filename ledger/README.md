@@ -7,6 +7,7 @@ The workspace installs the `ledger` CLI through `workspace-dotfiles`; see its [l
 | File | What it is for |
 |---|---|
 | [SKILL.md](SKILL.md) | Which ledger, recording, handing off and cleaning up |
+| [references/worktree-cleanup.md](references/worktree-cleanup.md) | Checking what a worktree holds and cleaning it before its branch |
 
 ## Sources
 
