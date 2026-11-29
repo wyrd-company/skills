@@ -1,6 +1,6 @@
 # Dependencies
 
-Read this when evaluating, adopting, vendoring, forking, pinning, updating, reviewing or removing a dependency or piece of infrastructure software: language packages, package managers, runtimes, container base images and CI actions. For release cooldowns, install scripts and audits, read [Dependency security](dependency-security.md). Every repository also carries `renovate.json` and committed lockfiles, and `LICENSES/` when it includes third-party code or assets, as the [repository standard](repository.md) specifies. Not for choosing an application's primary framework ([stack](stack.md)) or installing tools into a devcontainer ([workspace](workspace.md)).
+Read this when evaluating, adopting, vendoring, forking, pinning, updating, reviewing or removing a dependency or piece of infrastructure software (including language packages, package managers, runtimes, container base images and CI actions), or asking its maintainers for a change. For release cooldowns, install scripts and audits, read [Dependency security](dependency-security.md). Every repository also carries `renovate.json` and committed lockfiles, and `LICENSES/` when it includes third-party code or assets, as the [repository standard](repository.md) specifies. Not for choosing an application's primary framework ([stack](stack.md)) or installing tools into a devcontainer ([workspace](workspace.md)).
 
 ## Build, adopt, vendor or fork
 
@@ -42,6 +42,15 @@ Read this when evaluating, adopting, vendoring, forking, pinning, updating, revi
   - compare the old and new versions against representative inputs when existing tests do not pin formatting, error messages or edge cases.
 - **Document consumer-visible effects.** When a dependency update raises a minimum runtime or compiler version, changes documented behaviour or alters an upgrade step, update the repository's documentation and release-note mechanism in the same change.
 
+## Asking upstream for a change
+
+Apply this to an issue, issue comment, discussion or pull request.
+
+- **Reproduce with stock tools and supported configuration.** Remove local wrappers, shims and overrides from the reproduction. When the problem occurs only in our setup, fix or document it on our side.
+- **Check upstream's intended use.** Read the documentation and any agent skills, design principles or contributor guidance the project ships. Adopt the documented workflow when it meets the need.
+- **Post where the problem lives.** Trace it to the repository responsible for the behaviour and use that project's reporting channel. When an open issue already covers the problem, add your evidence there.
+- **Check whether outside contributions are welcome.** Read the repository's `CONTRIBUTING.md`, the organisation's default guide and the merge history of outside pull requests. When the project welcomes contributions, offer to open a pull request with the fix and its test. Bring conditions such as discussion-first rules or authorship statements to the operator with the draft. Follow [executing's approval guidance](../../executing/SKILL.md#when-to-decide-and-when-to-ask) for sending it.
+
 ## Pruning and lifecycle
 
 - **Remove unused dependencies.** Delete dependencies when the code that used them goes, and check periodically or in `task lint` for orphans (`knip` for JavaScript and TypeScript, `cargo-machete` for Rust, `deptry` for Python).
@@ -59,3 +68,4 @@ Prefer an automated check over a review habit ([instructions](instructions.md#ev
 | Keeping infrastructure applications, `references/` clones and forks current | Renovate, scheduled Dagu workflows, deployment/task checks, or a tracked issue or task |
 | Unused dependencies | `task lint` or scheduled cleanup (`knip`, `cargo-machete`, `deptry`) |
 | Release-note and behavioural review | Pull request review |
+| Upstream requests | Review the draft against this standard before the operator approves it |
