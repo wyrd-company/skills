@@ -12,8 +12,8 @@ The workspace manager hands you the epic in the thread that will run its passes.
    Run a pass of epic task <id> on board <dir>, with the epic-orchestration skill.
    ```
 
-4. **Register the epic for events.** Record the schedule's id, the epic branch and the repositories on the epic task. The devcontainer's [event path](devcontainer.md) finds the epic by these, and only while it is `in-progress` or `review`.
-5. **Release the children** from `backlog` to `todo` as the epic's pattern calls for them.
+4. **Register the epic for events.** Record the schedule's id, the epic branch and the repositories on the epic task. The devcontainer's [event path](devcontainer.md) uses these properties for epics in `in-progress` or `review`. As relevant board and GitHub events arrive, verify that each route wakes a pass and record each verified route on the epic task. Use the [pass wake check](../SKILL.md#passes) to cover the next transition.
+5. **Release the children.** Keep children with an explicit launch hold in `backlog` and record each release condition on the epic task. The pass that verifies the condition releases the child. Release the other children from `backlog` to `todo` as the epic's pattern calls for them.
 
 ```bash
 kanban-md config set claim_timeout 24h --dir "$BOARD"   # longer than the interval
@@ -23,5 +23,5 @@ kanban-md edit "$EPIC" --dir "$BOARD" --claim "$THREAD" \
   --set-property schedule='"<schedule id>"' \
   --set-property branch='"<epic branch>"' \
   --set-property repos='"<owner>/<repo>,<owner>/<repo>"'
-kanban-md move "$IDS" todo --dir "$BOARD"
+kanban-md move "$IDS" todo --dir "$BOARD"   # IDs selected in step 5
 ```
