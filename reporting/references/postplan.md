@@ -16,7 +16,7 @@ A folder with an `index.html` uploads as a multi-page document, with pages linke
 
 Check Postplan's account limits as [Publish](#publish) describes.
 
-1. **Build the deck locally.** Follow [Decks](decks.md) for the source and build. Set `--out` inside the checkout of the repository the deck is about, verify its `origin`, and omit `--upload`. Postplan reads the repository from the Git checkout that contains the uploaded file.
+1. **Build the deck locally.** Follow [Decks](decks.md) for the source and build. Set `--out` inside the checkout of the repository the deck is about, verify its `origin`, and omit `--upload`.
 2. **Validate the built HTML.** Run `postplan check ./deck.html` and proceed when it prints `Ready.`
 3. **Upload the checked file.** On the first upload, pass `--new` to create a draft.
 
