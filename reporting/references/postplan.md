@@ -14,19 +14,19 @@ A folder with an `index.html` uploads as a multi-page document, with pages linke
 
 ## Publish a deck
 
-Use [Decks](decks.md) for the source, local build and visual checks. See [Publish](#publish) for Postplan's account limits, file validation and receipt.
+Check Postplan's account limits as [Publish](#publish) describes.
 
-Run the build from a checkout of the repository the deck is about, with `--out` inside it. Postplan reads the repository from the Git checkout that contains the uploaded file. Check that the checkout's `origin` is the repository you expect.
+1. **Build the deck locally.** Follow [Decks](decks.md) for the source and build. Set `--out` inside the checkout of the repository the deck is about, verify its `origin`, and omit `--upload`. Postplan reads the repository from the Git checkout that contains the uploaded file.
+2. **Validate the built HTML.** Run `postplan check ./deck.html` and proceed when it prints `Ready.`
+3. **Upload the checked file.** On the first upload, pass `--new` to create a draft.
 
-```sh
-python3 <skill-dir>/scripts/build-deck.py SOURCE.html \
-  --title "Session storage spike" --out ./deck.html \
-  --upload --description "Delivery brief: session storage spike"
-```
+   ```sh
+   postplan upload ./deck.html --new --description "Delivery brief: session storage spike" --json
+   ```
 
-- The first upload, without `--draft`, creates a draft and prints its URL and id. Record the id with the source path.
-- Later rounds pass `--draft <id>` to update the same URL.
-- After uploading, run `postplan list` and check that the draft shows the expected repository. When it shows `no repo` or the wrong one, upload again from the right checkout.
+   On later rounds, replace `--new` with `--draft <id>` to update the same URL.
+4. **Confirm publication.** Check that the command succeeded and the JSON receipt says `"ok": true`. Record its `url` and `draftId` with the source path.
+5. **Verify repository attribution.** Run `postplan list` and check that the draft shows the expected repository. When it shows `no repo` or the wrong one, upload again from the right checkout.
 
 ## Update
 
