@@ -16,7 +16,7 @@ If you do not know why the work has been requested, you cannot make good decisio
 
 The GitHub issue, when there is one, answers these questions; otherwise the operator's prompt has to carry the context. A task is a ticket to do work, not what, why, or how that allows you to understand. The task may provide additional detail on how to measure done but you should not need it to understand.
 
-Read what already exists before you start: repository documentation, issues, earlier notes on the task, the branch history, and the repository's own instructions. If something is ambiguous and the context does not settle it, report the ambiguity with the reading you chose. Do not guess silently.
+Read what already exists before you start: repository documentation, issues, earlier notes on the task, the branch history, and the repository's own instructions. Check claims against the source that would establish them. Read the file at the stated revision for a claimed edit and inspect the live system and date the observation for a live-state claim. If something is ambiguous and the context does not settle it, report the ambiguity with the reading you chose. Do not guess silently.
 
 ## Tasks
 
@@ -26,10 +26,10 @@ Read what already exists before you start: repository documentation, issues, ear
 
 ## Scope and authority
 
-- The task and/or the user's prompt is the contract. If the contract is wrong, say so and get it changed by whoever wrote it.
+- The task and/or the user's prompt is the contract. When the request names a means of doing it, read the decision that set the requirement. Where that decision leaves the means open, say what behaviour your choice delivers and what it depends on. If the contract is wrong, point out the problem to its author and get it corrected.
 - Do not edit the goal or definition of done to match what you built. 
 - The repository's rules are part of the contract. In a fork this includes the fork's own boundary: read its rules and find the check that enforces them before you design anything. If the work cannot be done inside the boundary, stop and ask; do not widen the boundary to fit the design.
-- Base the work on the branch it will integrate into, which is not always `main`, and confirm the base is current before substantive work.
+- Base the work on the branch it will integrate into, which is not always `main`, and confirm the base is current before substantive work. When the shared checkout holds someone else's edits, prepare the integration in a separate checkout. Coordinate any update to the shared checkout with its holders and verify that their staged and unstaged work survives.
 
 ## Sequence work into verifiable units
 
@@ -38,7 +38,7 @@ Order the work as a sequence of small units, each ending in a state you can chec
 A problem caught at the unit that caused it is cheap to find. A problem caught after a batch is buried, and you have already built further on a broken base. The same sequence, delivered as commits, lets a reviewer replay the work instead of trusting it.
 
 - Pick the smallest unit that ends in a check.
-- Verify before advancing: known-good state, one change, run the check, then proceed. Never defer verification to a final batch.
+- Start from a known-good state, make one change and run its check before advancing. For a scripted replacement, check that each target matches once before writing. Read the diff for the intended change before relying on a check that only validates structure.
 - Order the units so the sequence builds confidence on its own, for you while executing and for a reviewer reading it afterwards.
 
 When available, track the units in the todo list your harness provides (e.g. `update_plan`,`TodoWrite`,`TaskCreate`).
@@ -53,7 +53,7 @@ Commit when a small, logical step is complete. Use the conventional commit forma
 
 ## Keep track of resources
 
-Create disposable scratch files under `/tmp`. Use `mktemp /tmp/agent.XXXXXXXX` for one file or `mktemp -d /tmp/agent.XXXXXXXX` for a directory. Keep scratch files out of Git worktrees, even in ignored directories. If a session ends unexpectedly, the next agent can then remove the worktree without having to decide whether those files need saving.
+Keep scratch outside Git worktrees, even in ignored directories. Use `mktemp /tmp/agent.XXXXXXXX` for a scratch file or `mktemp -d /tmp/agent.XXXXXXXX` for a directory. Before a run that will produce large disposable output, check available space on the filesystem it will use. Give the output its own scratch directory on a filesystem with room, separate from evidence the reviewer needs to keep. A later cleanup can remove the scratch and the worktree without guessing what must survive.
 
 Record each resource you create in your thread's [ledger](../ledger/SKILL.md) as soon as it exists, with the command that removes it: temp files and folders, Docker artifacts, VMs and [boat](../boat/SKILL.md) sandboxes, running processes, worktrees and branches, threads you launched. When the work has a task, also log to the task what you provisioned.
 
@@ -81,7 +81,7 @@ When you do ask, make the question cheap to answer:
 
 ## Being blocked
 
-We cant anticipate everything up front. When you run into an obstacle, try what you can first.
+When you run into an obstacle, try what you can first. If you recall a workaround, read its source and check that it applies to the current environment before declaring the check blocked.
 
 This is not a mandate to operate unethically or outside the spirit of the work, but to be resourceful.
 
@@ -98,7 +98,6 @@ Anywhere where `log`, `report`, or `record` is mentioned refers to this sections
 Record progress as it happens, as units land, at these levels:
 
 - The thread itself.
-- `update_plan`, `TodoWrite`, `TaskUpdate`
 - **Commits** record each step.
 - **The task** is the working log. [Append an entry](../task-ownership/SKILL.md#log) as each unit lands: what landed, the commit, the state of verification, and what is next. Another agent must be able to resume from the task and the git history alone.
 - **The GitHub issue or pull request** gets significant progress on the deliverable, written for the people who follow it. It is not a working log. An issue may be served by several tasks/work efforts, so say which part your update covers.
@@ -116,14 +115,14 @@ Record progress as it happens, as units land, at these levels:
 Before starting a unit or a task, ask: "How will I prove this worked?" Then verify the real thing directly. Do not infer from proxies, self-reports, or "it compiles".
 
 - Use the result the way its user will, as close to their experience as you can get.
-- When the claim is about a fresh machine (an install, setup steps, a clean clone), or the check would change this workspace, prove it in a disposable [boat](../boat/SKILL.md) sandbox.
-- Read the actual value, not a cached or derived copy. When verification fails, suspect the method of observation before the system.
+- When the claim is about a fresh machine (an install, setup steps, a clean clone), or the check would change this workspace, prove it in a disposable [boat](../boat/SKILL.md) sandbox. When a check could reach shared state, verify its effective destinations and isolation from inside the run before it exercises that path.
+- Read the actual value from its source. When you claim a write took effect, read the result back or use it in the next operation that depends on it. When verification fails, check that you observed the right thing before blaming the system.
 - Take each result from the run that produced it, at the commit you are handing over. A skipped check is not a pass, and a run that went quiet has not finished. If a check cannot run, record what you tried and what remains unverified.
-- Anything you build that reports an outcome starts as failed and says pass only when a marker shows the run completed. An empty run or a crash must not read as success.
+- Start anything you build that reports an outcome in a failed state. Report a pass only when its completion marker is reached. Check that the setup reaches the intended target. When a check expects a refusal, assert the expected failure at that target. A crash or an empty run cannot pass.
 - When verifying delegated work, inspect the output itself (the diff, the file, the behaviour), not the delegate's summary.
 - The strongest proof is a script that re-runs the comparison. Keep its output where a reviewer can re-run it.
 
-**Prove the guards.** A passing suite shows a guard is present, not that it works. A check your change relies on for correctness or safety is proved when breaking it makes a test fail. Prove it with the repository's mutation testing tool, as you would write any other test, and hand over the tool's report so the reviewer can accept it without repeating the run.
+When your change relies on a check for correctness or safety, follow [Prove the guards](references/guard-proof.md).
 
 **Acceptance.** Working is not the same as meeting the user's need. When the bar includes a judgement only the user can make, or the issue or operator asks for it, the work also needs [user-acceptance testing](references/user-acceptance-testing.md). Run it yourself, as the user, before you ask anyone. Acceptance happens only when what you deliver can be used by its user on its own. A part that cannot, such as one child of an epic, is accepted with the whole, where the epic's plan says.
 
@@ -158,9 +157,7 @@ Reread the handoff against its evidence. Each result quoted comes from a run at 
 
 Work is reviewed after the fact, so include evidence that lets a person see the outcome without running anything or reading the transcript: screenshots, recordings, terminal captures, the output of the proving script.
 
-Keep the evidence where the reviewer will look: linked in the pull request, issue and task. Commit it only when it will be reused elsewhere. Upload media as the [`public-assets` skill](../public-assets/SKILL.md) says, and link its URL in GitHub descriptions and comments. A [security fix](../review/references/surfaces.md#security-fix) keeps its evidence private until it is published.
-
-Name a skipped check as unverified. Do not report it as passed.
+Link the evidence from the pull request, issue and task so the reviewer can find it. For public copy and artifacts, name and link the public issue or pull request so a reader can follow the evidence. Keep private task references and workspace details in the internal handoff. Commit evidence only when it will be reused elsewhere. Upload media as the [public-assets skill](../public-assets/SKILL.md) says, and link its URL in GitHub descriptions and comments. A [security fix](../review/references/surface-security.md#security-fix) keeps its evidence private until it is published.
 
 Note the target branch for the PR: Epics often use an epic branch as the target. Stand-alone work the default is `main`. Work meant for an upstream repository targets a branch of our fork, as the [repository standard](../standards/references/repository.md#forks) says. If you are unsure, ask.
 
@@ -180,7 +177,7 @@ The reviewer may ask questions, answer them directly so they can finish their re
 
 ### Check the review result
 
-For each GitHub review round, open the [submitted review](../review/references/surfaces.md#verify-the-submitted-review) from the handoff and verify that it records the round's verdict and reviewed commit. Before handing off or merging an accepted pull request, confirm that the review is `APPROVED` and its commit is the live pull request head.
+For each GitHub review round, open the [submitted review](../review/references/surface-github.md#verify-the-submitted-review) from the handoff and verify that it records the round's verdict and reviewed commit. Before handing off or merging an accepted pull request, confirm that the review is `APPROVED` and its commit is the live pull request head.
 
 If the review is missing, dismissed, or records the wrong verdict or commit, send the round back for the reviewer to complete on GitHub. If the pull request head moved after the review, dispatch a new round for the new head.
 
@@ -190,9 +187,11 @@ The reviewer will return the review surface with a result: Accepted or rejected 
 
 For each finding from the reviewer decide:
 
-- Accept: You will remediate the finding as part of this work.
-- Reject: The finding is incorrect, answer the reviewers thread with why the finding is rejected.
-- Defer: The finding is correct, but does not need to be addressed as part of this work. Explain why. If the work is part of an epic, recommend if the work is part of the epic or not. Epic may be a task and/or an issue, out of epic is always an issue.
+- **Accept.** Fix the finding in this change. When successive findings share a cause, compare a structural change with fixing each case. Give whoever owns the scope the trade-off, the trend in findings across rounds, and the cost of continuing. Check every place the affected claim or behaviour appears. Replay the finding with the same inputs at the last reviewed revision and at the fix, and include the comparison in the handoff.
+- **Reject.** Reply on the review thread with the evidence that the finding is incorrect.
+- **Defer.** When the finding is correct but the fix falls outside the agreed change, explain why. For epic work, recommend whether the epic should take it. Record epic follow-up as a task, an issue, or both as appropriate. Record other follow-up as an issue.
+
+Record the settlement of each round on the review surface, including rounds without blocking findings. Link the submitted review and state the verdict and how each finding was settled. When the task asks for council scores, point to the [council's score table](../review/references/council.md#rounds-and-scores). For a pull request, that table is in its description. Read back the posted replies on their finding threads and link them in the handoff. Report any missing reply separately from the verified fix.
 
 ## When the review closes without you
 
@@ -213,7 +212,7 @@ Do not change the branch between approval and merge: a rebase or a late commit m
 
 When available, check your plan/todo/task built-in tool for outstanding items.
 
-Clean up what you provisioned, as [ledger](../ledger/SKILL.md#clean-up) says: hand off what other work still needs, clean up the rest, and settle the threads you launched. Your ledger is empty when you are done.
+Clean up what you provisioned, as [ledger](../ledger/SKILL.md#clean-up) says. Hand off what other work still needs, clean up the rest, and settle the threads you launched. Inspect the evidence paths the handoff still links. Remove your reproducible output from them and verify who owns the evidence that remains. Your ledger is empty when you are done.
 
 If it is needed beyond your work, it probably should be checked in or documented and provisioned as part of our workspace definition through a raised PR.
 
