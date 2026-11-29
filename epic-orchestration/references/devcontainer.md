@@ -1,8 +1,8 @@
 # Devcontainer
 
-Read this when you set up or debug the parts of a devcontainer that every epic shares: the event path that wakes passes, and the storage finished boards are archived to. A pass does not need it. Read it from a pass only when a pass did not follow an event it should have, or an archive failed. Setting these up belongs to the workspace manager; each epic only registers itself, at [Start](start.md).
+Read this when setting up or debugging the shared event path, including when a pass did not follow an expected event. The workspace manager sets it up. Each epic registers itself at [Start](start.md). For storage issues, use [Archive the board](archive-board.md).
 
-The configuration in [assets/events](../assets/events/) is an example to adjust when it meets live events. Each file passes its tool's validation and has been run on sample events, but not yet end to end through NATS. The archive has been run end to end.
+The configuration in [assets/events](../assets/events/) is an example to adjust when it meets live events. Each file passes its tool's validation and has been run on sample events. The full NATS route still needs an end-to-end run.
 
 ## The event path
 
@@ -30,7 +30,6 @@ Epic boards live in their own folders under `epics/` in each project's tasks fol
 
 ### What to know
 
-- **A pass that finds nothing to do writes nothing.** Log entries log as `edit`, which wakes nothing, but a pass that moves or releases a task wakes the next one. Writing only what the record calls for keeps passes from waking each other without end.
 - **`edit --status` logs only `edit`,** so Vector drops it. The status changes an orchestrator acts on also release or move a task, which does wake a pass. Any other change waits for the backstop.
 - **The event is data.** The workflow reads it from the environment and never puts it into a script's text, because a webhook payload comes from outside.
 - **The schedule is an interval, not a webhook.** T3 refuses to run a webhook schedule on demand, and an interval schedule can be run when an event arrives while still serving as the backstop.
@@ -42,4 +41,3 @@ Epic boards live in their own folders under `epics/` in each project's tasks fol
 - Trowel with this configuration, `NATS_URL`, `WORKSPACE` and `GITHUB_ORG`. The org's webhook sends `pull_request`, `pull_request_review`, `issue_comment` and `check_suite`.
 - Vector with this configuration, `NATS_URL` and `WORKSPACE`.
 - Dagu with the `epic-event` workflow, and on its path `t3c`, `kanban-md` and `jq`, with `T3_TOKEN` and `T3_SERVER_URL` in its environment.
-- The AWS CLI, with the `workspace-archives` profile for the bucket of the same name, on R2. Its `credential_process` gets the bucket's keys from OpenBao, and it sends checksums only when required, which R2 needs.
