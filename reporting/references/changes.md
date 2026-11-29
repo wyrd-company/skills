@@ -1,6 +1,6 @@
 # Changes
 
-Read this when the reader needs to understand a change: a pull request, a diff, a branch, or a change you are proposing.
+Read this when the reader needs to understand an existing change such as a pull request, a diff, or a branch.
 
 ## A change that exists
 
