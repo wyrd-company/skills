@@ -39,4 +39,3 @@ python3 <skill-dir>/scripts/build-deck.py SOURCE.html \
 - Look at every slide in a browser.
 - No slide relies on colour alone: every tag carries text.
 - Test names on a slide are the real test titles.
-- `curl -s <url> | grep -c Reveal.initialize` prints `1`.
