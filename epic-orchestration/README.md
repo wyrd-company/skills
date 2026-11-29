@@ -15,7 +15,25 @@ This skill runs an epic from handoff through acceptance and cleanup. It covers t
 
 ## Sources
 
-The skill is written in our own words. It draws on no other skill.
+The skill is written in our own words. Swarm keeps pstack's race names `first pass`, `rank all` and `best-of`. Links to source repositories point to the commits we read.
+
+| Source | License | What we drew on |
+| --- | --- | --- |
+| [cursor/plugins](https://github.com/cursor/plugins/tree/ae5650febf4320793844c12c4adaa937f417f8da/pstack/skills), `pstack`'s `arena` and `swarm`, read through the [pstack-portable](https://github.com/theoklitosBam7/pstack-portable/tree/ca3b1f2ee559fa15c3e9d2fbda01ac98560ade84/skills) port | MIT | In Arena, candidates see only their task. Judges read each submission in full, grade it against each criterion and refer to candidates by label. The judge chooses a base, incorporates the best ideas from the other candidates and can judge the remaining candidates when one drops out. Swarm runs races among arms working on one brief and decides them by `first pass`, `rank all` or `best-of`. |
+| [ben-alkov/the_swarm](https://github.com/ben-alkov/the_swarm/tree/54773289162ee71300e7b6e800634b7be0dd806b/src/skills), `swarm-map-reduce` and `swarm-swarm` | GPL-3.0-or-later, with the Geographic Use Restriction Addendum | Map-Reduce draws on its ideas for assigning mappers independent chunks, having a reducer wait for the mappers and batching a large split. Swarm draws on its idea of workers choosing and claiming their own tasks in a common queue, with a set number of workers active at once. |
+
+The rest is our own. Our earlier `epic-orchestration` skill, developed from May to October 2026 in our previous skills repository, supplied the pass rules.
+
+- The orchestrator delegates the epic's work to its children.
+- One actor controls each task, and its release cues the handoff.
+- Passes write status to repair the board. Releases advance the task.
+- The orchestrator decides within its authority, uses the one-way-door test, chooses the smallest coherent solution and checks the code before narrowing a capability.
+- The epic starts with a branch and a draft pull request opened with an empty commit. The pull request includes **What landed**.
+- Each epic branch has one review in flight. The orchestrator enforces merge order and handles the `rebase expected` verdict.
+- Dispatch has a preflight, uses a cherry-picked reference commit when children must ship a shared file and names the end-to-end test owner.
+- Passes recover stale claims and blocks, run acceptance on the epic and finalize it.
+
+Our November 2026 skills drafts supplied the five patterns and how to run them, including arenas judged by operators, a council or a single judge, chain links that each write the next link, swarm leaders and drones, and batches of mapper and reducer tasks. Lessons from our epics, vetted from memory notes, supplied the temporary backstop and the instructions for publishing a Git-backed board.
 
 ### Formats and tools
 
