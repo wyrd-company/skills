@@ -48,7 +48,7 @@ Keep shared skills generic. A rule or pointer that holds for one workspace or pr
 
 An overlay is read with its skill, so give it only the local rule or pointer and the scope where it applies. Every discovered project overlay is included in the shared view; the agent's current directory does not select one. A rule for one project must say which project it applies to.
 
-An overlay never changes a skill's description. Keep the shared skill's trigger intact; a distinct kind of work needs its own skill. Use [CONTRIBUTING.md](https://github.com/wyrd-company/skills/blob/main/CONTRIBUTING.md#building-overlays-the-interface-for-skills-sync) for the overlay layout, merge rules and validation, and [Workspace](workspace.md#skill-overlays) for the folders and rebuilding.
+An overlay never changes a skill's description. Keep the shared skill's trigger intact; a distinct kind of work needs its own skill. Use [CONTRIBUTING.md](https://github.com/wyrd-company/skills/blob/main/CONTRIBUTING.md#building-overlays-the-interface-for-skills-sync) for the overlay layout, merge rules and validation, and [Project setup](project-setup.md#skill-overlays) for the folders and rebuilding.
 
 ## AGENTS.md
 
