@@ -1,6 +1,6 @@
 # Arena
 
-Read this on every pass of an epic whose **Pattern** section names Arena, and when you are asked to judge one. Gladiators build competing candidates to one brief, each on its own branch. Judges grade every candidate against the rubric, a ruling picks the base and the ideas to graft, and a synthesis task builds the result. Only the synthesis merges. How the arena was set up is in [planning's Arena](../../epic-planning/references/arena.md).
+Read this on every pass of an epic whose **Pattern** section names Arena. Gladiators build competing candidates to one brief, each on its own branch. Judges grade every candidate against the rubric, a ruling picks the base and the ideas to graft, and a synthesis task builds the result. Only the synthesis merges. How the arena was set up is in [planning's Arena](../../epic-planning/references/arena.md).
 
 ## How it moves
 
@@ -60,9 +60,9 @@ Name each candidate pull request by a letter, not by its model or gladiator, so 
 - **Neither:** escalate once, with the judging prompt. Its verdict is the ruling.
 
 ```text
-Judge the arena of epic task <id> on board <dir>, with the epic-orchestration skill's arena reference. Return your verdict, and do not write to the epic task.
+Judge the arena of epic task <id> on board <dir>, with the epic-orchestration skill's Arena judging reference. Return your verdict, and do not write to the epic task.
 ```
 
 ```text
-Combine the arena verdicts of epic task <id> on board <dir> into a ruling, with the epic-orchestration skill's arena reference. Return the ruling, and do not write to the epic task.
+Combine the arena verdicts of epic task <id> on board <dir> into a ruling, with the epic-orchestration skill's Arena judging reference. Return the ruling, and do not write to the epic task.
 ```
