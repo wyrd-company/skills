@@ -41,13 +41,14 @@ Hand off to the thread or task that will use it next, and when nothing will, to 
 
 ## Clean up
 
-Use `ledger release <key>` after confirming a resource is gone. To remove a specific resource, preview with `ledger clean --dry-run <key>` and run `ledger clean <key>`. When resources depend on each other, clean them by key in the order they can be removed. For a checked-out branch, follow [Removing a worktree and its branch](references/worktree-cleanup.md).
+Use `ledger release <key>` after confirming a resource is gone. To remove a specific resource, preview with `ledger clean --dry-run <key>` and run `ledger clean <key>`. When resources depend on each other, make one cleanup call per key in the order the resources can be removed. For a checked-out branch, follow [Removing a worktree and its branch](references/worktree-cleanup.md).
 
 With no keys, `ledger clean` tears down the entire selected ledger. Use it when every entry is in scope for teardown and the thread is settled or the task is closed.
 
 1. Run `ledger list` and hand off anything other work still needs.
-2. Run `ledger clean --dry-run` to preview the whole ledger, then `ledger clean`. It releases entries whose `--verify` says they are gone and runs cleanup for the rest, releasing those that succeed.
-3. Follow any instructions on entries it keeps, and retry failed cleanup by key. Release a key once its resource is gone. Hand off what you cannot remove, such as a pull request still under review.
+2. Follow [Removing a worktree and its branch](references/worktree-cleanup.md) for each worktree and its associated branch entries. Clean the worktree first, then its branch entries, using one call per key and verifying each removal. Continue once every worktree and associated branch entry has been cleared or handed off.
+3. Run `ledger clean --dry-run` to preview the remaining entries, then `ledger clean`. It releases entries whose `--verify` says they are gone and runs cleanup for the rest, releasing those that succeed.
+4. Follow any instructions on entries it keeps, and retry failed cleanup by key. Release a key once its resource is gone. Hand off what you cannot remove, such as a pull request still under review.
 
 Teardown is done when `ledger list` is empty.
 
