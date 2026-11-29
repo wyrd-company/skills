@@ -1,6 +1,6 @@
 # Dependencies
 
-Read this when evaluating, adopting, vendoring, forking, pinning, auditing, updating, reviewing or removing a dependency or piece of infrastructure software: language packages, package managers, runtimes, container base images and CI actions. Every repository also carries `renovate.json` and committed lockfiles, and `LICENSES/` when it includes third-party code or assets, as the [repository standard](repository.md) specifies. Not for choosing an application's primary framework ([stack](stack.md)) or installing tools into a devcontainer ([workspace](workspace.md)).
+Read this when evaluating, adopting, vendoring, forking, pinning, updating, reviewing or removing a dependency or piece of infrastructure software: language packages, package managers, runtimes, container base images and CI actions. For release cooldowns, install scripts and audits, read [Dependency security](dependency-security.md). Every repository also carries `renovate.json` and committed lockfiles, and `LICENSES/` when it includes third-party code or assets, as the [repository standard](repository.md) specifies. Not for choosing an application's primary framework ([stack](stack.md)) or installing tools into a devcontainer ([workspace](workspace.md)).
 
 ## Build, adopt, vendor or fork
 
@@ -30,13 +30,6 @@ Read this when evaluating, adopting, vendoring, forking, pinning, auditing, upda
 
 - **Verify the pinned toolchain.** When a pin changes, run the affected checks in a clean environment and verify that they use the pinned versions.
 
-## Supply-chain security
-
-- **Enforce a 3-day release cooldown.** Require newly published package versions to soak for 3 days before Renovate proposes them or a package manager installs them (for example `minimumReleaseAge: "3 days"` in Renovate and `minimumReleaseAge: 4320` minutes in pnpm), so fresh account-takeover and typosquatting releases are caught upstream before landing. Bypass the cooldown only for an urgent security fix, naming the advisory in the pull request.
-- **Disable install lifecycle scripts by default.** In JavaScript and TypeScript repositories, block arbitrary `postinstall` execution (`ignore-scripts=true` or pnpm's `onlyBuiltDependencies` allowlist) and allow only packages that compile native code.
-- **Audit vulnerabilities and licenses in CI.** Run offline license and policy checks (such as `cargo deny` license rules) in `task check`, and run live vulnerability audits (`cargo audit`, `pnpm audit`, `pip-audit`, or `osv-scanner`) in CI when a manifest or lockfile changes and on a scheduled workflow so a newly published advisory does not block unrelated pull requests. When an advisory is unreachable in the repository, record a scoped, time-boxed ignore with the reason and review date rather than suppressing the check globally.
-- **Record third-party licenses for included code or assets.** Any vendored or bundled third-party code or asset carries its license file in `LICENSES/` ([repository](repository.md#license)).
-
 ## Updating and reviewing
 
 - **Put an update plan in place when adopting or forking.** Whenever adopting infrastructure software, adding a dependency reference in the project folder's `references/` directory, or creating a fork, put a mechanism in place to keep it current right away (or at the next opportunity if missed): [Renovate](repository.md#files), a scheduled Dagu workflow ([workspace](workspace.md#fit-one-workspace-to-its-needs)), or checks during development tasks or deployments. When the mechanism cannot be implemented immediately, check whether an issue or task already tracks it and file one if none exists.
@@ -61,11 +54,8 @@ Prefer an automated check over a review habit ([instructions](instructions.md#ev
 | Rule | Enforced by |
 |---|---|
 | Lockfile freshness and reproducibility | CI (`--frozen-lockfile` / `--locked`) |
-| No automerge, weekly lockfile maintenance and 1-day npm cooldown | Organisation Renovate preset ([`renovate.json`](../assets/repository/renovate.json)) |
-| 3-day cross-ecosystem cooldown, update grouping, SHA-pinned actions and image digests | Repository Renovate and package-manager configuration and pull request review (tracked for the organisation preset in [wyrd-company/.github#27](https://github.com/wyrd-company/.github/issues/27)) |
+| No automerge and weekly lockfile maintenance | Organisation Renovate preset ([`renovate.json`](../assets/repository/renovate.json)) |
+| Update grouping, SHA-pinned actions and image digests | Repository Renovate and package-manager configuration and pull request review (tracked for the organisation preset in [wyrd-company/.github#27](https://github.com/wyrd-company/.github/issues/27)) |
 | Keeping infrastructure applications, `references/` clones and forks current | Renovate, scheduled Dagu workflows, deployment/task checks, or a tracked issue or task |
-| Blocked install lifecycle scripts | Repository package-manager configuration (`.npmrc` or `pnpm-workspace.yaml`) |
-| Licenses and dependency policy | `task check` / CI (`cargo deny` and ecosystem policy checks) |
-| Known vulnerabilities | CI on manifest or lockfile changes and on a scheduled workflow (`cargo audit`, `pnpm audit`, `pip-audit`, `osv-scanner`) |
 | Unused dependencies | `task lint` or scheduled cleanup (`knip`, `cargo-machete`, `deptry`) |
 | Release-note and behavioural review | Pull request review |
