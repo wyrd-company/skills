@@ -45,7 +45,7 @@ The patterns put the next step into the work itself: a chain link writes the nex
 
 One actor controls a task at a time: it has write authority over the task's branch and worktree, and it keeps the task's log. The claim says who.
 
-- **The cue is the release.** Act on the holder's status change and claim release, subject to the named handoff rule below. Wait while the handoff note is under a live claim.
+- **The cue is the release.** An executor saying it is ready is not the event you act on. Act on the holder's status change and claim release, subject to the named handoff rule below. Wait while the handoff note is under a live claim.
 - **A named handoff keeps work in progress.** Before applying any pattern, dispatch or race rule to a task in `review`, read its latest handoff note. When the note starts with `TASK HANDOFF from`, as defined in [task-ownership](../task-ownership/SKILL.md), treat the task as `in-progress` for every such rule, including tests for a release or for all arms in `review`. Leave resumption to the named receiver. Escalate the stalled handoff if the receiver's thread has stopped or cannot be found, or if one backstop interval has elapsed since release and the receiver has yet to claim the task.
 - **Write status to repair, never to advance.** Advancing is the holder's job. Do not move a task towards `review` because you judged it ready, and do not claim a task on someone else's behalf. Repair is yours, as [recovery](references/recovery.md) describes.
 - **The task record outranks the plan.** If they disagree, the plan is wrong.
