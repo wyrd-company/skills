@@ -9,12 +9,13 @@ Everyday replies are covered by the core instructions in `workspace-dotfiles`; t
 | [SKILL.md](SKILL.md) | The reader and question, shape, checking, and the choice of case and delivery channel |
 | [references/text-figures.md](references/text-figures.md) | Pseudocode, trees, shape diffs and Mermaid in a reply |
 | [references/walkthroughs.md](references/walkthroughs.md) | Explaining code along one path |
-| [references/changes.md](references/changes.md) | Explaining a change that exists, and proposing one |
+| [references/changes.md](references/changes.md) | Explaining an existing change |
+| [references/change-proposals.md](references/change-proposals.md) | Describing and recommending a proposed change |
 | [references/briefs.md](references/briefs.md) | Briefs for a reader outside the work, and evidence roles |
 | [references/diagrams.md](references/diagrams.md) | Diagrams that stand on their own |
 | [references/interactive.md](references/interactive.md) | When a page should be interactive, and building it |
-| [references/decks.md](references/decks.md) | Deck sources and the build script |
-| [references/postplan.md](references/postplan.md) | Publishing to and reading from Postplan |
+| [references/decks.md](references/decks.md) | Deck sources, local builds and visual checks |
+| [references/postplan.md](references/postplan.md) | Publishing pages and decks to Postplan, updating them and reading them |
 | [references/workspace-site.md](references/workspace-site.md) | Serving a page through the workspace's Caddy |
 | [scripts/build-deck.py](scripts/build-deck.py) | Builds a reveal.js deck from a source fragment and uploads it to Postplan |
 | [assets/deck/VERSIONS.md](assets/deck/VERSIONS.md) | The vendored reveal.js and highlight.js files, and their versions |
