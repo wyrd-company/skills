@@ -32,22 +32,22 @@ Split the work into independent chunks, work them in parallel with uniform mappe
 
 ### Pre-requisites
 
-- A target that splits into at least two chunks. If it yields fewer, it is not a map-reduce.
+- Map-Reduce requires two or more chunks.
 
 ### Phase: Split
 
-Partition the target into chunks:
+Choose how to divide the work.
 
 - `by-module`: the modules to be changed or created, one chunk each.
 - `by-deliverable`: the distinct deliverables of the epic, one chunk each.
-- `by-directory`: the top-level directories of the target path, one chunk each.
+- `by-directory`: use each immediate subdirectory of the target as one chunk.
 - `manual`: when none of these fit, find what does and use it to draw the boundaries.
 
-The number of chunks is the number of mappers.
+Assign one mapper to each chunk.
 
 ### Phase: Batches
 
-A reducer takes at most seven mappers. With more chunks than that, group them into batches, each with its own reducer, and add a reducer above the batch reducers to reconcile their results. Batching can nest as deep as it needs to.
+Give each reducer the outputs of up to seven mappers. For a larger split, group the chunks into batches. Give each batch its own reducer and put another reducer above them to reconcile the batch results. Add more levels of reducers as needed.
 
 A later generation may split again and run another map-reduce on the result.
 
