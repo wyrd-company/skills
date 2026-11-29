@@ -14,7 +14,7 @@ A folder with an `index.html` uploads as a multi-page document, with pages linke
 
 ## Publish a deck
 
-Use [Decks](decks.md) for the source, local build and visual checks.
+Use [Decks](decks.md) for the source, local build and visual checks. See [Publish](#publish) for Postplan's account limits, file validation and receipt.
 
 Run the build from a checkout of the repository the deck is about, with `--out` inside it. Postplan reads the repository from the Git checkout that contains the uploaded file. Check that the checkout's `origin` is the repository you expect.
 
