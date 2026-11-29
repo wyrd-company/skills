@@ -19,20 +19,14 @@ Read this when the reader asked for slides, will present the material, or wants 
 
 Keep the source fragment somewhere that outlives the container, not in `/tmp`: in `/workspace/briefings/<task>/` when that folder exists, otherwise beside the work it reports on. Record its path with the Postplan draft id. Later revisions are rebuilt from the source, not reconstructed from the published page.
 
-## Build and publish
-
-Run the build from a checkout of the repository the deck is about, with `--out` inside it. Postplan reads the repository from the Git checkout that contains the uploaded file. Check that the checkout's `origin` is the repository you expect.
+## Build
 
 ```sh
 python3 <skill-dir>/scripts/build-deck.py SOURCE.html \
-  --title "Session storage spike" --out ./deck.html \
-  --upload --description "Delivery brief: session storage spike"
+  --title "Session storage spike" --out ./deck.html
 ```
 
-- The first upload, without `--draft`, creates a draft and prints its URL and id. Record the id with the source path.
-- Later rounds pass `--draft <id>` to update the same URL.
 - `--scroll` builds one long scrolling page instead of paged slides.
-- After uploading, run `postplan list` and check that the draft shows the expected repository. When it shows `no repo` or the wrong one, upload again from the right checkout.
 
 ## Check
 
