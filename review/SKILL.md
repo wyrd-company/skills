@@ -34,17 +34,26 @@ The task's `risk` sets the lowest level. Raise it when the review shows more ris
 
    Put your full thread id in the entry: the claim is released at the end of the round, and the entry is what points the next round, and the task audit, at your transcript. The round number is one more than the last result entry, `REVIEW ROUND <n>: <result>`, or 1 when there is none. The `STARTED` and `TRIAGE` entries do not count.
 
-2. **Check the surface before reading it.** The surface is [one you may review on](references/surfaces.md#which-surface), it is on the repository the work targets and targets the branch the work is meant to integrate into, its head matches the head of the task branch, and the base has not moved under the branch. A review of a surface that will never merge is wasted. If any of these fails, reject the surface, as below, and stop. The [surface](references/surfaces.md) reference has the commands.
+2. **Check the surface before reading it.** Confirm it is [one you may review on](references/surfaces.md#which-surface). For work headed for integration, check the repository, target branch, task branch head and base. Pin the subject using the procedure for the surface. If a check fails, reject the surface and stop.
+   - [GitHub pull request](references/surface-github.md) when reviewing a pull request.
+   - [Repository-local review](references/surface-gitpr.md) when the review uses `gitpr`.
+   - [Security fix](references/surface-security.md) when the fix uses a private advisory.
+   - [Review without a pull request](references/surface-evidence.md) when reviewing another approved surface.
 3. **Read the contract.** The issue's goal, the task's Definition of Done, its soft claims and constraints, the handoff, and any previous rounds' findings. The [task-authoring](../task-authoring/SKILL.md) skill says what each part of a task promises.
 4. **Review the work** at its level, with the reference for its kind:
    - [code](references/code.md): source, tests, scripts, configuration, CI.
+   - [Code evidence](references/code-evidence.md) when judging or rerunning code proof.
    - [documents](references/documents.md): documentation, designs, specifications, and instructions written for agents, such as skills, prompts and `AGENTS.md`.
+   - [Designs and specifications](references/designs.md) when reviewing a design, specification or spike.
+   - [User documentation](references/user-docs.md) when reviewing product documentation.
+   - [Agent instructions](references/agent-instructions.md) when reviewing skills, prompts, briefs or `AGENTS.md` files.
+   - [Visual review](references/visual.md) when running a Visual lens.
 
    Round 1 reads the whole change. Later rounds at `low` and `normal` read what changed since the last round, and at `high` the whole change again. Read more when that change reaches into code you approved. A round after a rebase expected is the exception at every level: it checks what the rebase changed, as below.
 5. **Check how the previous round's findings were settled,** as below.
-6. **Verify each finding before you report it.** A finding is a claim about the work, and it needs the evidence its severity implies. Point at the line, and for P0 and P1 show the failure: a command, a test, a trace. A finding you could not confirm is a `Q`.
-7. **Decide** the result and deliver it on [the surface](references/surfaces.md). For a pull request, verify that the verdict is recorded before merging or handing off a completed round.
-8. **Merge** only when you are authorized and every gate holds.
+6. **Verify each finding before you report it.** A finding is a claim about the work, and it needs the evidence its severity implies. Point at the line, and for P0 and P1 show the failure: a command, a test, a trace. A finding you could not confirm is a `Q`. Verify claims in the proposed fix by the same standard.
+7. **Decide** the result and deliver it using the surface reference selected in [step 2](#the-round). For a pull request, verify that the verdict is recorded before merging or handing off a completed round.
+8. **Follow [Merge](#merge)** for an accepted change headed for integration.
 9. **Hand off.**
 
 ## Findings
@@ -63,14 +72,14 @@ Each finding is one problem, anchored to the line it is about, with the fix or t
 P1: <problem>. <fix>.
 ```
 
-- Name the exact file, line and symbol.
+- Name the exact file, line and symbol. List independently checkable parts of a remedy separately.
 - Give the reason when the risk is not obvious from the line.
 - No praise, no hedging outside a `Q`, no "consider refactoring" without a target.
-- A pre-existing problem the change exposes is a finding about the exposure. The rest goes in an issue.
+- A defect the change introduces, worsens or exposes is a finding about what changed. Other inherited defects go in an issue.
 
 ### The previous round
 
-Read every finding of the previous round with the executor's reply:
+Read each original finding and the executor's reply. Check each part of the finding at the current head, including other places that make the same promise and any boundary the fix adds:
 
 - **Addressed:** the change is at the current head, and its validation covers the finding.
 - **Rejected:** accept the reasoning when its evidence holds. Otherwise say why the finding stands.
@@ -94,24 +103,7 @@ Escalate when you cannot decide: a finding the executor and you still disagree o
 
 ## Merge
 
-You merge only when the dispatch says to merge on acceptance, or the task's **Review** section gives you merge authority. Then you merge at the moment you accept, because only then do all of these hold, each checked by you in this round:
-
-1. The change is accepted.
-2. The base head has not moved since you checked the surface.
-3. The surface head is the head you reviewed, and matches the task branch.
-4. No task has to merge ahead of this one: its dependencies, its blocked mark, and in an epic the merge queue.
-5. When the merge makes commits public for the first time, such as a local `gitpr` review merged into a branch of a public repository, those commits hold no secrets and no local or identifying values: machine paths, account names, internal URLs. A pull request on a public repository is already public, so this gate holds for it.
-
-Merge fast-forward only, and do not rebase first: a rebase after acceptance merges code you did not review. If a gate fails, do not merge, and the round's result follows from the gate:
-
-| Gate failed | Result |
-|---|---|
-| 1 | Rejected |
-| 2 or 4 | Change approved, rebase expected |
-| 3: the branch has commits after the head you reviewed | Rejected, with a finding naming the commits. The next round reviews them. |
-| 5 | Rejected, with a P0 for each value found. Escalate as well. |
-
-Without merge authority, accept and hand off. The operator merges, and closes the task.
+Use the [merge gates](references/merge.md) to decide whether to merge or hand off. Merge only when the dispatch or task gives you authority and every gate holds.
 
 ## Without a task
 
@@ -122,14 +114,14 @@ Small work can go straight to a pull request, with no task. Then the issue, or t
 Log the round with [the review handoff](assets/review-handoff.md), and release the claim.
 
 - **You merged:** close the task, as [task-ownership](../task-ownership/SKILL.md#finish) describes.
-- **Otherwise:** leave it in `review`, released. The entry says what comes next: the executor remediates or rebases, or, once accepted, the operator merges and closes the task.
+- **Otherwise:** leave it in `review`, released. Record what comes next. The executor remediates or rebases when called for. For an accepted change, name who has merge authority and any outstanding gates.
 
 ```bash
-kanban-md edit $TASK_ID --dir $BOARD_DIR --claim $THREAD --timestamp --append-body "${HANDOFF}"
-kanban-md edit $TASK_ID --dir $BOARD_DIR --claim $THREAD --release
+kanban-md edit "$TASK_ID" --dir "$BOARD_DIR" --claim "$THREAD" --timestamp --append-body "${HANDOFF}"
+kanban-md edit "$TASK_ID" --dir "$BOARD_DIR" --release
 ```
 
-Check that the log entry landed before you release. A task left claimed by its reviewer cannot be picked up by anyone else.
+Check that the result is in the log before releasing the claim. After release, confirm that the result is still recorded, the task is in `review`, and the claim is clear.
 
 Notify whoever dispatched the review. In an epic, the release wakes the next pass.
 
@@ -138,8 +130,13 @@ Notify whoever dispatched the review. In an epic, the release wakes the next pas
 - [Triage](references/triage.md): at the start of every review, to set its level from the work's risk.
 - [Code](references/code.md): when the work changes code, tests, scripts, configuration or CI.
 - [Documents](references/documents.md): when the work is prose: documentation, a design, a specification, or instructions for agents.
+- [Designs and specifications](references/designs.md) for a design or spike, [user documentation](references/user-docs.md) for product docs, and [agent instructions](references/agent-instructions.md) for prompts, skills and other instructions.
+- [Code evidence](references/code-evidence.md) when checking tests or measurements.
+- [Visual review](references/visual.md) when running a Visual lens.
 - [Lenses](references/lenses.md): at `high`, to run fresh reviewers that each read the work for one question.
 - [Task audit](references/task-audit.md): at `normal` and `high`, to read the task's log and transcript for what the operator should still scrutinize.
 - [Council](references/council.md): when the task sets `council`, or the operator asks for one.
-- [Surfaces](references/surfaces.md): which surfaces are approved, and how to check, comment on and decide a GitHub pull request, a `gitpr` review or a security fix.
+- [Surfaces](references/surfaces.md) for approval and findings rules common to every review.
+- [GitHub pull request](references/surface-github.md), [repository-local review](references/surface-gitpr.md), [security fix](references/surface-security.md), or [review without a pull request](references/surface-evidence.md) for the procedure on that surface.
+- [Merge gates](references/merge.md) when authorized to merge or handing off an approved merge.
 - [Epic](references/epic.md): when the task is a child of an epic: the merge queue, publishing to the epic pull request, and what you never write.
