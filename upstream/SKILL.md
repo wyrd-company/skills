@@ -1,12 +1,12 @@
 ---
 name: upstream
 description: >
-  Use when you raise an issue, comment or pull request on a project outside Wyrd Company, post one for the operator, or handle a reply, review, label or state change on one. Covers checking that the problem is upstream's, the project's own rules, the voice of outside posts, the operator's approval, posting as the operator, watching what was posted, and ending a watch. Not for the fork branches an upstream pull request moves through (`standards`), reaching a person in Discord (`contact`), or how the watcher works inside (its own skill in workflows).
+  Use when you raise an issue, comment or pull request on a project outside our organization, post one for the operator, or handle a reply, review, label or state change on one. Covers checking that the problem is upstream's, the project's own rules, the voice of outside posts, the operator's approval, posting as the operator, watching what was posted, and ending a watch. Not for the fork branches an upstream pull request moves through (`standards`), reaching a person in Discord (`contact`), or how the watcher works inside (its own skill in workflows).
 ---
 
 # Upstream
 
-An outside project is one Wyrd Company does not own. Our GitHub App can read its public repositories but cannot write to them, so everything posted there goes out under the operator's own GitHub account. The operator approves the exact text first. An agent may then post it for them.
+An outside project is one our organization does not own. Our GitHub App can read its public repositories but cannot write to them, so everything posted there goes out under the operator's own GitHub account. The operator approves the exact text first. An agent may then post it for them.
 
 ## Before drafting
 
