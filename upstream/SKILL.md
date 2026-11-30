@@ -30,7 +30,7 @@ Before you ask for approval, check the draft against the voice's checklist and, 
 
 ## The operator's approval
 
-Show the operator, in the thread, the exact title and body to post and the exact target: the repository, the issue or pull request, or the review comment being replied to. Post only after they say yes to it in the thread. A Discord message can tell them a draft is waiting, but a yes there does not approve it. When the text or the target changes after their yes, even by a word, show it again: their approval covers what they saw.
+Show the operator, in the thread, the exact title and body to post and the exact target: the repository, the issue or pull request, or the review thread being replied to. GitHub takes a review-thread reply only against the thread's first comment: when the change links a reply, read its `in_reply_to_id` (`gh api repos/<owner>/<repo>/pulls/comments/<id> -q .in_reply_to_id`) and name that first comment as the target. Post only after they say yes to it in the thread. A Discord message can tell them a draft is waiting, but a yes there does not approve it. When the text or the target changes after their yes, even by a word, show it again: their approval covers what they saw.
 
 When the operator posts it themselves instead, ask them for the URL of what they posted, and go on to [Watch it](#watch-it).
 
@@ -39,7 +39,7 @@ When the operator posts it themselves instead, ask them for the URL of what they
 `gh --as-user` runs `gh` with the operator's own login on this machine. It stands in for the operator pasting the text and clicking: the operator is the one posting, and the agent is their hands. Post outside only this way, never through the GitHub App, which cannot write there.
 
 1. Run `gh --as-user api user -q .login`. It must print the approving operator's GitHub login. When it prints another login, post nothing and tell the operator. When there is no login, ask the operator to run `gh auth login` themselves. Agents never log in.
-2. Write the postable text, and nothing else, to a scratch file, and post it with `--body-file`: `gh --as-user issue create --repo <owner>/<repo> --title <title> --body-file <file>`, `gh --as-user issue comment <issue-or-pull-request-url> --body-file <file>`, a reply in a pull request review thread with `gh --as-user api repos/<owner>/<repo>/pulls/<number>/comments/<review-comment-id>/replies -F body=@<file>`, or `gh --as-user pr create --repo <owner>/<repo> --head <fork-owner>:<branch> --title <title> --body-file <file>`.
+2. Write the postable text, and nothing else, to a scratch file, and post it with `--body-file`: `gh --as-user issue create --repo <owner>/<repo> --title <title> --body-file <file>`, `gh --as-user issue comment <issue-or-pull-request-url> --body-file <file>`, a reply in a pull request review thread with `gh --as-user api repos/<owner>/<repo>/pulls/<number>/comments/<thread-comment-id>/replies -F body=@<file>`, or `gh --as-user pr create --repo <owner>/<repo> --head <fork-owner>:<branch> --title <title> --body-file <file>`.
 3. Open the URL it prints and check that the post shows the approved text.
 
 ## Watch it
