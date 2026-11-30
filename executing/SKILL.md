@@ -161,6 +161,8 @@ Link the evidence from the pull request, issue and task so the reviewer can find
 
 Note the target branch for the PR: Epics often use an epic branch as the target. Stand-alone work the default is `main`. Work meant for an upstream repository targets a branch of our fork, as the [repository standard](../standards/references/repository.md#forks) says. If you are unsure, ask.
 
+Use a conventional commit-style PR title. When the repository's documentation specifies a different title convention, follow that convention.
+
 Open the review on the surface [surfaces](../review/references/surfaces.md#which-surface) allows: a GitHub pull request (push the branch and open the pull request), unless the work is a security fix or the operator approved another surface. The reviewer rejects any other. When no allowed surface is open to you, stop and ask the operator. Do not choose another surface yourself.
 
 ### Independent review
