@@ -44,12 +44,7 @@ Read this when evaluating, adopting, vendoring, forking, pinning, updating, revi
 
 ## Asking upstream for a change
 
-Apply this to an issue, issue comment, discussion or pull request.
-
-- **Reproduce with stock tools and supported configuration.** Remove local wrappers, shims and overrides from the reproduction. When the problem occurs only in our setup, fix or document it on our side.
-- **Check upstream's intended use.** Read the documentation and any agent skills, design principles or contributor guidance the project ships. Adopt the documented workflow when it meets the need.
-- **Post where the problem lives.** Trace it to the repository responsible for the behaviour and use that project's reporting channel. When an open issue already covers the problem, add your evidence there.
-- **Check whether outside contributions are welcome.** Read the repository's `CONTRIBUTING.md`, the organisation's default guide and the merge history of outside pull requests. When the project welcomes contributions, offer to open a pull request with the fix and its test. Bring conditions such as discussion-first rules or authorship statements to the operator with the draft. Follow [executing's approval guidance](../../executing/SKILL.md#when-to-decide-and-when-to-ask) for sending it.
+An issue, comment, discussion or pull request to a project we do not own follows the [upstream skill](../../upstream/SKILL.md).
 
 ## Pruning and lifecycle
 
@@ -68,4 +63,4 @@ Prefer an automated check over a review habit ([instructions](instructions.md#ev
 | Keeping infrastructure applications, `references/` clones and forks current | Renovate, scheduled Dagu workflows, deployment/task checks, or a tracked issue or task |
 | Unused dependencies | `task lint` or scheduled cleanup (`knip`, `cargo-machete`, `deptry`) |
 | Release-note and behavioural review | Pull request review |
-| Upstream requests | Review the draft against this standard before the operator approves it |
+| Upstream requests | Review the draft against the [upstream skill](../../upstream/SKILL.md) before the operator approves it |
