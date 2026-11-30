@@ -45,10 +45,10 @@ When the operator posts it themselves instead, ask them for the URL of what they
 Add the watch as soon as the item is posted, whoever posted it:
 
 ```sh
-upstream-watch add <issue-or-pull-request-url>
+upstream-watch add <issue-or-pull-request-url> --project <absolute path of the project that raised it>
 ```
 
-For a comment on an existing issue, give the issue's URL. The watch list is `/workflows/local/upstream-watches.yml`. Commit it and push it to the workspace branch, so the watch survives a rebuilt container. What the watcher notices, and how often it looks, is in its own skill at `/workflows/main/skills/upstream-watch/SKILL.md`.
+For a comment on an existing issue, a comment URL or the issue's URL both work. `--operator <login>` names the account that posted when it is not the `gh --as-user` login. The watch list is `/workflows/local/upstream-watches.yml`. Commit it and push it to the workspace branch, so the watch survives a rebuilt container. What the watcher notices, and how often it looks, is in its own skill at `/workflows/main/skills/upstream-watch/SKILL.md`.
 
 ## Handle a change
 
