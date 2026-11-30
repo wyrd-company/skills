@@ -27,7 +27,7 @@ A checkpoint is dispatched like any other child. Its work is to run the combined
 
 ## Review and merge
 
-Several children can be released for review at once. Queue them, one review in flight, as [review and merge](review-and-merge.md) describes. Put first the child that the most waiting children depend on, and otherwise keep the order they were released in.
+Several children can be released for review at once. Queue them, one review in flight, as [Review queue](review-queue.md) describes. Put first the child that the most waiting children depend on, and otherwise keep the order they were released in.
 
 ## On each pass
 

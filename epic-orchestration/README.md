@@ -7,7 +7,8 @@ This skill runs an epic from handoff through acceptance and cleanup. It covers t
 | [SKILL.md](SKILL.md) | The pass, its authority and the record it reads |
 | [Start](references/start.md) | Claim, branches, pull requests, schedule and first dispatches |
 | [Dispatch](references/dispatch.md) and [Parallel siblings](references/parallel-siblings.md) | Dispatch preflight, prompts, model selection and integration between siblings |
-| [Review and merge](references/review-and-merge.md) | Review eligibility, checks, merge order and authority |
+| [Review queue](references/review-queue.md) | Review handoff, CI, reviewer slots and queue order |
+| [Merge a child](references/merge-child.md) | Merge authority, gates and checks after a merge |
 | [Decide](references/decide.md) | How to make and record a ruling |
 | [Recovery](references/recovery.md) | Blocked work, stale claims and incomplete handoffs |
 | [Deferred findings](references/deferred-findings.md) | How to resolve a finding a reviewer deferred |

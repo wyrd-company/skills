@@ -40,7 +40,7 @@ A dispatched drone that finds nothing to pick stops without writing anything.
 
 ## Review and merge
 
-Every drone's task merges into the epic branch on its own, through the queue in [review and merge](review-and-merge.md). A reviewer who finds a drone undoing or duplicating another's work rejects it and says so: the swarm's boundaries are not clear.
+Every drone's task merges into the epic branch on its own, through the queue in [Review queue](review-queue.md). A reviewer who finds a drone undoing or duplicating another's work rejects it and says so: the swarm's boundaries are not clear.
 
 ## On each pass
 
