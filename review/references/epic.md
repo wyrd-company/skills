@@ -1,6 +1,6 @@
 # Epic
 
-Read this when the task you review is a child of an epic. The orchestrator dispatches reviews one at a time per epic branch, and keeps the order in the epic task's log. Epic orchestration covers the pass's [review queue](../../epic-orchestration/references/review-queue.md) and [child merge guidance](../../epic-orchestration/references/merge-child.md).
+Read this when the task you review is a child of an epic. The orchestrator dispatches reviews one at a time per epic branch, and keeps the order in the epic task's log. What it expects of the orchestrator is in [Review queue](../../epic-orchestration/references/review-queue.md) and [Merge a child](../../epic-orchestration/references/merge-child.md); this is the reviewer's side.
 
 ## The dispatch
 

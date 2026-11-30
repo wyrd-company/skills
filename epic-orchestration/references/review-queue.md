@@ -1,6 +1,6 @@
 # Review queue
 
-Read this when a child has been released for review, a review is waiting its turn, or the recorded queue needs updating.
+Read this when a child has been released for review, a review is waiting its turn, the recorded queue needs updating, or a merge has landed.
 
 Every child gets its own independent review, as in [executing](../../executing/SKILL.md). The executor completes the checks it owns, records any outstanding CI in the handoff, releases the task for review and stops. Dispatch each review in turn.
 
@@ -11,5 +11,7 @@ Before dispatching a review, verify that required CI has passed at the live head
 - **Ordering is yours to prevent.** If X must not merge before Y, do not dispatch X's review. If you miss it, the reviewer approves the change and rejects the review as "rebase expected", so the next round only checks the rebase.
 
 A reviewer releases the task in `review` with a `REVIEW ROUND` entry that says the result. Rejected, or approved with a rebase expected: send remediation to the executor's session when its turn comes.
+
+For an accepted review, see [Merge a child](merge-child.md).
 
 To dispatch the next review, use [dispatch](dispatch.md).

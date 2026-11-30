@@ -77,7 +77,7 @@ Read only what the step at hand needs.
 - [Start](references/start.md): when you have been handed an epic and its task is not claimed yet. It sets up the claim, the epic branches and pull requests, and the schedule that every later pass and event depends on.
 - [Dispatch](references/dispatch.md): when a task is ready for its next agent to implement, remediate, review or accept it. It covers preflight, the prompt and the model.
 - [Parallel siblings](references/parallel-siblings.md): when dispatching children that share a base or an integration seam.
-- [Review queue](references/review-queue.md): when a child has been released for review, a review is waiting its turn, or the recorded queue needs updating. It covers review handoff, required CI, reviewer slots, queue order and remediation.
+- [Review queue](references/review-queue.md): when a child has been released for review, a review is waiting its turn, the recorded queue needs updating, or a merge has landed. It covers review handoff, required CI, reviewer slots, queue order and remediation.
 - [Merge a child](references/merge-child.md): when checking a child's merge authority, preparing to merge, or verifying a merge that landed. It covers who may merge, the merge gates and the checks after a merge.
 - [Recovery](references/recovery.md): when the work has stopped moving by itself: a task is blocked, a session died or left its claim, or a handoff looks incomplete. It says what to check, what to repair and what to escalate.
 - [Deferred findings](references/deferred-findings.md): when a reviewer deferred a finding and the epic needs a ruling on what to do with it. It covers routing the fix to a child or follow-up issue and checking the result in the next review.
