@@ -29,6 +29,8 @@ Choose the simplest mechanism that delivers the approved interaction thesis; mov
 | 2D particles, flow fields, procedural diagrams, interactive Canvas explainers | Canvas 2D (DPR-scaled, `ResizeObserver`-driven, clamped `dt`) or `OffscreenCanvas` in a Worker | Needs a 3D camera, lighting or GPU fragment shaders |
 | Shaders, 3D product showcases, post-processing | Three.js / React Three Fiber (`dpr={[1, 2]}`, `<Suspense>`, `frameloop="demand"` for static scenes; WebGL2 default, or `WebGPURenderer` with WebGL2 fallback) | — |
 
+When you build the mechanism you chose, read [web-craft](../../web-craft/SKILL.md) for how to execute it.
+
 - **Hydrate Astro islands lazily.** On static Astro sites ([Stack](stack.md#websites)), render static chrome and copy as `.astro` components. Use `client:visible` for below-the-fold demos and animated islands, `client:idle` for non-critical enhancements, and reserve `client:load` strictly for above-the-fold controls that must respond immediately.
 - **Use dedicated craft primitives instead of hand-rolling fragile behaviour.** Reach for proven primitives where hand-rolled animation breaks down (such as digit-rolling transitions for changing numbers, accessible unstyled primitives for custom popovers and dialogs, and `ResizeObserver`-measured targets rather than hard-coded coordinates in authored product demos).
 
