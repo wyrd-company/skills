@@ -71,23 +71,12 @@ A React Three Fiber scene starts from:
 
 - **Compress models and textures:** glTF with Draco or Meshopt geometry, for example through `gltf-transform`, and a product model around 2 MB compressed. `useGLTF` decodes Draco and Meshopt on its own; preload such a model with `useGLTF.preload(url)`.
 - **Prefer WebP textures,** which the default loader reads. Reach for KTX2 only when GPU memory is the measured problem.
-- **KTX2 textures need a transcoder the default loader lacks.** Without one, loading fails with "setKTX2Loader must be called before loading KTX2 textures". Give the page one KTX2 loader, created once the first renderer exists and shared by every scene and preload:
+- **KTX2 is an advanced case; treat it as one.** The default loader cannot read it ("setKTX2Loader must be called before loading KTX2 textures"), and wiring it in has three traps:
+  - the transcoded format is chosen for one renderer, so a loader shared across canvases can hand a second canvas textures it cannot upload;
+  - the transcoder runs in workers that a load still in flight can restart after `dispose()`;
+  - `useGLTF` caches a loaded model by URL across canvases.
 
-  ```tsx
-  let ktx2: KTX2Loader | undefined;                  // one per page, shared by every scene
-  const withKTX2 = (gl: WebGLRenderer) => (loader: GLTFLoader) => {
-    ktx2 ??= new KTX2Loader().setTranscoderPath("/basis/").detectSupport(gl);   // files from three/examples/jsm/libs/basis/
-    loader.setKTX2Loader(ktx2);
-  };
-
-  function Product() {
-    const gl = useThree((state) => state.gl);
-    const { scene } = useGLTF("/product.glb", true, true, withKTX2(gl));
-    return <primitive object={scene} />;
-  }
-  ```
-
-  Its small worker pool lives until the page unloads, on purpose, and the next scene reuses it. Do not dispose it when a scene unmounts: a load still in flight starts a new worker after `dispose()`, which leaks the worker the cleanup meant to stop. A preload needs a renderer too, so it runs from inside a canvas, not at module level.
+  Use it with one canvas per page, take `KTX2Loader` from `three-stdlib`, whose types match drei's `useGLTF`, pass it through `useGLTF`'s `extendLoader` argument after `detectSupport(gl)`, and check the result in the browser on more than one device.
 - **Keep draw calls under about 100.** Draw repeated meshes as one instanced mesh (`<Instances>` or `InstancedMesh`), merge static geometry, and check `renderer.info` or `r3f-perf` while you work.
 - **Step quality down under load:** `<AdaptiveDpr pixelated />` and `<AdaptiveEvents />` cut the pixel ratio and pointer picking only while the scene reports itself regressed, down to the `performance={{ min: 0.5 }}` set on `<Canvas>`. Moving the camera does not do that by itself: give drei's `<OrbitControls regress />` its `regress` prop, or call `performance.regress()` (from `useThree`) on each move in your own controls. `<PerformanceMonitor>` can drop effects when the frame rate falls. `<Bvh>` keeps pointer picking fast on dense scenes.
 - **Glow only what should glow.** With `<Bloom luminanceThreshold={1} />`, only materials pushed above 1, through an emissive colour with `toneMapped={false}`, bloom. Keep the post-processing stack short.
