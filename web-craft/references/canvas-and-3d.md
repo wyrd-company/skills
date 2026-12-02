@@ -70,27 +70,24 @@ A React Three Fiber scene starts from:
 ## Assets and frame cost
 
 - **Compress models and textures:** glTF with Draco or Meshopt geometry, for example through `gltf-transform`, and a product model around 2 MB compressed. `useGLTF` decodes Draco and Meshopt on its own; preload such a model with `useGLTF.preload(url)`.
-- **KTX2 textures need a transcoder the default loader lacks.** Without one, loading fails with "setKTX2Loader must be called before loading KTX2 textures". Either keep the textures in WebP, which the default loader reads, or give the scene its own KTX2 loader: created once the renderer exists, passed to every load, and disposed with the scene, since its transcoder worker otherwise outlives the canvas on a route change:
+- **Prefer WebP textures,** which the default loader reads. Reach for KTX2 only when GPU memory is the measured problem.
+- **KTX2 textures need a transcoder the default loader lacks.** Without one, loading fails with "setKTX2Loader must be called before loading KTX2 textures". Give the page one KTX2 loader, created once the first renderer exists and shared by every scene and preload:
 
   ```tsx
-  function ProductScene() {
-    const gl = useThree((state) => state.gl);
-    const [ktx2, setKtx2] = useState<KTX2Loader | null>(null);
-    useEffect(() => {
-      const loader = new KTX2Loader().setTranscoderPath("/basis/").detectSupport(gl);   // files from three/examples/jsm/libs/basis/
-      setKtx2(loader);
-      return () => loader.dispose();                 // stops the transcoder worker with the scene
-    }, [gl]);
-    return ktx2 ? <Product ktx2={ktx2} /> : null;
-  }
+  let ktx2: KTX2Loader | undefined;                  // one per page, shared by every scene
+  const withKTX2 = (gl: WebGLRenderer) => (loader: GLTFLoader) => {
+    ktx2 ??= new KTX2Loader().setTranscoderPath("/basis/").detectSupport(gl);   // files from three/examples/jsm/libs/basis/
+    loader.setKTX2Loader(ktx2);
+  };
 
-  function Product({ ktx2 }: { ktx2: KTX2Loader }) {
-    const { scene } = useGLTF("/product.glb", true, true, (loader) => loader.setKTX2Loader(ktx2));
+  function Product() {
+    const gl = useThree((state) => state.gl);
+    const { scene } = useGLTF("/product.glb", true, true, withKTX2(gl));
     return <primitive object={scene} />;
   }
   ```
 
-  A preload of a KTX2 model needs the same loader, so it runs from `ProductScene` once the loader exists, not at module level.
+  Its small worker pool lives until the page unloads, on purpose, and the next scene reuses it. Do not dispose it when a scene unmounts: a load still in flight starts a new worker after `dispose()`, which leaks the worker the cleanup meant to stop. A preload needs a renderer too, so it runs from inside a canvas, not at module level.
 - **Keep draw calls under about 100.** Draw repeated meshes as one instanced mesh (`<Instances>` or `InstancedMesh`), merge static geometry, and check `renderer.info` or `r3f-perf` while you work.
 - **Step quality down under load:** `<AdaptiveDpr pixelated />` and `<AdaptiveEvents />` cut the pixel ratio and pointer picking only while the scene reports itself regressed, down to the `performance={{ min: 0.5 }}` set on `<Canvas>`. Moving the camera does not do that by itself: give drei's `<OrbitControls regress />` its `regress` prop, or call `performance.regress()` (from `useThree`) on each move in your own controls. `<PerformanceMonitor>` can drop effects when the frame rate falls. `<Bvh>` keeps pointer picking fast on dense scenes.
 - **Glow only what should glow.** With `<Bloom luminanceThreshold={1} />`, only materials pushed above 1, through an emissive colour with `toneMapped={false}`, bloom. Keep the post-processing stack short.
