@@ -12,7 +12,7 @@ Read this when building a Canvas 2D figure or ground, a shader, or a Three.js or
 
 ## Canvas 2D
 
-**Size the backing store to the device's pixels,** clamped, and re-apply the transform each time, because assigning `width` resets it. Observe a wrapper whose size the layout sets, and let the canvas fill it with CSS (`position: absolute; inset: 0; width: 100%; height: 100%`). Observing the canvas itself, where CSS leaves an axis to its intrinsic size, feeds each new bitmap size back into the observer, and the canvas doubles on every callback.
+**Size the backing store to the device's pixels,** clamped, and re-apply the transform each time, because assigning `width` resets it. Observe a wrapper whose size the layout sets and that positions its children (`position: relative`), and let the canvas fill it with CSS (`position: absolute; inset: 0; width: 100%; height: 100%`). Without the wrapper's `position`, the canvas fills the nearest positioned ancestor, often the viewport, and no longer matches what the observer measured. Observing the canvas itself, where CSS leaves an axis to its intrinsic size, feeds each new bitmap size back into the observer, and the canvas doubles on every callback.
 
 ```js
 const ro = new ResizeObserver(([entry]) => {       // entry is the wrapper
@@ -70,21 +70,27 @@ A React Three Fiber scene starts from:
 ## Assets and frame cost
 
 - **Compress models and textures:** glTF with Draco or Meshopt geometry, for example through `gltf-transform`, and a product model around 2 MB compressed. `useGLTF` decodes Draco and Meshopt on its own; preload such a model with `useGLTF.preload(url)`.
-- **KTX2 textures need a transcoder the default loader lacks.** Without one, loading fails with "setKTX2Loader must be called before loading KTX2 textures". Either keep the textures in WebP, which the default loader reads, or set the loader up once the renderer exists and pass the same extension to every load and preload:
+- **KTX2 textures need a transcoder the default loader lacks.** Without one, loading fails with "setKTX2Loader must be called before loading KTX2 textures". Either keep the textures in WebP, which the default loader reads, or give the scene its own KTX2 loader: created once the renderer exists, passed to every load, and disposed with the scene, since its transcoder worker otherwise outlives the canvas on a route change:
 
   ```tsx
-  const ktx2 = new KTX2Loader().setTranscoderPath("/basis/");   // the files from three/examples/jsm/libs/basis/
-  const withKTX2 = (loader: GLTFLoader) => loader.setKTX2Loader(ktx2);
-
-  function Product() {
+  function ProductScene() {
     const gl = useThree((state) => state.gl);
-    useMemo(() => ktx2.detectSupport(gl), [gl]);                // before the first texture is parsed
-    const { scene } = useGLTF("/product.glb", true, true, withKTX2);
+    const [ktx2, setKtx2] = useState<KTX2Loader | null>(null);
+    useEffect(() => {
+      const loader = new KTX2Loader().setTranscoderPath("/basis/").detectSupport(gl);   // files from three/examples/jsm/libs/basis/
+      setKtx2(loader);
+      return () => loader.dispose();                 // stops the transcoder worker with the scene
+    }, [gl]);
+    return ktx2 ? <Product ktx2={ktx2} /> : null;
+  }
+
+  function Product({ ktx2 }: { ktx2: KTX2Loader }) {
+    const { scene } = useGLTF("/product.glb", true, true, (loader) => loader.setKTX2Loader(ktx2));
     return <primitive object={scene} />;
   }
   ```
 
-  A preload, `useGLTF.preload("/product.glb", true, true, withKTX2)`, also has to wait for `detectSupport`, so it runs from inside the canvas, not at module level.
+  A preload of a KTX2 model needs the same loader, so it runs from `ProductScene` once the loader exists, not at module level.
 - **Keep draw calls under about 100.** Draw repeated meshes as one instanced mesh (`<Instances>` or `InstancedMesh`), merge static geometry, and check `renderer.info` or `r3f-perf` while you work.
 - **Step quality down under load:** `<AdaptiveDpr pixelated />` and `<AdaptiveEvents />` cut the pixel ratio and pointer picking only while the scene reports itself regressed, down to the `performance={{ min: 0.5 }}` set on `<Canvas>`. Moving the camera does not do that by itself: give drei's `<OrbitControls regress />` its `regress` prop, or call `performance.regress()` (from `useThree`) on each move in your own controls. `<PerformanceMonitor>` can drop effects when the frame rate falls. `<Bvh>` keeps pointer picking fast on dense scenes.
 - **Glow only what should glow.** With `<Bloom luminanceThreshold={1} />`, only materials pushed above 1, through an emissive colour with `toneMapped={false}`, bloom. Keep the post-processing stack short.

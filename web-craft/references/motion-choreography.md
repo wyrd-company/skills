@@ -25,7 +25,8 @@ A drawer the visitor opens is a control: it keeps the [routine motion limit](../
 
 - **Never `ease-in` on an entrance.** It starts slowly at the moment the visitor is watching, so a 200ms `ease-in` feels slower than a 200ms `ease-out`.
 - **Take a curve you lack from a curated set,** such as [easing.dev](https://easing.dev/), rather than writing a bezier by eye.
-- **Springs, in `motion`:** `{ type: "spring", duration: 0.5, bounce: 0 }` is the default. Raise `bounce` to 0.1 to 0.3 only for playful products and for an element let go after a drag, since the visitor threw it; when a button closes it, it settles without overshoot. A small element needs a little more bounce than a large one for the overshoot to show. When a spring feels wrong, raise its damping before anything else.
+- **Springs, in `motion`, come in two forms.** For a gesture release, a value that follows the pointer, and anything that can be redirected mid-flight, use a physics spring, such as `{ type: "spring", stiffness: 400, damping: 40 }` (critically damped, so no overshoot). It starts from the element's current velocity, so a flick or a reversal carries straight on. A `{ type: "spring", duration: 0.5, bounce: 0 }` spring is easier to time but ignores the velocity it inherits; keep it for motion that starts from rest, such as an entrance or a panel opened by a button.
+- **Overshoot sparingly:** `bounce` 0.1 to 0.3, or a little less damping on a physics spring, only for playful products and for an element let go after a drag, since the visitor threw it; when a button closes it, it settles without overshoot. A small element needs a little more bounce than a large one for the overshoot to show. When a spring feels wrong, raise its damping before anything else.
 
 ## Interruption
 
@@ -71,7 +72,7 @@ A gesture has two phases, and the [marketing UX standard](../../standards/refere
 - **While held, track 1:1.** Drive position from a motion value (`useMotionValue`) or a direct `transform` write. A spring or a transition here makes the element trail the finger.
 - **Derive linked values from the gesture,** never animate them separately, so they stay in step when the visitor reverses: `const opacity = useTransform(y, [0, height], [1, 0])`.
 - **Resist at the edges** (`dragElastic` about 0.2) rather than stopping dead.
-- **Release with a spring seeded by the gesture's velocity,** and dismiss on distance or speed: `info.offset.y > threshold || info.velocity.y > 500`. Testing distance alone misses a short, fast flick.
+- **Release with a physics spring seeded by the gesture's velocity,** as [Easing and spring tokens](#easing-and-spring-tokens) describes, and dismiss on distance or speed: `info.offset.y > threshold || info.velocity.y > 500`. Testing distance alone misses a short, fast flick.
 - **Snap back quickly** when the gesture does not pass the threshold.
 - **Set `touch-action`** for the axis the gesture owns, so native scrolling does not fight it, and give targets at least 44 by 44px.
 - **Test on a real phone,** over the dev server's local address. A trackpad does not behave like a finger, and a 60Hz monitor hides roughness a 120Hz phone shows.

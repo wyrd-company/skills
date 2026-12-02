@@ -34,7 +34,7 @@ Give each word or line its own box, as `inline-block` does here. A plain inline 
 - **`@starting-style`** gives an element its first-frame state, so it animates in when it appears, even from `display: none`. To animate `display` or the top layer, add `allow-discrete` to their transitions: `transition: opacity 0.2s, transform 0.2s var(--ease-out), display 0.2s allow-discrete, overlay 0.2s allow-discrete`. With `[popover]` and `<dialog>`, this is an animated overlay with no script.
 - **`@property`** registers a custom property with a type, so it can be animated, for example a gradient's angle or a number in `counter()`. Register it with `inherits: false` and set it on the element that uses it: a changing property inherited by a large subtree recalculates every descendant on every frame.
 - **`clip-path` transitions** reveal shapes on the compositor: `inset()` for wipes and `circle()` for an iris, between values of the same function.
-- **`sibling-index()`** staggers a list without per-item markup, with a fallback where it is not supported, as [Motion and choreography](motion-choreography.md#building-a-choreographed-group) shows.
+- **`sibling-index()`** gives each item its position without per-item markup, for delays computed in CSS. Guard it with `@supports`, fall back to `:nth-child()` rules, and keep the delays tapered and capped as [Motion and choreography](motion-choreography.md#building-a-choreographed-group) shows.
 
 ## Page transitions
 

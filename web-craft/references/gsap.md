@@ -100,7 +100,7 @@ Flip.from(state, { duration: 0.6, ease: "in-out", absolute: true, nested: true }
 
 - **Split after the fonts load,** or use `autoSplit: true` and create the animation inside `onSplit`, returning it, so GSAP rebuilds it when a resize changes the line breaks.
 - **Split only what you animate,** such as `type: "lines"` for a line reveal, and use `mask: "lines"` to clip each line for a rise from below.
-- **Keep the default `aria: "auto"`,** which puts the whole text on the element as a label and hides the fragments from screen readers.
+- **Keep the default `aria: "auto"` on plain text,** which puts the whole text on the element as a label and hides the fragments from screen readers. Never split text that contains a link or another control: the fragments hiding it also hide the link from screen readers while it stays in the tab order. Keep the link outside the split element, or leave that text unsplit.
 - **Leave text whole under reduced motion,** and revert the split on cleanup; the context reverts a split made inside it.
 
 ## SVG
