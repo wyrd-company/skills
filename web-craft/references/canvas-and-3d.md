@@ -12,10 +12,10 @@ Read this when building a Canvas 2D figure or ground, a shader, or a Three.js or
 
 ## Canvas 2D
 
-**Size the backing store to the device's pixels,** clamped, and re-apply the transform each time, because assigning `width` resets it:
+**Size the backing store to the device's pixels,** clamped, and re-apply the transform each time, because assigning `width` resets it. Observe a wrapper whose size the layout sets, and let the canvas fill it with CSS (`position: absolute; inset: 0; width: 100%; height: 100%`). Observing the canvas itself, where CSS leaves an axis to its intrinsic size, feeds each new bitmap size back into the observer, and the canvas doubles on every callback.
 
 ```js
-const ro = new ResizeObserver(([entry]) => {
+const ro = new ResizeObserver(([entry]) => {       // entry is the wrapper
   const { width, height } = entry.contentRect;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = Math.round(width * dpr);
@@ -23,7 +23,7 @@ const ro = new ResizeObserver(([entry]) => {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);    // draw in CSS pixels from here on
   draw();
 });
-ro.observe(canvas);
+ro.observe(wrapper);
 ```
 
 **Run the loop on elapsed time, clamped,** so motion is the same at 60Hz and 120Hz, and a tab returning from the background does not jump the simulation forward:
@@ -69,9 +69,24 @@ A React Three Fiber scene starts from:
 
 ## Assets and frame cost
 
-- **Compress models and textures:** glTF with Draco or Meshopt geometry (for example through `gltf-transform`) and KTX2 textures. Keep a product model around 2 MB compressed, and preload it with `useGLTF.preload()`.
+- **Compress models and textures:** glTF with Draco or Meshopt geometry, for example through `gltf-transform`, and a product model around 2 MB compressed. `useGLTF` decodes Draco and Meshopt on its own; preload such a model with `useGLTF.preload(url)`.
+- **KTX2 textures need a transcoder the default loader lacks.** Without one, loading fails with "setKTX2Loader must be called before loading KTX2 textures". Either keep the textures in WebP, which the default loader reads, or set the loader up once the renderer exists and pass the same extension to every load and preload:
+
+  ```tsx
+  const ktx2 = new KTX2Loader().setTranscoderPath("/basis/");   // the files from three/examples/jsm/libs/basis/
+  const withKTX2 = (loader: GLTFLoader) => loader.setKTX2Loader(ktx2);
+
+  function Product() {
+    const gl = useThree((state) => state.gl);
+    useMemo(() => ktx2.detectSupport(gl), [gl]);                // before the first texture is parsed
+    const { scene } = useGLTF("/product.glb", true, true, withKTX2);
+    return <primitive object={scene} />;
+  }
+  ```
+
+  A preload, `useGLTF.preload("/product.glb", true, true, withKTX2)`, also has to wait for `detectSupport`, so it runs from inside the canvas, not at module level.
 - **Keep draw calls under about 100.** Draw repeated meshes as one instanced mesh (`<Instances>` or `InstancedMesh`), merge static geometry, and check `renderer.info` or `r3f-perf` while you work.
-- **Step quality down under load:** `<AdaptiveDpr pixelated />` and `<AdaptiveEvents />` lower resolution and raycasting while the camera moves, and `<PerformanceMonitor>` can drop effects when the frame rate falls. `<Bvh>` keeps pointer picking fast on dense scenes.
+- **Step quality down under load:** `<AdaptiveDpr pixelated />` and `<AdaptiveEvents />` cut the pixel ratio and pointer picking only while the scene reports itself regressed, down to the `performance={{ min: 0.5 }}` set on `<Canvas>`. Moving the camera does not do that by itself: give drei's `<OrbitControls regress />` its `regress` prop, or call `performance.regress()` (from `useThree`) on each move in your own controls. `<PerformanceMonitor>` can drop effects when the frame rate falls. `<Bvh>` keeps pointer picking fast on dense scenes.
 - **Glow only what should glow.** With `<Bloom luminanceThreshold={1} />`, only materials pushed above 1, through an emissive colour with `toneMapped={false}`, bloom. Keep the post-processing stack short.
 - **Release GPU memory.** React Three Fiber disposes what it created from JSX; dispose textures, geometries, materials and render targets you made yourself, and, in plain Three.js, dispose the renderer on teardown.
 - **Handle a lost context.** Listen for `webglcontextlost` on the canvas and show the poster.
@@ -80,4 +95,4 @@ A React Three Fiber scene starts from:
 
 - **Draw a ground as one full-screen triangle or quad** with a fragment shader, fed `uTime`, `uResolution` and, when it responds to the pointer, a smoothed pointer position.
 - **Render soft grounds below full resolution,** at a pixel ratio of 1 or less, and let the browser scale them: the eye does not miss the detail and the GPU saves most of the work.
-- **A ground that does not move is drawn once,** kept as an image and its context released, as [Scroll and showcases](scroll-and-showcases.md#effect-grounds) says.
+- **Render a still ground one time,** keep the frame as an image and release the context, as [Scroll and showcases](scroll-and-showcases.md#effect-grounds) says.

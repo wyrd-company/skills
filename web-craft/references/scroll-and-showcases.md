@@ -7,7 +7,7 @@ Read this when building scroll storytelling, a page transition, or one of a page
 Write the finished state as the plain CSS, then add the motion inside two guards: one for support and one for the visitor's preference. A browser without scroll timelines, a reduced-motion visitor and a failed script all see the finished page.
 
 ```css
-.word { color: var(--ink); }                       /* the finished state, for everyone */
+.word { display: inline-block; color: var(--ink); }   /* a box view() can measure; the finished state for everyone */
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -21,6 +21,8 @@ Write the finished state as the plain CSS, then add the motion inside two guards
 
 @keyframes ink { from { color: var(--ink-faint); } }
 ```
+
+Give each word or line its own box, as `inline-block` does here. A plain inline span inside a tall paragraph can report its progress as finished from the start, and the effect never plays.
 
 - **`scroll()`** follows a scroller's progress, such as a reading bar on the root: `animation-timeline: scroll(root block)`.
 - **`view()`** follows an element's own passage through the viewport, and `animation-range` picks the part that drives it: `entry`, `exit`, `contain` or `cover`, each with a percentage. Tune ranges with the [view-timeline ranges tool](https://scroll-driven-animations.style/tools/view-timeline/ranges/).
@@ -57,18 +59,18 @@ Write the finished state as the plain CSS, then add the motion inside two guards
 - **Name shared elements uniquely,** such as `photo-${id}`, and only one of a name may be mounted at once. A morph forms only when the old and the new element are both rendered in the same transition; if the new one suspends, it appears in a later, separate transition.
 - **Set `default="none"` on named and page-level boundaries,** so every unrelated Suspense reveal does not crossfade, then turn on the props each needs. `default="none"` also turns off `share` and `update` unless set explicitly.
 - **Mark direction with `addTransitionType`** (`"forward"`, `"back"`) and map it in `enter` and `exit`. The browser's back button adds no type, so the map's `default` plays there.
-- **A parent boundary that mounts as a unit** animates alone; its nested boundaries fire only when mounted inside a persistent parent.
+- **When a tree mounts or unmounts, only its outermost boundary plays `enter` or `exit`;** boundaries nested inside it play theirs only when they come and go inside a parent that stays. A boundary with a shared name is the exception: deep inside a tree that mounts or unmounts, it still pairs with its match and morphs, ahead of the parent's `enter` or `exit`.
 
 ## Showcase patterns
 
-Each pattern is a moment in a section of its own, never inside a card. The phone and reduced-motion columns are what ships in those cases.
+Each pattern gets a section to itself and never sits inside a card. The phone and reduced-motion columns are what ships in those cases.
 
 | Pattern | What happens | Build it with | Phone | Reduced motion |
 |---|---|---|---|---|
-| Statement highlight | A one-screen statement's words turn from faint to full ink as it scrolls through | Words wrapped in spans in the server-rendered markup, `view()` per word or line, as above | Runs | The statement in full ink |
+| Statement highlight | A one-screen statement's words turn from faint to full ink as it scrolls through | Words wrapped in `inline-block` spans in the server-rendered markup, `view()` per word or line, as above | Runs | The statement in full ink |
 | Pinned chapters | Two to four steps listed beside one frame that changes with each step | A `position: sticky` frame, an `IntersectionObserver` marking the active step, CSS transitions on the frame; GSAP pin and scrub only when the frame plays a timeline between steps | Each step with its visual beneath it | The same stacked layout |
 | Photo chapters | Three to five full-width photographs, each uncovered over the last, with its chapter's title and two lines on a panel | Sticky sections, each new photograph revealed with `clip-path: inset()` on `view()` | Runs when the screen is tall enough, otherwise stacked | Stacked photographs |
-| Picture develops | One large photograph comes up once from a faint grey print, darks first, then colour, over about 1.6s | A once-in-view class transitioning `filter` from `grayscale(1) contrast(0.6) brightness(1.2)` to `none` | Runs | The photograph as it is |
+| Picture develops | One large photograph emerges once from pale, flat grey: the shadows deepen first and the colour follows, over about 1.6s | A once-in-view class transitioning `filter` from `grayscale(1) contrast(0.6) brightness(1.2)` to `none` | Runs | The photograph as it is |
 | Iris | A section on a new ground opens through a growing disc | `clip-path: circle()` from 0% to 75% on `view()` | The section on its own ground | The section on its own ground |
 | Scroll-driven product reveal | The product's interface assembles or comes forward as the visitor scrolls | GSAP timeline pinned and scrubbed, or `view()` for a single change | The finished product shot | The finished product shot |
 | Marquee | A row of real words (places, formats, trades) moves sideways | A CSS `linear` loop over a duplicated track, with a visible pause button | Wrapped, still row | Wrapped, still row |
@@ -82,5 +84,5 @@ A ground is the surface behind a section: a gradient, a pattern, a canvas or a s
 
 - **A quiet ground** is an even field that UI and text sit on, such as a grain gradient or a faint dot grid. It may sit behind a window or a card group.
 - **A focal ground** is the page's one live effect, such as a flow field or a shader that expresses how the product works. It is the focal move, so nothing else on the page competes with it, and text never sits on its busy part.
-- **Draw a still ground once.** A ground that does not move is rendered to an image or a single canvas frame, and its WebGL context released, so it costs no frames and no context.
+- **Draw a still ground once.** Render it to an image or a single canvas frame and release its WebGL context, so it costs neither frames nor a context.
 - **Build a live ground as [Canvas and 3D](canvas-and-3d.md) says,** starting from a poster of itself.

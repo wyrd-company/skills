@@ -10,7 +10,7 @@ Name these once, in the project's CSS or `DESIGN.md`, and use the names everywhe
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* entrances, exits, responses */
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* an element moving or morphing on screen */
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);     /* an edge-attached sheet, over about 500ms */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);     /* an edge-attached sheet or drawer */
 }
 ```
 
@@ -21,57 +21,57 @@ Name these once, in the project's CSS or `DESIGN.md`, and use the names everywhe
 | Colour or a hover state | `ease` |
 | Constant motion (a marquee, a progress bar) or time passing (a hold-to-confirm fill) | `linear`, because any other curve misreports how much is left |
 
+A drawer the visitor opens is a control: it keeps the [routine motion limit](../../standards/references/interface.md#motion) of 300ms or less with `--ease-drawer`. Give the curve a longer run, around 500ms, only in a first-impression or explanatory sequence.
+
 - **Never `ease-in` on an entrance.** It starts slowly at the moment the visitor is watching, so a 200ms `ease-in` feels slower than a 200ms `ease-out`.
 - **Take a curve you lack from a curated set,** such as [easing.dev](https://easing.dev/), rather than writing a bezier by eye.
-- **Springs, in `motion`:** `{ type: "spring", duration: 0.5, bounce: 0 }` is the default. Raise `bounce` to 0.1 to 0.3 only for playful products and for an element released from a drag, where a force was applied; the same element closed by a button gets no bounce. Smaller elements need more bounce to read the same. When a spring feels wrong, raise its damping before anything else.
+- **Springs, in `motion`:** `{ type: "spring", duration: 0.5, bounce: 0 }` is the default. Raise `bounce` to 0.1 to 0.3 only for playful products and for an element let go after a drag, since the visitor threw it; when a button closes it, it settles without overshoot. A small element needs a little more bounce than a large one for the overshoot to show. When a spring feels wrong, raise its damping before anything else.
 
 ## Interruption
 
 - **Use transitions or springs for anything a visitor can trigger twice,** such as toggles, toasts, tabs and hover states. A transition retargets from the current value; a `@keyframes` animation restarts from its first frame and jumps.
-- **Use a spring for anything the pointer drives or can redirect.** It keeps its velocity when retargeted, so a reversal mid-flight is seamless.
-- **Exit the way you entered.** Something that slid in from the bottom leaves through the bottom, and a swipe that dismisses it runs along the same axis.
+- **Use a spring for anything the pointer can redirect,** such as a value that follows the cursor without holding it, or an element let go after a drag. It keeps its velocity when retargeted, so a reversal mid-flight is seamless. An element held under the pointer is the exception: it tracks 1:1, as [Gestures](#gestures) says.
+- **Exit the way you entered.** A sheet that rose from the lower edge drops back to it, and a swipe that dismisses it runs along the same axis.
 
 ## Building a choreographed group
 
-Write the timeline before the code, one row per moving element, in start order, and check it against the standard's limits:
+Before the code, list every moving element in the order it starts, and check the list against the standard's limits:
 
 | Element | Role | Starts | Duration | Motion | Relationship |
 |---|---|---|---|---|---|
 | Headline | Lead | 0ms | 600ms | fade, 16px rise | — |
 | Lede | Support | 120ms | 500ms | fade, 10px rise | Overlaps the headline |
 | Primary action | Support | 200ms | 500ms | fade, 6px rise | Overlaps the lede |
-| Eyebrow | Decoration | 0ms | 400ms | fade only | Together with the headline |
+| Eyebrow | Decoration | 0ms | 400ms | opacity alone | Starts with the headline |
 | Hero frame | Static | — | — | — | Carries its children |
 
-- **CSS stagger:** give each item its index and derive the delay, with `animation-fill-mode: both` so delayed items do not flash their end state first. `sibling-index()` does this without markup where it is supported; set `--i` inline as the fallback.
+- **Taper the stagger and cap it.** Equal gaps read as mechanical, and a long list must not keep its last item waiting. In CSS, write the delays out so each gap is shorter than the one before, and let everything after the first few share the last delay. The `both` fill keeps a waiting item in its first frame rather than showing its end state early:
 
   ```css
-  .item {
-    animation: rise 0.5s var(--ease-out) both;
-    animation-delay: calc(var(--i, 0) * 90ms);
-  }
-  @supports (animation-delay: calc(sibling-index() * 1ms)) {
-    .item { animation-delay: calc((sibling-index() - 1) * 90ms); }
-  }
+  .item { animation: rise 0.5s var(--ease-out) both; animation-delay: var(--delay, 0ms); }
+  .item:nth-child(2) { --delay: 140ms; }
+  .item:nth-child(3) { --delay: 260ms; }
+  .item:nth-child(4) { --delay: 360ms; }
+  .item:nth-child(n + 5) { --delay: 440ms; }   /* the cap: the rest arrive together */
   ```
 
-- **Taper the stagger** instead of spacing it evenly: in `motion`, `delayChildren: stagger(0.09, { ease: "easeOut" })` shortens the later gaps, and `from: "center"` or an index orders it by importance. Stagger only the first handful of a long list and bring the rest with the last.
+  In `motion`, `delayChildren: stagger(0.14, { ease: "easeOut" })` tapers the gaps; cap a long list by staggering its first few children and giving the rest the last delay. `from: "center"` or an index orders the wave by importance.
 - **An element that leaves stops taking space at once,** so its neighbours close the gap while it fades: `AnimatePresence mode="popLayout"`, or `position: absolute` on the leaving element without a library.
 - **Swapping views in one container is a crossfade,** also `popLayout`. Animate the container's measured height with the same duration and easing family as the swap, and scale the duration with the size of the jump (for example `clamp(0.15s, Δheight / 500, 0.27s)`), so a small change does not flicker and a large one is not rushed.
 - **Two dense views in a container that changes both width and height** read as chaos when both are visible. Use `mode="wait"`; to keep a crossfade, render the active view twice, one copy that only enters and an absolutely positioned copy that only exits, scaled toward the container's next size.
 - **A shared layout animation you cannot steer** (`layoutId`) is moved by animating its parent: the children ride along.
-- **Direction follows the action.** Forward moves content left and back moves it right. Pass the direction to exiting elements through `custom` on both `AnimatePresence` and the child, or the exit plays with the old direction.
-- **Use `useAnimate` only when several elements coordinate across several events** (hover, click, an idle timer) and the sequence must `await` each step. Stop in-flight animations before starting the next, and gate actions on completion with a ref, not state.
-- **An idle attention loop** waits a few seconds before its first run, repeats rarely, stops while the visitor interacts and resumes only after the interaction's reset finishes.
+- **Direction follows the action.** Forward moves content left and back moves it right. An element already leaving has stale props, so hand it the new direction through `custom`, set on `AnimatePresence` as well as on the element; otherwise it exits the old way.
+- **Reach for `useAnimate` when a sequence spans several elements and several triggers,** such as a hover, a press and an idle timer, and each step must `await` the one before. Stop what is still running before the next step starts, and track whether a step has finished in a ref, since a state update re-renders mid-sequence.
+- **An idle attention loop** first runs after a few seconds of quiet, repeats seldom, halts the moment the visitor acts, and restarts only once whatever the visitor triggered has settled.
 
 ## Gestures
 
-A gesture has two phases. While the pointer is down, the element is the pointer; when it lifts, physics finishes the motion.
+A gesture has two phases, and the [marketing UX standard](../../standards/references/marketing-ux.md#expressive-motion-and-choreography)'s spring rule applies to the second. While the pointer holds the element, the element is the pointer; when it lets go, a spring finishes the motion.
 
-- **Track 1:1.** Drive position from a motion value (`useMotionValue`) or a direct `transform` write, never a spring or a transition, which make the element trail the finger.
+- **While held, track 1:1.** Drive position from a motion value (`useMotionValue`) or a direct `transform` write. A spring or a transition here makes the element trail the finger.
 - **Derive linked values from the gesture,** never animate them separately, so they stay in step when the visitor reverses: `const opacity = useTransform(y, [0, height], [1, 0])`.
 - **Resist at the edges** (`dragElastic` about 0.2) rather than stopping dead.
-- **Release with a spring seeded by the gesture's velocity,** and dismiss on distance or speed: `info.offset.y > threshold || info.velocity.y > 500`. A distance-only threshold ignores a flick.
+- **Release with a spring seeded by the gesture's velocity,** and dismiss on distance or speed: `info.offset.y > threshold || info.velocity.y > 500`. Testing distance alone misses a short, fast flick.
 - **Snap back quickly** when the gesture does not pass the threshold.
 - **Set `touch-action`** for the axis the gesture owns, so native scrolling does not fight it, and give targets at least 44 by 44px.
 - **Test on a real phone,** over the dev server's local address. A trackpad does not behave like a finger, and a 60Hz monitor hides roughness a 120Hz phone shows.

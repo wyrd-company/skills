@@ -10,7 +10,7 @@ This skill is how to build expressive web motion and rendering well. What moves,
 
 ## Before you write code
 
-1. **Have the interaction thesis.** It names what moves and why, the mechanism, and what a phone, a reduced-motion visitor and a browser without script see instead. If the work has none, write those three lines first, from [designing](../designing/references/marketing-ux.md#interaction-thesis-before-code). Building without it is how a page ends up with three competing effects.
+1. **Have an approved interaction thesis.** It names what moves and why, the mechanism, and what a phone, a reduced-motion visitor and a browser without script see instead, and the judge has picked it from rendered directions. If the work has none, or the direction is still open, stop and run the whole procedure in [designing](../designing/references/marketing-ux.md#interaction-thesis-before-code), including the two or three rendered alternatives and the judge's pick, before writing production code. Building without it is how a page ends up with three competing effects.
 2. **Read the installed versions,** from the lockfile, not from memory: the React major, `motion`, `gsap` and `@gsap/react`, `three`, `@react-three/fiber` and `@react-three/drei`, and the framework (Astro, Next.js). Several APIs below exist only from a given version, and a pattern for the wrong major fails silently.
 3. **Extend the project's tokens.** When the project already names easing curves, durations or springs, in `DESIGN.md` or its CSS, use and extend them. A second, parallel set of tokens drifts from the first.
 4. **Read the reference for the mechanism** the thesis picked:
@@ -27,7 +27,7 @@ A page that uses more than one mechanism reads each reference it uses. Animation
 
 ## Every mechanism
 
-- **Animate `transform` and `opacity`.** They skip layout and paint. `clip-path` and `filter` are the next cheapest; anything that changes layout, such as `width`, `height`, `top` or `margin`, is the last resort, and needs a reason.
+- **Animate `transform` and `opacity`.** Neither triggers layout or a repaint. `clip-path` and `filter` are the next cheapest; anything that changes layout, such as `width`, `height`, `top` or `margin`, is the last resort, and needs a reason.
 - **Keep per-frame work out of React state.** Drive values through motion values, refs, GSAP or a render loop that writes to the element or the scene. A `setState` per frame re-renders the tree on every frame and drops them.
 - **Set up on the client and clean up everything you set up.** Every tween, scroll trigger, observer, listener, animation frame and GPU resource is released when its component unmounts, and, on an Astro site using `<ClientRouter />`, when the page is swapped: run the setup on `astro:page-load` and the cleanup on `astro:before-swap`, since a module script runs only once per full load. Work that outlives its element keeps running against detached nodes and leaks.
 - **Build the fallbacks with the effect,** not after it: the reduced-motion version, the phone version and the state without script. Write the effect's final state as the default in CSS, and let script add the motion, so a failed or blocked script still shows the content.

@@ -56,22 +56,23 @@ mm.add({
   wide: "(min-width: 641px) and (prefers-reduced-motion: no-preference)",
   narrow: "(max-width: 640px) and (prefers-reduced-motion: no-preference)",
 }, (context) => {
+  if (document.documentElement.dataset.motion === "off") return;   // the page's own toggle, which no media query sees
   const { wide } = context.conditions!;
   // wide: pinned, scrubbed chapters. narrow: the light variant, such as one reveal per chapter.
 });
 // Under reduced motion neither condition matches: nothing is set up and the CSS final state shows.
 ```
 
-`matchMedia` makes its own context, so do not nest a `gsap.context()` inside it; revert it with `mm.revert()` on cleanup. When the page has its own motion toggle, call `gsap.matchMediaRefresh()` after it changes.
+`matchMedia` makes its own context, so do not nest a `gsap.context()` inside it; revert it with `mm.revert()` on cleanup. When the page has its own motion toggle, read it at the top of the setup, as above, and call `gsap.matchMediaRefresh()` after it changes: the refresh reverts every setup and runs it again, so a setup that does not check the toggle reinstalls its triggers.
 
 ## ScrollTrigger
 
 - **Attach the trigger to a timeline or a top-level tween,** never to a tween inside a timeline.
 - **Choose `scrub` or `toggleActions`, not both.** `scrub: true` ties progress to the scroll position exactly; a number, such as `scrub: 0.5`, lets the playhead catch up over that many seconds, which smooths a trackpad's steps.
 - **Pin a wrapper and animate its children.** Animating the pinned element itself fights the pin. Keep `pinSpacing` on unless the layout reserves the space another way, and give the pin a scroll length in proportion to what plays: `end: "+=" + steps * window.innerHeight * 0.8`.
-- **Create triggers in page order,** top to bottom. When they are created out of order, for example by islands hydrating at different times, set `refreshPriority` so they refresh in page order; pin spacing above shifts the positions below.
+- **Create triggers in page order,** top to bottom. When they are created out of order, for example by islands hydrating at different times, set `refreshPriority` so the refresh still runs top to bottom; pin spacing above shifts the positions below.
 - **Refresh after the layout settles.** Resizes refresh automatically; images, fonts and late content do not. Call `ScrollTrigger.refresh()` after `document.fonts.ready` and after content that changes height loads.
-- **Reveal many items with `ScrollTrigger.batch()`,** which groups the elements entering at about the same time into one staggered tween, rather than one trigger and tween per item.
+- **Reveal many items with `ScrollTrigger.batch()`,** which hands the elements entering at about the same time to one callback, so they share one staggered tween. It still creates a trigger per element; for a list of hundreds, a single `IntersectionObserver` adding a class is lighter.
 - **Fake horizontal scrolling** pins a section and moves its track with `ease: "none"`, so position and scroll stay in step. Triggers on elements inside the track take `containerAnimation: track` and cannot themselves pin or snap.
 - **Keep the browser's own scrolling.** Smooth-scroll layers, such as `ScrollSmoother` or a `scrollerProxy` over a third-party scroller, replace native scroll physics, which the [marketing UX standard](../../standards/references/marketing-ux.md#scroll-storytelling-and-page-transitions) does not allow.
 - **Remove `markers`** before shipping.
