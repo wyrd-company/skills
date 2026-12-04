@@ -1,8 +1,7 @@
 **BLOCKED**
 
 - What I need
-  - {The decision, access or action that unblocks the work. Give options when a choice is needed, with the one you
-    recommend.}
+  - {The decision, access or action that unblocks the work. Give options when a choice is needed, with the one you recommend.}
 - What I tried
   - {What you investigated, what you ruled out, and why this cannot proceed without help.}
 - Where the work is
