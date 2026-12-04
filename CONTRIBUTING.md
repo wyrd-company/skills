@@ -24,7 +24,7 @@ Work on a branch in a worktree; keep the shared checkout clean so it can update 
 task check
 ```
 
-This runs Python lint and formatting checks, Markdown lint, YAML syntax checks, the repository's skills tree check, fixture tests and targeted mutation checks. Markdown lint follows the existing long-line prose and template style: MD009, MD013, MD022, MD036 and MD041 are disabled in `.pymarkdown.json`; `git diff --check` still rejects newly introduced trailing whitespace. The mutation report names the assertion that catches each deliberately broken guard.
+This runs Python lint and formatting checks, Markdown lint, YAML syntax checks, the repository's skills tree check, fixture tests and targeted mutation checks. Markdown prose is never hard-wrapped: rumdl, configured in `.rumdl.toml`, fails a paragraph, list item or block quote split across lines, and `task format` joins it. The rest of Markdown lint follows the existing template style: MD009, MD013, MD022, MD036 and MD041 are disabled in `.pymarkdown.json`; `git diff --check` still rejects newly introduced trailing whitespace. The mutation report names the assertion that catches each deliberately broken guard.
 
 To run one part:
 
