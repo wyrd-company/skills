@@ -10,10 +10,10 @@
 # Example: adjust it when it meets live events. Once proven, it belongs in the
 # workflows repository's sub-dags.
 type: graph
-shell: bash   # the scripts rely on bash word splitting and globbing
+shell: bash  # the scripts rely on bash word splitting and globbing
 params:
-  - SUBJECT: ""   # kanban.<workspace>.release, github.<org>.pull_request.…
-  - EVENT: "{}"   # compact JSON from the Vector or Trowel transform
+  - SUBJECT: ""  # kanban.<workspace>.release, github.<org>.pull_request.…
+  - EVENT: "{}"  # compact JSON from the Vector or Trowel transform
   - EPIC_BOARDS: "/workspace/*/tasks/epics/* /tasks/epics/*"
 secrets:
   - name: T3_TOKEN
@@ -56,8 +56,7 @@ steps:
 
   - id: wake
     description: >-
-      Run each schedule. Exit 1 is a refusal because a pass is running: try every
-      schedule, then retry only the refused ones, so one busy epic delays no other.
+      Run each schedule. Exit 1 is a refusal because a pass is running: try every schedule, then retry only the refused ones, so one busy epic delays no other.
     depends: [resolve]
     preconditions:
       - condition: "$SCHEDULES"
