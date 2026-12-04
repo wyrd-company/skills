@@ -45,16 +45,20 @@ def main():
             errors.append(f"{path.relative_to(ROOT)}: {exc}")
     markdown = [str(path.relative_to(ROOT)) for path in paths if path.suffix == ".md"]
     mode = "fix" if args.command == "format" else "scan"
-    # rumdl enforces unwrapped prose (.rumdl.toml); pymarkdown checks the rest.
-    unwrapped = subprocess.run(
-        ["rumdl", "fmt" if args.command == "format" else "check", *markdown], cwd=ROOT
-    )
-    result = subprocess.run(
-        ["pymarkdown", "--config", str(ROOT / ".pymarkdown.json"), mode, *markdown], cwd=ROOT
-    )
+    # rumdl keeps Markdown prose unwrapped (.rumdl.toml); pymarkdown checks the rest of
+    # Markdown; ryl lints and formats YAML, front matter included (.ryl.toml).
+    if args.command == "format":
+        commands = [["rumdl", "fmt", *markdown], ["ryl", "format", "."]]
+    else:
+        commands = [["rumdl", "check", *markdown], ["ryl", "format", "--check", "."]]
+    commands += [
+        ["ryl", "check", "."],
+        ["pymarkdown", "--config", str(ROOT / ".pymarkdown.json"), mode, *markdown],
+    ]
+    failed = [subprocess.run(command, cwd=ROOT).returncode for command in commands]
     if errors:
         print("\n".join(errors), file=sys.stderr)
-    if unwrapped.returncode or result.returncode or errors:
+    if any(failed) or errors:
         return 1
     print(f"PASS: Markdown and YAML {args.command}")
     return 0
