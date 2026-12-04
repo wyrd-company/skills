@@ -16,6 +16,7 @@ Most files below have a template in [`assets/repository/`](../assets/repository/
 | `.gitattributes` | Every repository | [`gitattributes`](../assets/repository/gitattributes) |
 | `.editorconfig` | Every repository | [`editorconfig`](../assets/repository/editorconfig) |
 | `.rumdl.toml` | Every repository | [`rumdl.toml`](../assets/repository/rumdl.toml), as [below](#automation) |
+| `.ryl.toml` | Every repository | [`ryl.toml`](../assets/repository/ryl.toml), as [below](#automation) |
 | `Taskfile.yml` | Every repository | [`Taskfile.yml`](../assets/repository/Taskfile.yml), as [below](#automation) |
 | `.config/lefthook.yml` | Every repository | [`lefthook.yml`](../assets/repository/lefthook.yml), as [below](#automation) |
 | `renovate.json` | Every repository, at the root | [`renovate.json`](../assets/repository/renovate.json) |
@@ -95,9 +96,9 @@ The same task name means the same thing in every repository, so anyone can work 
 | `build` | Produces what the repository delivers | When it delivers an artifact: a package, a binary, an image, a site |
 | `dev` | Runs it locally, rebuilding on change | When it runs: a site, an app, a service |
 
-A repository with nothing else to check still lints its Markdown and YAML. Other tasks are the repository's own; name them for what they do.
+A repository with nothing else to check still lints its Markdown with [rumdl](https://rumdl.dev) and its YAML with [ryl](https://github.com/owenlamont/ryl). Other tasks are the repository's own; name them for what they do.
 
-**Prose is never hard-wrapped.** Each paragraph, list item and block quote in Markdown is one line; editors wrap it for the reader, and a hard wrap makes every edit a reflow. [rumdl](https://rumdl.dev) enforces it from `.rumdl.toml`: `lint` runs `rumdl check` and `format` runs `rumdl fmt`, which joins wrapped lines. A repository that follows an outside project's convention keeps that convention.
+**Prose is never hard-wrapped.** Each paragraph, list item and block quote in Markdown is one line, and so is each string in YAML; editors wrap it for the reader, and a hard wrap makes every edit a reflow. rumdl enforces it for Markdown from `.rumdl.toml`: `lint` runs `rumdl check` and `format` runs `rumdl fmt`, which joins wrapped lines. ryl formats YAML, including Markdown front matter, from `.ryl.toml`: `lint` runs `ryl check` and `ryl format --check`, and `format` runs `ryl format`, which joins wrapped strings and leaves literal `|` blocks alone. A repository that follows an outside project's convention keeps that convention.
 
 **A monorepo's root `Taskfile.yml` includes each component's.** The root has every task in the table, running the components' tasks. Each component's `Taskfile.yml` sits in its folder. Every include sets `dir:` to the component's folder, because without it the component's tasks run from the root, and tests that depend on their working directory fail or pass for the wrong reason. The include's name is the component's name, so `task <component>:test` runs one component's tests.
 
