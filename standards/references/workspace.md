@@ -11,6 +11,7 @@ Decide first who needs the change.
 - **Only this workspace:** fit it to its needs with the workspace's own extension points, below.
 - **Every workspace should be able to have it:** make it an option in `workspace-template`.
 - **Every workspace should have it installed:** `workspace-template`, `workspace-ansible` or `workspace-dotfiles`, by what it is and who owns it, as below.
+- **Every workspace must act on it,** such as setting something up or choosing whether to adopt it: add it to this file. Each workspace's manager reconciles the workspace with this file after every change to it, and reports what it changed: `/workflows/main/skills/workspace-manager/references/standard.md` covers how.
 
 ## Fit one workspace to its needs
 
