@@ -10,7 +10,7 @@ Search both workspaces' `/workflows/local`, `/etc/trowel/conf.d`, `/etc/caddy/co
 
 ## Apply and verify the cutover
 
-Start this step after destination verification, recovery preparation and cutover authorization in [the main procedure](../SKILL.md#verify-switch-and-retire). Apply prepared changes in source-removal-first order for routes that require one owner. If a checkout glob is removed by retiring the checkout path itself, regenerate its subscription after moving that path into recovery and confirm the effective registry.
+Start this step after destination verification, recovery preparation and cutover authorization in [the main procedure](../SKILL.md#verify-switch-and-retire). Apply prepared changes in source-removal-first order for routes that require one owner.
 
 - **Dependency updates.** Reconcile active reviews or waits. Merge and apply the workspace branch changes in order. Verify the source handler ignores the repository and the destination reads the new mapping. Use `/workflows/main/bin/dependency-updates trowel` to apply its relay. Follow the setup reference for catch-up or let the daily run pick up work. Choose a test that avoids queuing unrelated reviews.
 - **Checkout updates and other routes.** Apply the prepared changes through their owning services. Regenerate or verify subscriptions using the documented commands. Confirm the running applications read the changed configuration and the old subscriptions or watches are gone. Record the result for each route.
