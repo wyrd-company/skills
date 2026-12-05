@@ -20,8 +20,7 @@ Read the standard for the work at hand:
 - [Dependency security](references/dependency-security.md) covers configuring and reviewing release cooldowns, install-script policy, vulnerability and license audits, and their enforcement.
 - [Maturity](references/maturity.md): how much ceremony a change needs at the repository's stage: decision records, migrations, hardening, and the depth of tests and review.
 - [Repository](references/repository.md): what every repository holds, and the templates it starts from: its README, `AGENTS.md`, `CONTRIBUTING.md`, license, automation with Task and Lefthook, configuration and layout, and how a fork is treated.
-- [Workspace](references/workspace.md) covers provisioning and configuring the workspace environment, including local extensions, workspaces on forks, where configuration belongs and how it is applied.
-- [Project setup](references/project-setup.md) covers scaffolding project and repository folders, registering T3 Code projects, placing worktrees and discovering and rebuilding skill overlays.
+- [Workspace](references/workspace.md) covers provisioning and configuring the workspace environment, including local extensions, workspaces on forks, where configuration belongs and how it is applied as well as setting up workspace project and repo folders.
 
 When instructions conflict, apply them in this order: the repository's own `AGENTS.md` and docs, then its project's skill overlays, then the workspace's skill overlays, then the base skill or standard. Apply each overlay rule within the workspace or project it names.
 
