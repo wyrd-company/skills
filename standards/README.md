@@ -19,7 +19,6 @@ The rules our work is held to. The agent doing the work follows them, and the ag
 | [references/repository.md](references/repository.md) | What every repository holds: its README, `AGENTS.md`, `CONTRIBUTING.md`, license, automation with Task and Lefthook, configuration and layout, and how a fork is treated |
 | [assets/repository/](assets/repository/) | Templates for those files |
 | [references/workspace.md](references/workspace.md) | How the workspace environment is provisioned and configured, including local extensions and workspaces on forks |
-| [references/project-setup.md](references/project-setup.md) | Project and repository folders, T3 Code projects, worktrees, skill overlays and `skills sync` |
 
 ## Sources
 

@@ -41,7 +41,7 @@ vault-path: "tools/excalidash"
 ```
 
 The script reads `~/.config/excalidash/config.yml` by default, or uses `$XDG_CONFIG_HOME/excalidash/config.yml` when `XDG_CONFIG_HOME` is set. Pass `--config /path/to/config.yml` before the subcommand to use another file. In a managed workspace, have the operator manage this non-secret file in the workspace dotfiles with chezmoi so it survives a rebuild.
-[Workspace configuration standard](../../standards/references/workspace.md#where-configuration-belongs)
+[Workspace configuration standard](../../standards/references/workspace.md#customizing-the-workspace)
 
 ## Find and read a board
 
