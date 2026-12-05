@@ -9,18 +9,18 @@ Read this when understanding, configuring, extending or troubleshooting a worksp
 - Agents run in their respective harness via T3 Code server, and "agentic development environment", or meta-harness
 - Operators, when they connect directly, do so over SSH as `vscode`
 - A workspace is generated from the `workspace` template located in the `workspace-template` repository via the Menagerie app by the operator which generates:
-    - The `devcontainer.json`
-    - A `/workspace/AGENTS.md` file which provides any workspace-specific context as well as templated content.
-    - A workspace specific branch worktree of the `workflows` repo, as well as a checkout of `main`.
-    - Bare clones of the `memory`, `tasks` and `workflows` repos under `/repos`
-    - Various config and state folders bind mounted on the container.
+  - The `devcontainer.json`
+  - A `/workspace/AGENTS.md` file which provides any workspace-specific context as well as templated content.
+  - A workspace specific branch worktree of the `workflows` repo, as well as a checkout of `main`.
+  - Bare clones of the `memory`, `tasks` and `workflows` repos under `/repos`
+  - Various config and state folders bind mounted on the container.
 - A workspace configurion occurs at startup (S6-overlay service) or repository update using Ansible via the `workspace-ansible` repository playbook
 - The `vscode` user is configured using `chezmoi` from the `workspace-dotfiles` repository
 - Holds [project folders](#project-folders) which hold [repository folders](#repository-folders).
 - The workspace runs:
-    - The Dagu workflow engine. Workflows are under `/workflows`
-    - The Vector pipeline service.
-    - The Trowel NATS->Webhook/exec relay service
+  - The [Dagu](https://raw.githubusercontent.com/dagucloud/dagu/main/llms.txt) workflow engine. Workflows are under `/workflows`
+  - The [Vector](https://github.com/vectordotdev/vector) pipeline service.ve
+  - The [Trowel](https://wyrd.foo/tools/trowel.md) NATS->Webhook/exec relay service
 
 ## Repository Folders
 
@@ -84,20 +84,20 @@ Decide first who needs the change.
 How to make changes:
 
 - **The container itself** The `workspace` Toha template interview asks the common options, such as which SDKs to install, and the answers shape the devcontainer: see `/etc/devcontainer/devcontainer.json`. Some answers are also in `/etc/workspace/config.yml`, which configuration can read as data. When an option should be answered differently, ask the operator to rerun the template on the workspace and rebuild the devcontainer.
-    - **Build scripts.** `/etc/devcontainer/local/scripts.d/` is writable, and every executable in it runs, in sorted order, when the image is built. When this workspace needs something installed, you may install it now, but also add a script there that installs it, so a rebuild keeps it.
+  - **Build scripts.** `/etc/devcontainer/local/scripts.d/` is writable, and every executable in it runs, in sorted order, when the image is built. When this workspace needs something installed, you may install it now, but also add a script there that installs it, so a rebuild keeps it.
 - **Web access.** The ingress's Caddy proxies requests for `*.$HOSTNAME` to this devcontainer, and Caddy inside it routes them. A snippet in `/etc/caddy/conf.d/<name>.caddy` gives a user access to a dev server or similar. A watcher validates the whole configuration and reloads Caddy; an invalid snippet leaves the running configuration as it was, so check that the new route answers.
 - **Workflows.** 
-    - Local Dagu workflows go in `/workflows/local/dags`, as `/workflows/local/AGENTS.md` describes. These are checkouts of a workspace specific branch of the `workflows` repository.
-    - **Sub-dags/standard workflows**: `workflows#main` owns shared workflow data. Request changes by starting a thread in the `workflows` project in the `kaizen` workspace, which owns our working system.
+  - Local Dagu workflows go in `/workflows/local/dags`, as `/workflows/local/AGENTS.md` describes. These are checkouts of a workspace specific branch of the `workflows` repository.
+  - **Sub-dags/standard workflows**: `workflows#main` owns shared workflow data. Request changes by starting a thread in the `workflows` project in the `kaizen` workspace, which owns our working system.
 - **Secrets.** A secret only this workspace needs is added to OpenBao and bound to this workspace alone. Adding it takes access the container does not have: ask the operator, naming the path and what reads it.
 - **Configuration** `workspace-ansible` and `workspace-dotfiles` configure the same workspace, split by who owns the configuration:
-    - **Owned by root:** `workspace-ansible`, managed by ansible.
-    - **Owned by `vscode`:** `workspace-dotfiles`, managed with chezmoi.
-    - Request changes by starting a thread in the appropriate project in the `kaizen` workspace, which owns our working system.
-    - **Reacting to releases.** To run something when a GitHub repository publishes a release or tag, add a watch, not a one-off poller: `/workflows/main/skills/release-watch/SKILL.md` covers the watch list, the handler DAG and the shared steps it can use.
-    - **Use Caddy** `/etc/caddy/conf.d` can contain local Caddy snippets to add subhosts on the workspace domain.
-    - **Use webhooks** `/etc/trowel/conf.d` can contain local workspace configuration snippets for Trowel.
-    - **Use pipelines** `/etc/vector/conf.d` can contain local workspace Vector configurations.
+  - **Owned by root:** `workspace-ansible`, managed by ansible.
+  - **Owned by `vscode`:** `workspace-dotfiles`, managed with chezmoi.
+  - Request changes by starting a thread in the appropriate project in the `kaizen` workspace, which owns our working system.
+  - **Reacting to releases.** To run something when a GitHub repository publishes a release or tag, add a watch, not a one-off poller: `/workflows/main/skills/release-watch/SKILL.md` covers the watch list, the handler DAG and the shared steps it can use.
+  - **Use Caddy** `/etc/caddy/conf.d` can contain local Caddy snippets to add subhosts on the workspace domain.
+  - **Use webhooks** `/etc/trowel/conf.d` can contain local workspace configuration snippets for Trowel.
+  - **Use pipelines** `/etc/vector/conf.d` can contain local workspace Vector configurations.
 
 Choose the layer by what the application actually supports for the setting. A system-wide layer may reject fields, or disable extensions, that the user's file allows: check before you choose it. A setting in the home directory configures the shared account. It is not one person's preference.
 
