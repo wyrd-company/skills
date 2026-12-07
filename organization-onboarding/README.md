@@ -7,7 +7,7 @@ Bring a new organization onto the workspace stack by creating upstream-tracking 
 | [SKILL.md](SKILL.md) | Inputs, repository and overlay choices, rollout and acceptance |
 | [GitHub Apps and webhooks](references/github.md) | App ownership, signing, installation and the fork event chain |
 | [Discord and Deck](references/discord.md) | Bot ownership, installation, channel grants and verification |
-| [Workspace services and Cloudflare](references/workspace-services.md) | Service access, provisioning and optional edge configuration |
+| [Homelab, workspace services and Cloudflare](references/workspace-services.md) | Existing and separate homelab deployments, workspace provisioning, and optional edge configuration |
 
 ## Sources
 
