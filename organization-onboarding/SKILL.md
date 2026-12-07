@@ -1,0 +1,48 @@
+---
+name: organization-onboarding
+description: Use when setting up a new organization to run the workspace stack, or resuming an organization's first workspace rollout. Covers upstream-tracking forks, organization overlays, GitHub and Discord Apps, service access, Cloudflare when needed, and pilot acceptance.
+---
+
+# Organization onboarding
+
+Bring up one pilot workspace that uses the new organization's repositories, identities and services. Before creating anything, inventory existing resources in the target accounts. Record the intended target, current state, responsible owner and verification for each resource. Reuse resources that match the plan and resume from the first unverified dependency.
+
+## Gather the inputs
+
+Assume the operator can provide signed-in browser sessions for GitHub and the Discord Developer Portal, a human `gh auth login`, and `wrangler login`. Check the effective account and its authority in each service you use. In a workspace with the GitHub App shim, use its documented human mode for authorized bootstrap commands (`gh --as-user` where supported) and return to the workspace App identities for acceptance.
+
+Discover these inputs from existing configuration and ask the operator for the missing ones together. Ask for access or for the named administrator to perform a specific step.
+
+- **GitHub:** Target and upstream owners, the authority to create forks and install organization-owned Apps, and the organization webhook owner when event routing is in scope. Confirm enabled harnesses, existing repository names, whether existing repositories are safe to reuse, and where the pilot's backup should live.
+- **Discord:** The organization-controlled developer team, the server and pilot channel IDs, and who can install the bot and grant its channel permissions. Confirm the intended bot and which workspaces should reach which channels.
+- **Workspace services:** Pilot slug, host and domain, and whether the organization joins an existing deployment or needs its own. Identify the administrator who can configure Menagerie or provision the host, import GitHub App keys into OpenBao, bind the appropriate Wyrwood policies, issue Xolotl access, and update Deck and Trowel. Collect the human Git operator handles and public signing keys or confirm the existing operator policies.
+- **Cloudflare when used:** Account, zone and intended hostname, the service to expose or deploy, and who can change the relevant Worker, DNS, Tunnel or Access policy. Capture the intended exposure and allowed audience.
+
+Keep private keys, tokens and webhook secrets in the service's approved secret store. Use the operator's secure input or direct secret-store entry for a secret only they can supply. Record secret references and resource IDs in the onboarding record.
+
+## Prepare the GitHub organization
+
+1. Fork `workspace-ansible`, `workspace-dotfiles`, `skills` and `workflows` into the target owner with their upstream names. Check each resulting GitHub repository's fork parent, visibility and default branch. The current sync workflow expects `main` on both sides. For an existing same-name repository with a different parent, ask its owner how to reconcile it. Use the [workspace standard](../standards/references/workspace.md#a-workspace-on-forks) and [GitHub's fork API](https://docs.github.com/en/rest/repos/forks).
+2. Prepare the target organization's private `memory` repository with an initialized `main` and its own `tasks` repository. Reuse the organization's existing stores when they fit. Give automation the read and branch write access its workspace and project setup needs. Use the shared `workspace-template` unless the operator has chosen another supported template. Check the workspace backup destination separately because it has its own credential and data ownership.
+3. Set up GitHub Apps and signed events using [GitHub Apps and webhooks](references/github.md). Land the fork configuration and verify its installation targets and signing grants before the first workspace applies it.
+
+## Apply organization settings through extension points
+
+Read the selected revisions' overlay and provisioning docs. Keep each organization-specific change at the extension point that owns it.
+
+| Repository or layer | What to configure |
+| --- | --- |
+| `workspace-ansible` | Put the new organization's complete `github_apps` map in `fork/vars.yml`. Add root-owned settings there, use `fork/templates/etc/` for added or replacement templates, and use `fork/tasks/*.yml` for tasks that run after provisioning. Track upstream changes to any template the fork replaces. |
+| `workspace-dotfiles` | Put operator data and relevant client defaults in `.chezmoidata/zz-fork/`. Maps merge and lists replace, so supply the full intended operator list. Put organization agent instructions in `.includes/fork/`. |
+| `skills` | Use the fork as the base. Put workspace-specific additions under `/skills` and project-specific additions under the project's `.skills/` using the [overlay layout](../standards/references/workspace.md#skill-overlays). |
+| `workflows` | Keep shared `main` aligned with upstream. Put workspace jobs and settings on `workspace/<slug>`, which becomes `/workflows/local`. |
+
+When a needed organization setting has no supported extension point, propose that point upstream and record the dependency. Before a pilot apply, review the fork diff against upstream and render changes with the pilot options. Use the repository's focused overlay and GitHub App checks where applicable.
+
+## Bring up one pilot
+
+1. Set `org` to the target GitHub owner and `upstream_org` to the upstream owner in the template answers. Configure an organization-owned or explicitly approved backup remote. Provision the pilot using [Workspace services and Cloudflare](references/workspace-services.md), then apply the approved source revisions. Verify the running workspace's effective config, repository remotes and applied revisions.
+2. Configure and test the Discord integration using [Discord and Deck](references/discord.md). Use the agreed pilot channel for a message and reply when the onboarding scope authorizes that test.
+3. Exercise the normal entry points. Use a fresh session for each enabled harness to read a target repo and exercise an authorized write in a pilot repo when that harness needs write access. Exercise human Git signing and an automation operation under their own identities. Verify `skills sync`, the memory and task stores, the workflow checkouts and an actual Dagu run. Run a harmless model request through Xolotl for each model route needed by the pilot.
+4. Observe both halves of the fork update chain for the four forks, using the next real upstream push or an authorized delivery replay. Confirm the upstream event queues `fork-sync`, and the resulting fork push queues its workspace update. A replay of an already-synced commit can prove event routing. Record the fork push and resulting update separately when a replay leaves the fork head unchanged. Record the Discord round trip and any scoped DNS, TLS, deployment or access checks.
+5. Hand over the resource inventory, source revisions, evidence links, maintenance owners and remaining steps. Mark unexercised paths as pending. Expand to other workspaces after the pilot meets the agreed acceptance checks.
