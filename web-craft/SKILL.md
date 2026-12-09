@@ -23,7 +23,7 @@ This skill is how to build expressive web motion and rendering well. What moves,
 | An authored product shot, an animated product demo, or an interactive explainer | [Product demos](references/product-demos.md) |
 | Canvas 2D, a shader ground, Three.js or React Three Fiber | [Canvas and 3D](references/canvas-and-3d.md) |
 
-A page that uses more than one mechanism reads each reference it uses. Animation performance is in [Motion and choreography](references/motion-choreography.md#frame-budget); read it whenever something drops frames, whatever the mechanism.
+How a platform feature itself is used, such as View Transitions, `@starting-style` or a scroll timeline, and the fallback it needs, comes from [web-platform](../web-platform/SKILL.md). A page that uses more than one mechanism reads each reference it uses. Animation performance is in [Motion and choreography](references/motion-choreography.md#frame-budget); read it whenever something drops frames, whatever the mechanism.
 
 ## Every mechanism
 
