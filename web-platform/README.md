@@ -12,7 +12,7 @@ The CLI is run through one script, which pins its version and turns its telemetr
 
 ## Updating the pin
 
-The version lives only in [scripts/guidance.sh](scripts/guidance.sh), and nothing updates it automatically. Upstream releases weekly. To move it, pick a release at least three days old, as the [dependency security standard](../standards/references/dependency-security.md) requires, read its release notes, and run a `search` and a `retrieve` through the script.
+The version lives only in [scripts/guidance.sh](scripts/guidance.sh). Nothing proposes updates to it yet; [wyrd-company/skills#192](https://github.com/wyrd-company/skills/issues/192) tracks adding that. Upstream releases weekly. To move it, pick a release at least three days old, as the [dependency security standard](../standards/references/dependency-security.md) requires, read its release notes, and run a `search` and a `retrieve` through the script.
 
 ## Sources
 
