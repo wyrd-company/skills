@@ -8,14 +8,14 @@ description: >
 
 Models learned the web from years of old code, so they reach for a library or a hand-written workaround where the browser now has a native feature: a `<dialog>` with `closedby`, a popover, anchor positioning, container queries, `:user-invalid`. The Modern Web Guidance CLI holds current, reviewed guides for these, with their browser support and fallbacks. Look the feature up before you write it, and before you add a dependency for it.
 
-Run the CLI only through [the guidance script](scripts/guidance.sh): `bash scripts/guidance.sh <command> ...` from this skill's folder. It pins the version and turns off the CLI's telemetry, which otherwise sends each query to Google. It needs Node.js 22 or later, and network access the first time a version runs.
+Run the CLI only through [the guidance script](scripts/guidance.sh), from the root of the project you are working on, by the script's full path: `bash "$skill_dir/scripts/guidance.sh" <command> ...`, where `$skill_dir` is this skill's folder. The CLI reads the project's `.mwgrc` from the current directory, and from anywhere else it misses the project's opt-ins. The script pins the version and turns off the CLI's telemetry, which otherwise sends each query to Google. It needs Node.js 22 or later, and network access the first time a version runs.
 
 ## Look it up first
 
 1. **Search for each capability on its own,** in two to five English words: a verb and the user-visible thing, plus the feature's name when you know it. `"light dismiss dialog"`, `"responsive data table"`, `"autofill address form"`. Leave out framework, library, product and file names; the guides are vanilla HTML, CSS and JavaScript. Name the primitive the request implies: "confirm before deleting" is a `"confirmation dialog"`, "pick a date" is a `"date picker input"`. A task with three capabilities is three searches.
 
    ```sh
-   bash scripts/guidance.sh search "light dismiss dialog"
+   bash "$skill_dir/scripts/guidance.sh" search "light dismiss dialog"
    ```
 
    It prints JSON: `[{ "id", "description" }, ...]`. Judge the results by their descriptions. When none fits, search once more with the plain component noun (`dialog`, `popover`, `table`, `form`). When that also misses, the topic is not covered: go on without a guide.
@@ -23,10 +23,12 @@ Run the CLI only through [the guidance script](scripts/guidance.sh): `bash scrip
 2. **Retrieve the guides that match,** and the discipline guide the work falls under: `html`, `css`, `css-layout`, `js`, `forms`, `accessibility`, `color`, `performance` or `security`. Several ids go in one call, separated by commas.
 
    ```sh
-   bash scripts/guidance.sh retrieve "light-dismiss-a-dialog,dialog,html"
+   bash "$skill_dir/scripts/guidance.sh" retrieve "light-dismiss-a-dialog,dialog,html"
    ```
 
    A large result is written to a temporary file, and the output names its path. Read that file in full with your file-reading tool; `head` and truncated output drop the fallbacks, which come last.
+
+   Some guides cover a feature that ships in one browser engine or is still in an origin trial, and `retrieve` refuses them until the project opts in. Opting in is the operator's decision, because it lets the project depend on a feature other browsers may never ship: do not run the opt-in yourself or edit `.mwgrc`. When the operator asked for that feature by name, tell them what the refusal said and give them the opt-in command through the script, such as `bash "$skill_dir/scripts/guidance.sh" set-allow-volatile-features`, to run from the project's root in their own terminal; the CLI refuses it from an agent. The refusal names an `@latest` command instead, which runs past the pin. Otherwise build the request with features every browser supports.
 
 3. **Build to the guide,** in the project's framework, as below. Apply what the task needs from it, not every feature it mentions.
 

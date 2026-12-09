@@ -4,10 +4,10 @@ Read this when asked to find or replace legacy web patterns across a codebase or
 
 The CLI's `legacy-scan` matches deterministic rules for about a fifth of the guides. A clean scan says those rules found nothing; it does not say the code is modern.
 
-1. **Scan** the path:
+1. **Scan** the path, from the project's root:
 
    ```sh
-   bash scripts/guidance.sh legacy-scan <path> --json
+   bash "$skill_dir/scripts/guidance.sh" legacy-scan <path> --json
    ```
 
 2. **Verify each finding** against its `keepWhen` and `dropWhen` rules, and drop the false positives: a deliberate fallback, vendored or third-party code, a helper whose other half is in another file, code that only looks like the pattern.
