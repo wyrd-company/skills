@@ -27,7 +27,7 @@ A marketing page adopting a larger display register, wider section spacing and e
 
 ## Feel and layout plan before code
 
-Before any CSS, settle what the page must feel like and where everything goes, and write both into `DESIGN.md`.
+Before any CSS, settle what the page must feel like and where everything goes, and write both into `DESIGN.md`. When rendered [alternatives](prototypes.md#alternatives-to-choose-from) are still being judged, each carries its own plan, and only the chosen one's goes into `DESIGN.md`.
 
 1. **The feel.** What a visitor must sense in the first second, the subject that shows it (the food, the room, the product's own interface), big on the first screen, and the cues from the subject's world: its light, materials and colours. The first screen passes the glance test in the [marketing UX standard](../../standards/references/marketing-ux.md#proving-expressive-work) only when the subject carries the feel.
 2. **The layout plan:**
