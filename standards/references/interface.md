@@ -108,6 +108,7 @@ Interfaces meet WCAG 2.2 at level AA.
 
 - **Responsive layouts change structure, not scale:** stack, reorder, collapse and reveal. Mobile drops or moves what a desktop shows; a dense desktop layout is not shrunk to fit a phone.
 - **Input decides behaviour, not width.** Hover effects and hover help apply only where the pointer can hover.
+- **Browsers: Baseline Widely available,** unless the repository's `AGENTS.md` records its own browser support policy. A feature that is not yet Widely available ships with a fallback, so the page still works without it; [web-platform](../../web-platform/SKILL.md) gives each feature's status and fallback. A product on a fixed engine, such as Electron or Tauri, records that engine as its policy.
 - **The web is fast:** largest contentful paint within 2.5s, layout shift at most 0.1, interaction to next paint within 200ms, images sized in advance. A single-page application updates the title and moves focus on each route.
 - **iOS:** content inside the safe areas, a tab bar for sections and a navigation stack for depth, swipe back always works, system controls and SF Symbols, Dynamic Type, and a crossfade under Reduce Motion.
 - **Android:** Material 3. A navigation bar at compact width and a rail or drawer wider, Back and predictive Back always work, edge to edge with insets, colour roles with a first-class dark theme, snackbars for transient news, and motion off under Remove animations.
