@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Draw design directions for alternatives, so each one starts away from the agent's habits.
 
-Each direction gets one value on every axis, and no two directions share a value on an axis
-while the axis has values left. The feel removes values that would fight the subject.
+Each direction gets one value on every axis. No two directions share a value while the axis has
+fresh values; an excluded value returns, and then values repeat, only when it runs out, and the
+output names each such axis. The feel removes values that would fight the subject.
 
   python3 draw-directions.py --feel food-drink --count 3
   python3 draw-directions.py --feel tech-product --exclude type=neo-grotesk --seed 42
@@ -34,7 +35,7 @@ AXES: dict[str, dict[str, str]] = {
     },
     "hero": {
         "full-bleed-low-left": "An edge-to-edge image, the headline anchored low on the left margin.",
-        "full-bleed-quiet": "An edge-to-edge image with a small, quiet line of type, or none.",
+        "full-bleed-quiet": "An edge-to-edge image with a small, quiet headline in its lower third.",
         "hard-split": "The screen split in two: the image on one side, a flat colour panel with the headline on the other.",
         "offset-overlap": "A large headline overlapping the edge of a large image by one column, both on the grid.",
         "image-then-caption": "A wide image band, then the headline and copy beneath it like a caption.",
@@ -222,24 +223,29 @@ def denied_for(feel: str) -> dict[str, set[str]]:
 
 def draw(
     feel: str, count: int, excluded: dict[str, set[str]], rng: random.Random
-) -> list[dict[str, str]]:
+) -> tuple[list[dict[str, str]], list[str]]:
+    """Return the directions and a note for each axis that ran out of fresh values."""
     denied = denied_for(feel)
     directions: list[dict[str, str]] = [{} for _ in range(count)]
+    notes: list[str] = []
     for axis, values in AXES.items():
-        pool = [
-            v
-            for v in values
-            if v not in denied.get(axis, set()) and v not in excluded.get(axis, set())
-        ]
-        if not pool:
-            sys.exit(
-                f"draw-directions: every value on '{axis}' is excluded; remove an --exclude for it"
-            )
-        rng.shuffle(pool)
+        allowed = [v for v in values if v not in denied.get(axis, set())]
+        fresh = [v for v in allowed if v not in excluded.get(axis, set())]
+        reused = [v for v in allowed if v in excluded.get(axis, set())]
+        rng.shuffle(fresh)
+        rng.shuffle(reused)
+        # Fresh values first, then excluded ones, then repeats: an exclusion steers, never blocks.
+        order = fresh + reused
         for i, direction in enumerate(directions):
-            # Distinct values while the pool lasts; reuse only when there are more directions than values.
-            direction[axis] = pool[i % len(pool)]
-    return directions
+            direction[axis] = order[i % len(order)]
+        if count > len(fresh):
+            if reused:
+                notes.append(f"{axis}: only {len(fresh)} fresh value(s); reused an excluded value")
+            if count > len(order):
+                notes.append(
+                    f"{axis}: only {len(order)} value(s) for this feel; directions share one"
+                )
+    return directions, notes
 
 
 def parse_exclusions(items: list[str]) -> dict[str, set[str]]:
@@ -287,10 +293,17 @@ def main() -> None:
         parser.error("--count must be at least 1")
 
     seed = args.seed if args.seed is not None else random.SystemRandom().randrange(1_000_000)
-    directions = draw(args.feel, args.count, parse_exclusions(args.exclude), random.Random(seed))
+    directions, notes = draw(
+        args.feel, args.count, parse_exclusions(args.exclude), random.Random(seed)
+    )
 
     print(f"Feel: {args.feel}: {FEELS[args.feel][0]}")
     print(f"Seed: {seed}\n")
+    if notes:
+        print("Not distinct on every axis:\n")
+        for note in notes:
+            print(f"- {note}")
+        print()
     for number, direction in enumerate(directions, start=1):
         print(f"## Direction {number}\n")
         for axis, value in direction.items():
