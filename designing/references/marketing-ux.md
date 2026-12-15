@@ -19,7 +19,7 @@ A marketing page adopting a larger display register, wider section spacing and e
 
 ## Opening, narrative and proof
 
-- **Open according to the surface's job.** On a **Persuade** surface, make the offer, who it is for, the primary action and product proof clear in the first viewport, exposing the primary action in its working form when the category expects it (a live search, estimator, interactive try-it or direct start) rather than only a generic link pointing elsewhere. On a **Show** surface, let the work itself lead from the first viewport so the interface recedes behind it.
+- **Open according to the surface's job.** On a **Persuade** surface, make the offer, who it is for, the primary action and product proof clear in the first viewport, exposing the primary action in its working form when the category expects it (a live search, estimator, interactive try-it or direct start) rather than only a generic link pointing elsewhere. With a [named reveal](../../standards/references/marketing-ux.md#a-named-reveal), the first viewport makes the offer, who it is for and the action clear, and the product proof and its working form arrive at the reveal. On a **Show** surface, let the work itself lead from the first viewport so the interface recedes behind it.
 - **Give each section one job.** Frame one idea per screen and place calm sections between expressive beats so focal moments land instead of competing.
 - **Show real work or an authored product shot.** Lead with the real work, real photographs, real data or — for products with an interface — a simplified authored product UI built to tell one clear story, rather than abstract shapes or equal grids of icon cards standing in for the subject. For an authored product shot or animated walkthrough (hero demos, feature cards, bento tiles): keep real chrome and real words on the focal action, quiet placeholder detail at the edges, an intentional crop that puts the eye on the result rather than a whole window shrunk inside a padded box, and a distinct compact composition for narrow screens.
 - **Use interactive proof where manipulation beats prose.** When a mechanism is clearer tried than described, design an interactive explainer (stepped simulation, parameter sliders, side-by-side comparison) or an adjacent free tool (calculator, grader, playground) that solves a real piece of the visitor's problem.
@@ -29,12 +29,12 @@ A marketing page adopting a larger display register, wider section spacing and e
 
 Before any CSS, settle what the page must feel like and where everything goes, and write both into `DESIGN.md`. When rendered [alternatives](prototypes.md#alternatives-to-choose-from) are still being judged, each carries its own plan, and only the chosen one's goes into `DESIGN.md`.
 
-1. **The feel.** What a visitor must sense in the first second, the subject that shows it (the food, the room, the product's own interface), big on the first screen, or, when the brief names a reveal, the screen where the reveal lands, and the cues from the subject's world: its light, materials and colours. The screen the glance test in the [marketing UX standard](../../standards/references/marketing-ux.md#proving-expressive-work) looks at passes it only when the subject carries the feel.
+1. **The feel.** What a visitor must sense in the first second, the subject that shows it (the food, the room, the product's own interface), big on the first screen, or, with a [named reveal](../../standards/references/marketing-ux.md#a-named-reveal), on the screen where the reveal lands, and the cues from the subject's world: its light, materials and colours. The screen the glance test in the [marketing UX standard](../../standards/references/marketing-ux.md#proving-expressive-work) looks at passes it only when the subject carries the feel.
 2. **The layout plan:**
    - the frame: outer margin, maximum width, columns and gutter, the spacing between sections, and the radius scale;
    - the type: display and body faces, and every size;
    - the grounds: which one carries the page, and where brand bands fall;
-   - the sections in order, each a module from the page's set, with its column spans and ground; when the brief names a reveal, the authored scenes before it, and the screen where it lands;
+   - the sections in order, each a module from the page's set, with its column spans and ground; with a named reveal, the authored scenes before it, and the screen where it lands;
    - how each section stacks on a phone;
    - three things the page will not do, from the placement the standard rules out.
 

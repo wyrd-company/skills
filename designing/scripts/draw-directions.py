@@ -316,8 +316,8 @@ def main() -> None:
     if fixed == set(AXES):
         parser.error("every axis is --fixed; there is nothing left to draw")
     excluded = parse_exclusions(args.exclude)
-    if fixed & excluded.keys():
-        parser.error("an axis cannot be both --fixed and --exclude'd")
+    # An exclusion on a fixed axis has nothing to steer: drop it rather than fail.
+    excluded = {axis: values for axis, values in excluded.items() if axis not in fixed}
 
     seed = args.seed if args.seed is not None else random.SystemRandom().randrange(1_000_000)
     directions, notes = draw(args.feel, args.count, excluded, random.Random(seed), fixed)
