@@ -4,9 +4,9 @@ How an interface should look or behave is a [prototype](charting.md) question. R
 
 ## Alternatives to choose from
 
-When the look or the words are open, as for a new site, a new visual language or a redesign, build alternatives and let the judge choose between them rendered. Every alternative keeps what the brief sets, such as an approved headline or a set look, and they differ in what it leaves open.
+When the look, the words or how the page behaves is open, as for a new site, a new visual language, a redesign or a new interaction, build alternatives and let the judge choose between them rendered. Every alternative keeps what the brief sets, such as an approved headline or a set look, and they differ in what it leaves open.
 
-- **Each alternative is whole, and different.** A complete page or flow that differs from the others in layout, palette, type, visual style and copy, as far as the brief leaves them open, not one design in several colours. Each meets the brief: its audience, its call to action, its constraints. Where the copy is open, write it afresh for each, from the concept and the persona.
+- **Each alternative is whole, and different.** A complete page or flow that differs from the others in layout, palette, type, visual style, copy and interaction, as far as the brief leaves them open, not one design in several colours. Each meets the brief: its audience, its call to action, its constraints. Where the copy is open, write it afresh for each, from the concept and the persona.
 - **When the direction of a Persuade or Show web surface is open, or partly open, draw it.** On a landing, product or showcase site, alternatives drift back to the same habits wherever nothing settles the choice: a `DESIGN.md` look, a style from the operator or references. A Work or Read surface follows its conventions instead, as [Interface](interface.md#the-person-and-the-scene) says. Before designing, draw a direction for each with the [draw script](../scripts/draw-directions.py):
 
   ```sh
