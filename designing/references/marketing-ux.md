@@ -34,7 +34,7 @@ Before any CSS, settle what the page must feel like and where everything goes, a
    - the frame: outer margin, maximum width, columns and gutter, the spacing between sections, and the radius scale;
    - the type: display and body faces, and every size;
    - the grounds: which one carries the page, and where brand bands fall;
-   - the sections in order, each a module from the page's set, with its column spans and ground; with a named reveal, the authored scenes before it, and the screen where it lands;
+   - the sections in order: with a named reveal, first the authored scenes up to the screen where it lands, each with what it shows and how it moves; then every section from the reveal on, each a module from the page's set, with its column spans and ground;
    - how each section stacks on a phone;
    - three things the page will not do, from the placement the standard rules out.
 
@@ -44,7 +44,7 @@ Check the plan against the [composition rules](../../standards/references/market
 
 What earns attention depends on what is being sold:
 
-- **Technical and digital subjects** (software, developer tools, AI, hardware, games): lead with product UI, interactive demos, diagrams and scroll-driven product reveals. Use at most one focal visual effect (a shader ground, a 3D scene or a generative canvas) where it expresses how the product works, never in place of the product itself.
+- **Technical and digital subjects** (software, developer tools, AI, hardware, games): lead with product UI, interactive demos, diagrams and scroll-driven product reveals. Use at most one focal visual effect (a shader ground, a 3D scene or a generative canvas) where it expresses how the product works, never in place of the product itself. With a [named reveal](../../standards/references/marketing-ux.md#a-named-reveal), that one effect may carry the authored opening instead, and the product and how it works lead from the reveal.
 - **Physical places, ordinary products and services** (venues, hospitality, consumer goods, agencies, clinics): let photography, typography and flat colour carry the page. Reserve motion for quiet entrances, photo- or type-led scroll chapters and tactile hover feedback; leave out shaders, WebGL, glassmorphism and ambient loops unless the brief explicitly asks for a 3D product render.
 
 Pick **one dominant focal move** for the page — plus at most one or two quiet section moments on a long page — separated by calm sections. Layering competing effects turns impact into noise.
@@ -59,7 +59,7 @@ Ambitious motion and creative effects have the highest risk of misfiring and can
 2. **The mechanism:** the smallest tool on the default ladder in the [marketing UX standard](../../standards/references/marketing-ux.md#mechanism-defaults) that expresses the move.
 3. **The fallback:** what a narrow touch screen, a reduced-motion visitor and a no-script browser render instead.
 
-**Show it live to decide.** Present two or three genuinely divergent directions (varying layout, pacing or interaction model, never tint swaps of one layout) as rendered [alternatives](prototypes.md#alternatives-to-choose-from) or an isolated throwaway preview with real easing curves, real durations and a replay control. State your recommendation alongside each direction's trade-offs (performance cost, browser support, complexity) and get the judge's pick before implementing.
+**Show it live to decide.** When a motion or interaction choice is open, present two or three genuinely divergent directions (varying whichever of layout, pacing and interaction model the brief leaves open, never tint swaps of one layout) as rendered [alternatives](prototypes.md#alternatives-to-choose-from) or an isolated throwaway preview with real easing curves, real durations and a replay control. State your recommendation alongside each direction's trade-offs (performance cost, browser support, complexity) and get the judge's pick before implementing.
 
 ## Where it lands
 

@@ -15,7 +15,7 @@ A page reads as designed when one system decides where everything goes. A page w
 
 ### A named reveal
 
-A Persuade page's brief may explicitly call for a delayed reveal: a world the visitor scrolls through before the product appears, such as a hillside walked through a door to the product inside. Its authored opening is the scenes before the screen where the product appears, and inside them the grid, the modules and the grounds may bend to the scene. The first screen still holds its headline and its action, as above, and every rule holds from the reveal on. Without a brief that names the reveal, an opening scene keeps every rule. Show pages already open on the work, so this is for Persuade pages only.
+A Persuade page's brief may explicitly call for a delayed reveal: a world the visitor scrolls through before the product appears, such as a hillside walked through a door to the product inside. Its authored opening is the scenes before the screen where the product appears, and inside them the grid, the modules and the grounds may bend to the scene. The first screen still holds its headline and its action, as above, and every rule holds from the reveal on. Any rule, here or in the design guidance, that asks the page to show the product, prove it or explain how it works is met from the reveal on, not in the authored opening. Without a brief that names the reveal, an opening scene keeps every rule. Show pages already open on the work, so this is for Persuade pages only.
 
 ## Expressive motion and choreography
 
