@@ -1,7 +1,7 @@
 ---
 name: ledger
 description: >
-  Use when you create something that has to be removed later (a sandbox, worktree, branch, container, process, deployment or scratch directory), when you hand work and what it holds to another thread or task, or when you clean up after a thread or task. Covers the `ledger` CLI: keys, cleanup commands and instructions, handoff between ledgers, and cleaning up a ledger. Not for running a sandbox (`boat`) or the rest of finishing work (`executing`).
+  Use when you create something that has to be removed later (a sandbox, worktree, branch, container, process, deployment or scratch directory), when you hand work and what it holds to another thread or task, or when you clean up after a thread or task. Covers the `ledger` CLI: keys, cleanup commands and instructions, handoff between ledgers, moving a ledger to another machine, and cleaning up a ledger. Not for running a sandbox (`boat`) or the rest of finishing work (`executing`).
 ---
 
 Each thread keeps a ledger: a list of everything it acquired, with the command or instructions that remove each one. Whoever cleans up, whether you later, another agent or a person, works from the ledger instead of searching your transcript. `ledger --help` lists the commands; [ledger.md](https://github.com/wyrd-company/workspace-dotfiles/blob/main/docs/ledger.md) in the dotfiles says how it works.
@@ -38,6 +38,19 @@ ledger handoff --to task-release-tests-42 boat:sandbox/sbx_123
 ```
 
 Hand off to the thread or task that will use it next, and when nothing will, to the task the work belongs to. The receiving thread's own work then decides when it is removed.
+
+## Move to another machine
+
+A ledger lives in one machine's store, and `handoff` only moves between ledgers there. When the resources' owner moves to another workspace or machine, such as a project moving workspaces, move its ledger from the destination with an export piped into an import:
+
+```sh
+ssh source-host ledger --db service-x export | ledger --db service-x import
+```
+
+- `export KEY...` moves only those keys. Import also reads a FILE, and the bare list `ledger list --json` prints.
+- Each record arrives unchanged, with a handoff added that names the source ledger, host and workspace, and your thread.
+- If a key is already in the destination ledger, import writes nothing and lists the keys. Find out why before passing `--replace`, which overwrites the destination's records.
+- Import never releases the source. It prints the `ledger --db <source> release KEY...` for the moved keys. Run `ledger --db service-x list` on the destination to check them, then run the printed command on the source. Until then both machines hold the entries, which is safe because cleanups can run twice.
 
 ## Clean up
 
