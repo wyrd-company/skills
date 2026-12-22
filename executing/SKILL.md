@@ -192,11 +192,11 @@ When a pull request closes while you are working, a review ends the work, or you
 
 When available, check your plan/todo/task built-in tool for outstanding items.
 
+When the task includes updating a checkout you are authorized to update, fetch and fast forward the branch checked out there. For a detached review with a protected shared checkout, verify the live base and head refs and run checks in the detached checkout.
+
 Clean up what you provisioned, as [ledger](../ledger/SKILL.md#clean-up) says. Hand off what other work still needs, clean up the rest, and settle the threads you launched. Inspect the evidence paths the handoff still links. Remove your reproducible output from them and verify who owns the evidence that remains. Your ledger is empty when you are done.
 
 If it is needed beyond your work, it probably should be checked in or documented and provisioned as part of our workspace definition through a raised PR.
-
-Fetch and fast forward main.
 
 Provide a final report listing what was done.
 
