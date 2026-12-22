@@ -95,9 +95,9 @@ A fix pushed without a reply is not a reply. Record each verdict in the finding'
 ## Decide
 
 - **Accepted:** no P0 or P1 open, every P2 fixed or deferred, every `Q` answered, every soft claim judged met, and the evidence for each Definition of Done line comes from a run at the reviewed head. At `high`, every required lens has returned a result and you checked its leads.
-- **Incomplete:** required [lens work](references/lenses.md#missing-lenses) is outstanding and the verified findings do not already require rejection. Report what the next reviewer needs to complete.
-- **Rejected:** verified findings or other unmet acceptance conditions block the work. When the only outstanding condition is lens work, use **Incomplete**. List what blocks.
-- **Change approved, rebase expected:** the work is sound, but it must not merge yet. Either a task ahead of it has to merge first, or the base moved during the review. Say so in those words, and give the base head your approval was made against. The next round, at every level, checks only what the rebase changed (`git range-diff` from the old base to the new), and re-runs the checks at the new head, because a clean rebase can still break approved code. This is not a quality finding, and the handoff says so.
+- **Incomplete:** required [lens work](references/lenses.md#missing-lenses) is the only unmet acceptance condition. Report what the next reviewer needs to complete.
+- **Rejected:** another acceptance condition is unmet. List what blocks.
+- **Change approved, rebase expected:** the work meets the acceptance conditions above, including the required lenses at `high`, and a task ahead has to merge first or the base moved during review. Use that verdict and give the base head your approval was made against. The next round, at every level, checks only what the rebase changed (`git range-diff` from the old base to the new) and re-runs the checks at the new head. At `high`, carry forward lens results for unchanged work and run the relevant lenses on changes the rebase introduced.
 - **Surface rejected:** the surface failed the check in step 2 and you did not review the change. Approve nothing: the next round is a full review.
 
 When the task's `hitl` names someone with the `judge` role, the soft claims they judge are theirs, not yours. Decide everything else. If nothing else blocks, record the result as accepted pending their judgment, and notify them with the surface and the claims to judge. Their verdict completes the acceptance, so do not merge before it.

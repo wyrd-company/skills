@@ -21,7 +21,7 @@ Lenses are the most expensive part of a review, so they are reserved for `high`,
 
 ## Missing lenses
 
-If you lack the capability or authority to run a required lens, or a required lens still has no result after its retry, submit verified findings on the review surface and report what lens work is missing. Submit a rejection when those findings already block acceptance. Otherwise record the round as incomplete and leave approval pending. Use the usual handoff and release the task's claim, when there is one, so the dispatcher can arrange the remaining review at `high`.
+If you lack the capability or authority to run a required lens, or a required lens still has no result after its retry, submit verified findings on the review surface and report what lens work is missing. Use the round's [decision rules](../SKILL.md#decide) to record the result. Use the usual handoff and release the task's claim, when there is one, so the dispatcher can arrange the remaining review at `high`.
 
 ## Catalogue
 

@@ -6,7 +6,7 @@ For each GitHub review round, open the [submitted review](../../review/reference
 
 When the handoff reports [missing lenses](../../review/references/lenses.md#missing-lenses), verify any submitted findings. Arrange the remaining review at `high` with a reviewer who can run the required lenses before handing off an acceptance.
 
-If submission failed, GitHub dismissed the review, or the review records the wrong verdict or commit, send the round back for the reviewer to complete on GitHub. If the pull request head moved after the review, dispatch a new round for the new head.
+If the review is missing, was dismissed, or records the wrong verdict or commit, send the round back for the reviewer to complete on GitHub. If the pull request head moved after the review, dispatch a new round for the new head.
 
 ## Triage Review
 
