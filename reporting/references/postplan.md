@@ -12,6 +12,8 @@ Read this when you publish a static page or deck to Postplan, or when someone gi
 
 A folder with an `index.html` uploads as a multi-page document, with pages linked by relative paths.
 
+Uploading the same absolute path again on the same machine updates its draft; pass `--new` to publish a separate page.
+
 ## Publish a deck
 
 Check Postplan's account limits as [Publish](#publish) describes.
@@ -30,11 +32,11 @@ Check Postplan's account limits as [Publish](#publish) describes.
 
 ## Update
 
-Run `postplan whoami` to confirm the account; if it fails, ask the operator to run `postplan auth login` and check again. Then download the latest draft with `postplan download <id> --json`. Check that the receipt says `"owned": true`: only the owner can update the draft, and a non-owner's suggested upload creates a separate page. When it says `"owned": false`, ask the owner to apply the change. To edit a page directly, edit and validate the file at the receipt's `path`, then run its `uploadCommand` with `--json` appended. It uploads that file against the downloaded version. Give a page a stable custom URL with `--slug <name>` when the account allows custom URLs. Use `--new` only when the reader wants a separate page.
+Run `postplan whoami` to confirm the account; if it fails, ask the operator to run `postplan auth login` and check again. Then download the latest draft with `postplan download <id> --json`. Check that the receipt says `"owned": true`: only the owner can update the draft, and a non-owner's suggested upload creates a separate page. When it says `"owned": false`, ask the owner to apply the change. To edit a page directly, edit and validate the file at the receipt's `path`, then run its `uploadCommand` with `--json` appended from the directory where the download ran. It uploads that file against the downloaded version. Give a page a stable custom URL with `--slug <name>` when the account allows custom URLs. Use `--new` only when the reader wants a separate page.
 
 For a deck rebuilt from source, upload the built file with `postplan upload <built-file> --draft <id> --if-version <number> --json`, using the version last published from that source, not the version of a newer download. If the source's published version is unknown, compare the source with the current draft and reconcile them before using the current version.
 
-If an upload reports a version conflict, keep your edits and download the latest draft. Compare the version you edited with the latest using `postplan diff <id> <edited-version> <latest-version> --json`, then reconcile both sets of changes. For a page, apply the reconciled changes to the newly downloaded file; for a deck, merge them into the source and rebuild. Validate the result and upload it against the latest version. Repeat if another update wins the race. If the upload reports a temporary rate limit, wait and retry the same command with unchanged input; handle any subsequent version conflict the same way. Confirm the JSON receipt says `"ok": true` and, when content should have changed, `"action": "updated"`; investigate an `"unchanged"` result before reporting the edit as published.
+If an upload reports a version conflict, keep your edits and download the latest draft. Compare the version you edited with the latest using `postplan diff <id> <edited-version> <latest-version> --json`. When a changed page has `"hunks": null`, download the edited version too with `postplan download <id> --version <edited-version> --json` and compare the downloaded versions with `diff`; large pages, including decks, may have no preview. Reconcile both sets of changes: for a page, apply them to the newly downloaded file; for a deck, merge them into the source and rebuild. Validate the result and upload it against the latest version. Repeat if another update wins the race. If the upload reports a temporary rate limit, wait and retry the same command with unchanged input; follow the conflict steps above if a version conflict follows. Confirm the JSON receipt says `"ok": true` and, when content should have changed, `"action": "updated"`; investigate an `"unchanged"` result before reporting the edit as published. Record the new `versionNumber` with the deck source after each successful upload.
 
 ## Read
 
