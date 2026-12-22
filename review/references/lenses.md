@@ -19,6 +19,10 @@ Lenses are the most expensive part of a review, so they are reserved for `high`,
 4. **Treat what comes back as leads.** Verify each one yourself before it becomes a finding, merge duplicates, and drop what you cannot confirm or what is outside the contract. Apply the same immediate-fix and likelihood rule as the main review ([maturity](../../standards/references/maturity.md#findings-in-0x)): keep demonstrated failures of explicit requirements and maturity immediate-fix exceptions (including [Always hardened](../../standards/references/maturity.md#always-hardened)) as blocking, and rate unproven unlikely edge cases `P2` for deferral. Check the original evidence and recorded decisions before rating a lead.
 5. **Record each lens in the handoff,** with what it found. A lens that failed or returned nothing is `not run`, not "no findings". Retry it once.
 
+## Missing lenses
+
+If you lack the capability or authority to run a required lens, or a required lens still has no result after its retry, submit verified findings on the review surface and report what lens work is missing. Submit a rejection when those findings already block acceptance. Otherwise record the round as incomplete and leave approval pending. Use the usual handoff and release the task's claim, when there is one, so the dispatcher can arrange the remaining review at `high`.
+
 ## Catalogue
 
 | Lens | Kind of work | The question |
