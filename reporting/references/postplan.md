@@ -24,13 +24,15 @@ Check Postplan's account limits as [Publish](#publish) describes.
    postplan upload ./deck.html --new --description "Delivery brief: session storage spike" --json
    ```
 
-   On later rounds, replace `--new` with `--draft <id>` to update the same URL.
+   On later rounds, follow [Update](#update) to update the same URL.
 4. **Confirm publication.** Check that the command succeeded and the JSON receipt says `"ok": true`. Record its `url` and `draftId` with the source path.
 5. **Verify repository attribution.** Run `postplan list` and check that the draft shows the expected repository. When it shows `no repo` or the wrong one, upload again from the right checkout.
 
 ## Update
 
-Uploading the same absolute path again on the same machine updates the same page. To update from another path or machine, pass `--draft <id>`. Give a page a stable custom URL with `--slug <name>` when the account allows custom URLs. Use `--new` only when the reader wants a separate page. To edit a page you do not have locally, use `postplan download <url> --json`.
+Download the latest draft with `postplan download <id-or-url> --json` and edit that copy. For the upload, use the download receipt's `updateCommand`, or pass `--draft <id> --if-version <number>` with the version you edited. Uploading the same absolute path again on the same machine can use the locally recorded draft and version. Give a page a stable custom URL with `--slug <name>` when the account allows custom URLs. Use `--new` only when the reader wants a separate page.
+
+If the upload reports a version conflict, keep your edits, download the latest draft, compare it with the version you edited, and reconcile both sets of changes. Validate the reconciled file and upload it against the newly downloaded version. Repeat if another update wins the race. If the upload reports a temporary rate limit, wait and retry the same command with unchanged input; handle any subsequent version conflict the same way. Confirm success from the upload receipt.
 
 ## Read
 
