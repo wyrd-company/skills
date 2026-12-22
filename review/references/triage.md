@@ -46,7 +46,7 @@ Read the change's file list, its diff stat, the handoff and the task's **Constra
 - A mechanical change that a tool or the compiler checks: a rename, a patch or minor dependency bump with no API change (major upgrades to output-shaping or security-boundary libraries are `high`), regenerated output.
 - Throwaway work: a spike, a script that runs once.
 
-A `low` signal never lowers a `high` one. A typo fix inside a skill is still an instruction many agents follow; read the whole sentence it changes.
+A `low` signal never lowers a `high` one. A typo fix inside a skill still touches instructions reused across runs. Read the whole sentence it changes.
 
 ## Raising the level during review
 
