@@ -25,14 +25,16 @@ Check Postplan's account limits as [Publish](#publish) describes.
    ```
 
    On later rounds, follow [Update](#update) to update the same URL.
-4. **Confirm publication.** Check that the command succeeded and the JSON receipt says `"ok": true`. Record its `url` and `draftId` with the source path.
+4. **Confirm publication.** Check that the command succeeded and the JSON receipt says `"ok": true`. Record its `url`, `draftId` and `versionNumber` with the source path, so the next build can name the published version its source contains.
 5. **Verify repository attribution.** Run `postplan list` and check that the draft shows the expected repository. When it shows `no repo` or the wrong one, upload again from the right checkout.
 
 ## Update
 
-Download the latest draft with `postplan download <id> --json`. Check that the receipt says `"owned": true` before editing: only the owner can update the draft, and a non-owner's suggested upload creates a separate page. When it says `"owned": false`, ask the owner to apply the change. For the upload, use the download receipt's `uploadCommand`, or pass `--draft <id> --if-version <number>` with the version you edited. Uploading the same absolute path again on the same machine can use the locally recorded draft and version. Give a page a stable custom URL with `--slug <name>` when the account allows custom URLs. Use `--new` only when the reader wants a separate page.
+Run `postplan whoami` to confirm the account, then download the latest draft with `postplan download <id> --json`. Check that the receipt says `"owned": true`: only the owner can update the draft, and a non-owner's suggested upload creates a separate page. When it says `"owned": false`, ask the owner to apply the change. To edit a page directly, edit and validate the downloaded file, then run the receipt's `uploadCommand` with `--json` appended. It uploads that file against the downloaded version. Give a page a stable custom URL with `--slug <name>` when the account allows custom URLs. Use `--new` only when the reader wants a separate page.
 
-If the upload reports a version conflict, keep your edits, download the latest draft, compare it with the version you edited, and reconcile both sets of changes. Validate the reconciled file and upload it against the newly downloaded version. Repeat if another update wins the race. If the upload reports a temporary rate limit, wait and retry the same command with unchanged input; handle any subsequent version conflict the same way. Confirm success from the upload receipt.
+For a deck rebuilt from source, upload the built file with `postplan upload <built-file> --draft <id> --if-version <number> --json`, using the version last published from that source, not the version of a newer download. If the source's published version is unknown, compare the source with the current draft and reconcile them before using the current version.
+
+If an upload reports a version conflict, keep your edits and download the latest draft. Compare the version you edited with the latest using `postplan diff <id> <edited-version> <latest-version> --json`, then reconcile both sets of changes. For a page, apply the reconciled changes to the newly downloaded file; for a deck, merge them into the source and rebuild. Validate the result and upload it against the latest version. Repeat if another update wins the race. If the upload reports a temporary rate limit, wait and retry the same command with unchanged input; handle any subsequent version conflict the same way. Confirm the JSON receipt says `"ok": true` and, when content should have changed, `"action": "updated"`; investigate an `"unchanged"` result before reporting the edit as published.
 
 ## Read
 
