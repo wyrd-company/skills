@@ -7,7 +7,7 @@ Lenses are the most expensive part of a review, so they are reserved for `high`,
 ## Run them
 
 1. **Finish your own read first,** so you know where the work is weak and which questions matter.
-2. **Choose two to four lenses** from the catalogue below, for the work's kind and what triage found. Fewer, well-chosen lenses beat all of them.
+2. **Choose two to four lenses** from the catalogue below, for the work's kind and what triage found. The lenses you choose are the ones the round requires.
 3. **Delegate each one** in parallel, read-only. A mid-tier model is usually enough for one narrow question. Choose from [models.yml](~/models.yml). Give it only the surface, its question, and the contract with any agreed trust boundary. Withhold your findings because a lens that is told what you found confirms it.
 
    ```text
