@@ -19,7 +19,7 @@ At `high`, the round owner runs and verifies the [lenses](lenses.md) once for th
 - **Verify each finding yourself** before it goes on the surface, as you would a lens's. Merge duplicates, and keep the member who raised each.
 - **The verdict is accepted only when every member accepts.** When members disagree on a finding, put both readings in the handoff and decide whether it blocks. When you cannot, escalate as the skill says.
 - **Report a member that did not return** as `not run`. It is not an acceptance.
-- **Keep the scope.** Each round, members find more to want. A finding outside the contract, an extra edge case that does not meet the immediate-fix criteria in the [maturity standard](../../standards/references/maturity.md#findings-in-0x), or a new finding against unchanged parts of the pull request in a remediation-only round outside the [Round scope](../SKILL.md#round-scope) security and data-loss exception is an issue, not a reason to reject. Holding the council to the contract and round scope is your job.
+- **Keep the scope.** Each round, members find more to want. A finding outside the contract, an extra edge case that does not meet the immediate-fix criteria in the [maturity standard](../../standards/references/maturity.md#findings-in-0x), or a finding outside [Round scope](../SKILL.md#round-scope) is an issue, not a reason to reject. Holding the council to the contract and round scope is your job.
 
 ## Rounds and scores
 

@@ -58,7 +58,7 @@ Raise it, and say why in the handoff, when:
 - the change is larger than the task implies;
 - you cannot work out why the change is safe.
 
-Raising mid-round means doing the new level's extra work this round, not next round. In a remediation-only round under [Round scope](../SKILL.md#round-scope), that extra work applies only to what changed since the previous reviewed head, not unchanged parts of the pull request.
+Raising mid-round means doing the new level's extra work this round, not next round, within the work selected by [Round scope](../SKILL.md#round-scope).
 
 If you cannot run the required lenses, follow [Missing lenses](lenses.md#missing-lenses).
 

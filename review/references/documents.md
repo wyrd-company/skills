@@ -5,7 +5,7 @@ Read this when the work is prose: documentation, a design, a specification, or i
 ## Read in this order
 
 1. **The contract,** and the standard the document is judged against: its soft claims, a template, a style guide, the pattern of its neighbours.
-2. **The change** for this round's [scope](../SKILL.md#round-scope): read the whole changed document before any line-level reading in a full-change round, or only what changed since the previous reviewed head (with surrounding text as context) in a remediation-only round. In a full-change round, write a paraphrase in a few sentences: what it proposes or instructs, and how it says the existing system works. If you cannot write one for a section, that section is a finding. Compare the paraphrase with the task's intent: a wrong paraphrase is a finding too.
+2. **The change** selected by [Round scope](../SKILL.md#round-scope). In a full-change round, read the whole changed document before any line-level reading, then write a paraphrase in a few sentences: what it proposes or instructs, and how it says the existing system works. If you cannot write one for a section, that section is a finding. Compare the paraphrase with the task's intent: a wrong paraphrase is a finding too.
 3. **What it describes:** the code, the other documents, the skills it refers to.
 
 ## What to look for
