@@ -42,7 +42,7 @@ Hand off to the thread or task that will use it next, and when nothing will, to 
 
 ## Clean up
 
-Remove every ledger-tracked resource through `ledger clean` rather than running ad-hoc `rm` or `rmdir` commands. Run `ledger clean` in its own shell command, never chained with `rm`, `rmdir`, `bash -c`, or multi-step shell scripts: harness removal safety checks evaluate the entire command string and deny the whole call when any part uses an unguarded variable, command substitution, glob after `cd`, or inline shell script.
+Remove tracked files, directories, worktrees, and branches through `ledger clean` rather than running ad-hoc `rm` or `rmdir` commands (wrappers that release their own ledger entries, such as `boat delete` and `revyl computer stop`, may be called directly or through `ledger clean`). Run `ledger clean` in its own shell command, never chained with `rm`, `rmdir`, `bash -c`, or multi-step shell scripts: harness removal safety checks evaluate the entire command string and deny the whole call when any part uses an unguarded variable, command substitution, glob after `cd`, or inline shell script.
 
 Use `ledger release <key>` after confirming a resource is gone. To remove a specific resource, preview with `ledger clean --dry-run <key>` and run `ledger clean <key>`. When resources depend on each other, make one cleanup call per key in the order the resources can be removed. For a checked-out branch, follow [Removing a worktree and its branch](references/worktree-cleanup.md).
 
