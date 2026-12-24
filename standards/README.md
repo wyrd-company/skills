@@ -13,6 +13,7 @@ The rules our work is held to. The agent doing the work follows them, and the ag
 | [references/terminal.md](references/terminal.md) | Command-line tools and terminal interfaces, including help, output, exit codes, prompts and keyboard controls |
 | [references/stack.md](references/stack.md) | What websites and web applications are built with, and the template a site starts from |
 | [references/configuration.md](references/configuration.md) | Runtime configuration for published applications: files, precedence, naming, secret retrieval, validation and diagnostics |
+| [references/released-programs.md](references/released-programs.md) | Runtime requirements and verification for programs released for supported operating systems |
 | [references/maturity.md](references/maturity.md) | How much ceremony a change needs at the repository's stage, before `0.1.0` and up to `1.0.0`: decision records, migrations, hardening, and the depth of tests and review |
 | [references/dependencies.md](references/dependencies.md) | Dependency and infrastructure management, including build versus adopt, vetting, vendoring and forking, pinning, updating, reviewing and pruning |
 | [references/dependency-security.md](references/dependency-security.md) | Release cooldowns, install-script policy, vulnerability and license audits, and their enforcement |
