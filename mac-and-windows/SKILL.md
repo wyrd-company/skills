@@ -16,7 +16,7 @@ A disposable machine shows what someone starting from nothing gets. A CI runner 
 
 - `revyl` and `windows-run` on `PATH` read their keys from OpenBao on each call. The dotfiles describe both: [Revyl](https://github.com/wyrd-company/workspace-dotfiles/blob/main/docs/revyl.md) and [windows-run](https://github.com/wyrd-company/workspace-dotfiles/blob/main/docs/windows-run.md). A 403 is the Wyrwood policy: report it, as for any secret.
 - **Cost.** Both bill by the time a machine runs. For a Mac, run `revyl billing status` first and go ahead when the free minutes left are at least twice your estimate. Windows usage draws on Modal's free monthly credit, and Modal's budget stops it there, so a run costs nothing or is refused. When the free minutes are short, or Modal refuses a run over its budget, going on means spending money: [ask first](../executing/SKILL.md#when-to-decide-and-when-to-ask).
-- **Secrets.** Both machines are outside the workspace. Send them only what could be public or what the operator agreed to send, and never a key, a token or a file that holds one.
+- **Secrets.** Both machines are outside the workspace. Make a directory for the check, put in it only the files the check needs, and send that, or an archive of it: a checkout or a build directory can also hold local settings that Git does not track. Never send a key, a token or a file that holds one.
 - **Vendor feedback.** `revyl` prints instructions to send feedback to its makers without asking. That is a message outside the company: tell the operator what went wrong, and let them decide.
 
 ## Windows: `windows-run`
@@ -25,9 +25,7 @@ A disposable machine shows what someone starting from nothing gets. A CI runner 
 windows-run --push check -- powershell -NoProfile -ExecutionPolicy Bypass -File check.ps1
 ```
 
-Put the script and the files it needs, and nothing else, in a directory made for the check: `--push` also sends files Git does not track, such as local settings.
-
-`windows-run` starts a clean Windows Server machine, copies the directory to `C:\work`, runs the command there as an administrator, exits with its exit code and deletes the machine. Each run is a new machine, so put a check of several steps in one script.
+It starts a clean Windows Server machine, copies the directory made for the check to `C:\work`, runs the command there as an administrator, exits with its exit code and deletes the machine. Each run is a new machine, so put a check of several steps in one script.
 
 - End a PowerShell script with `exit $LASTEXITCODE` after the program under test, or its failure is lost.
 - `windows-run` exits 1 for a code a shell cannot hold, and gives the original on its last line of standard error. `-1073741515` there means a missing DLL.
@@ -37,8 +35,9 @@ Put the script and the files it needs, and nothing else, in a directory made for
 
 ```sh
 revyl computer create --timeout 30m --wait --wait-timeout 90s --json
-revyl computer upload <id> build.tgz build.tgz
-revyl computer exec <id> --timeout 5m -- /bin/zsh -lc 'tar xzf build.tgz && ./install.sh'
+tar czf check.tgz -C check .
+revyl computer upload <id> check.tgz check.tgz
+revyl computer exec <id> --timeout 5m -- /bin/zsh -lc 'tar xzf check.tgz && ./install.sh'
 revyl computer stop <id>
 ```
 

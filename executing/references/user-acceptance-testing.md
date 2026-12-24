@@ -15,7 +15,7 @@ The user is whoever the work is for, and it is not always a person. Work for age
 
 ## Accept it yourself first
 
-Before any person is asked, run the acceptance yourself, as the user. Follow the user's path and judge the result against the bar. Check the initial state the user encounters. After an action, wait for the promised outcome on the surface the user relies on before you capture it. Fix what fails. A person is asked to accept only work that has passed your own acceptance run and its review. When the user starts from nothing, as with an install or a first run, accept it on a clean machine: a [boat](../../boat/SKILL.md) sandbox, or a [Mac or Windows machine](../../mac-and-windows/SKILL.md) when the user has one.
+Before any person is asked, run the acceptance yourself, as the user. Follow the user's path and judge the result against the bar. Check the initial state the user encounters. After an action, wait for the promised outcome on the surface the user relies on before you capture it. Fix what fails. A person is asked to accept only work that has passed your own acceptance run and its review. When the user starts from nothing, as with an install or a first run, accept it on a clean machine with the operating system the work is for: a [boat](../../boat/SKILL.md) sandbox for Linux, or a [Mac or Windows machine](../../mac-and-windows/SKILL.md).
 
 ## Accept early when you can
 
