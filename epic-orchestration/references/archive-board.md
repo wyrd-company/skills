@@ -13,10 +13,11 @@ Copy the whole folder: the task files, `activity.jsonl` and `config.yml`, leavin
 ```bash
 export AWS_PROFILE=workspace-archives
 DEST="s3://workspace-archives/$WORKSPACE/<project>/<epic>/"
-CHECK=$(mktemp -d)
+CHECK=$(ledger scratch)
 aws s3 sync "$BOARD" "$DEST" --exclude .lock --delete
 aws s3 sync "$DEST" "$CHECK"
 diff -r --exclude=.lock "$BOARD" "$CHECK"   # prints nothing when the archive matches
+ledger clean "dir:$CHECK"
 git rm -r "$BOARD"
 git commit -m "chore: archive epic <epic>"
 git push
