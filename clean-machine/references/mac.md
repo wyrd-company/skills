@@ -16,9 +16,9 @@ revyl computer stop <id>
 - **Use the ID everywhere.** It is `computer_session_id` in the output.
 - **`exec` runs a program, not a shell line.** Wrap a shell line in `/bin/zsh -lc '...'`. It exits with the command's exit code, and stops the command after 30 seconds unless `--timeout` says otherwise. `sudo` needs no password.
 - **The Mac is clean, not bare.** It comes with Xcode, Node and many Homebrew packages, so check that what you test does not rely on them: `otool -L <program>` lists a program's libraries, and a script or installer names the commands it calls.
-- **Leave out `--persistent` and `--from-snapshot`.** Such a Mac keeps its disk, and its bill, after it stops, and the wrapper does not record it. When a check cannot do without one, record it yourself: the warning that create prints gives the ledger key and the command that deletes it.
+- **Leave out `--persistent` and `--from-snapshot`.** Such a Mac keeps its disk after it stops and bills for it, and the steps here neither record nor delete it. When a check cannot do without one, that is spending money: ask the operator first.
 - **A download by `curl` skips Gatekeeper.** To claim that a person can open a file they downloaded in a browser, check its signature with `spctl` and `codesign` too.
 
 A person can watch or use the Mac's desktop from its page in the Revyl dashboard, and `revyl computer screenshot <id>` shows it to you.
 
-`--timeout` on create is the Mac's lifetime. Stop each Mac once its check is done, with `revyl computer stop <id>`, which deletes it. The wrapper records it in your thread's ledger as `revyl:computer/<id>` and releases it when it stops.
+`--timeout` on create is the Mac's lifetime. Stop each Mac once its check is done, with `revyl computer stop <id>`, which deletes a Mac created as shown here. The wrapper records that Mac in your thread's ledger as `revyl:computer/<id>` and releases it when it stops.

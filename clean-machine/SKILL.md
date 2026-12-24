@@ -46,4 +46,4 @@ Hand over the command, the machine type, the operating system version, the versi
 
 Delete each machine you created once its check is done, as its reference says. The time limit you set when you start one is a backstop for a machine you forget, not cleanup.
 
-`boat` and `revyl` record what they create in your thread's [ledger](../ledger/SKILL.md), and `windows-run` deletes its machine itself. Before you hand over, `ledger list` shows each machine of yours that remains: delete it, or hand it off if other work still needs it. Delete only your own: others on the account belong to other work.
+`boat` and `revyl` record a machine created as its reference shows in your thread's [ledger](../ledger/SKILL.md), and `windows-run` deletes its machine itself. Before you hand over, `ledger list` shows each machine of yours that remains: delete it, or hand it off if other work still needs it. Delete only your own: others on the account belong to other work.
