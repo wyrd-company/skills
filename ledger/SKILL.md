@@ -1,7 +1,7 @@
 ---
 name: ledger
 description: >
-  Use when you create something that has to be removed later (a sandbox, worktree, branch, container, process, deployment or scratch directory), when you hand work and what it holds to another thread or task, or when you clean up after a thread or task. Covers the `ledger` CLI: keys, cleanup commands and instructions, handoff between ledgers, and cleaning up a ledger. Not for running a sandbox (`boat`) or the rest of finishing work (`executing`).
+  Use when you create something that has to be removed later (a sandbox, worktree, branch, container, process, deployment or scratch directory), when you hand work and what it holds to another thread or task, or when you clean up after a thread or task. Covers the `ledger` CLI: keys, cleanup commands and instructions, handoff between ledgers, and cleaning up a ledger. Not for running a sandbox (`clean-machine`) or the rest of finishing work (`executing`).
 ---
 
 Each thread keeps a ledger: a list of everything it acquired, with the command or instructions that remove each one. Whoever cleans up, whether you later, another agent or a person, works from the ledger instead of searching your transcript. `ledger --help` lists the commands; [ledger.md](https://github.com/wyrd-company/workspace-dotfiles/blob/main/docs/ledger.md) in the dotfiles says how it works.
