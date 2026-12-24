@@ -84,17 +84,17 @@ When you do ask, make the question cheap to answer:
 
 You may update a pushed pull request branch with an explicit leased push without asking the operator when all of these hold:
 
-- **The pull request is still open and targets a repository your organization owns.** Before rewriting, capture the known owned tip (`<expected-oid>`) and verify it matches the live pull request head and that the pull request is open (for example `gh pr view` confirms `state` is `OPEN` and `headRefOid` equals `<expected-oid>`). Recheck that the pull request is still open just before pushing. If it was merged or closed, do not push; follow [Closing and merging](references/closing-and-merging.md#when-the-review-closes-without-you).
-- **The branch belongs to this agent-opened pull request and is still under your control.** It is a single-purpose pull request branch, not a default, target, epic, release or shared branch, and carries no commits pushed by someone else.
+- **The pull request is still open, unapproved and targets a repository your organization owns.** Before rewriting, capture the known owned tip (`<expected-oid>`) and verify the live pull request is open, unapproved and at that head (for example `gh pr view` confirms `state` is `OPEN`, `headRefOid` equals `<expected-oid>` and no active `APPROVED` review stands). Recheck that the pull request is still open with no standing approval just before pushing. If it was merged or closed, do not push; follow [Closing and merging](references/closing-and-merging.md#when-the-review-closes-without-you).
+- **You created and still control the branch.** It is a single-purpose pull request branch that you created for this agent-opened pull request—not a branch created by a person, nor a default, target, epic, release or shared branch—and it carries no commits pushed by someone else.
 - **Rewriting pushed history is called for before review or for a rebase.** Use it after rebasing onto a moved target branch (including after **Change approved, rebase expected**) or when cleaning up commits before the first review. During active remediation rounds, prefer adding normal commits when no rebase is needed so reviewers can diff round to round cleanly. Never push to or rewrite the branch between approval and merge ([Closing and merging](references/closing-and-merging.md#merge)).
 
 Push the single destination ref on the pull request's head remote with a nonempty explicit lease pinned to that verified tip:
 
 ```bash
-git push --force-with-lease="refs/heads/<pr-branch>:<expected-oid>" <remote> "HEAD:refs/heads/<pr-branch>"
+git push --no-follow-tags --force-with-lease="refs/heads/<pr-branch>:<expected-oid>" <remote> "HEAD:refs/heads/<pr-branch>"
 ```
 
-Never pass plain `--force`, `-f`, an implicit lease without `:<expected-oid>`, or an empty `<expected-oid>`. Specifying `<remote>` and one `HEAD:refs/heads/<pr-branch>` refspec keeps Git's `push.default` from updating other branches, and pinning a nonempty `<expected-oid>` ensures Git refuses the push if the branch was deleted (even after another worktree runs `git fetch --prune`) or moved to any other commit. If Git rejects the lease, stop and inspect what moved on the remote rather than overriding it.
+Never pass plain `--force`, `-f`, an implicit lease without `:<expected-oid>`, or an empty `<expected-oid>`. Specifying `<remote>`, `--no-follow-tags` and one `HEAD:refs/heads/<pr-branch>` refspec keeps Git's `push.default` and `push.followTags` from updating other branches or publishing tags, and pinning a nonempty `<expected-oid>` ensures Git refuses the push if the branch was deleted (even after another worktree runs `git fetch --prune`) or moved to any other commit. If Git rejects the lease, stop and inspect what moved on the remote rather than overriding it.
 
 When a pull request targets an outside repository—even if its head branch lives in an organization-owned fork—bring the operator in before rewriting pushed history and follow the upstream project's convention ([repository standard](../standards/references/repository.md#forks)).
 
