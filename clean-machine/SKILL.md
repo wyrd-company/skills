@@ -1,7 +1,7 @@
 ---
 name: clean-machine
 description: >
-  Use when a check needs a clean, disposable machine, on Linux, macOS or Windows: proving an install, a released binary, setup steps or a clean clone on a fresh system, reproducing a failure seen on one system, running something that would change this workspace, looking at an app on a Mac or Windows desktop, or giving a person an HTTPS URL to try a result. Covers choosing the machine, Boat sandboxes (`boat`), Macs (`revyl computer`), Windows machines (`windows-run`), cost, secrets, evidence and deleting what you made. Not for deciding what to prove (`executing`), how acceptance runs (`executing`'s user-acceptance-testing) or testing an app on a phone.
+  Use when a check needs a clean, disposable machine, on Linux, macOS or Windows: proving an install, a released binary, setup steps or a clean clone on a fresh system, reproducing a failure seen on one system, running something that would change this workspace, looking at an app on a Mac desktop, running user acceptance on a fresh system, or giving a person an HTTPS URL to try a result. Covers choosing the machine, Boat sandboxes (`boat`), Macs (`revyl computer`), Windows machines (`windows-run`), cost, secrets, evidence and deleting what you made. Not for deciding what to prove or how to brief and record an acceptance (`executing`), or testing an app on a phone.
 ---
 
 A clean machine holds nothing from this workspace. A result there shows what someone starting from nothing gets, not what this machine happens to have installed.
@@ -11,7 +11,7 @@ A clean machine holds nothing from this workspace. A result there shows what som
 - **The claim is about a fresh machine:** an installer, a released program, a bootstrap script, setup instructions, "works from a clean clone".
 - **The check would change this workspace:** system packages, the home directory, services you would have to undo.
 - **The failure shows only on another system,** and you need to look into it there.
-- **A person needs to try the result:** an app on a URL, for [user-acceptance testing](../executing/references/user-acceptance-testing.md).
+- **Acceptance starts from nothing, or a person needs to try the result on a URL.** [User-acceptance testing](../executing/references/user-acceptance-testing.md) says how to run it; this skill gives it the machine.
 
 Three kinds of check need no clean machine:
 
@@ -25,18 +25,18 @@ Use the operating system the claim is about, and Linux when it is about none in 
 
 | System | Command | Read |
 |---|---|---|
-| Linux, or a URL for a person to try | `boat` | [Linux](references/linux.md) |
+| Linux | `boat` | [Linux](references/linux.md) |
 | macOS | `revyl computer` | [Mac](references/mac.md) |
 | Windows | `windows-run` | [Windows](references/windows.md) |
 
-When the check needs Git metadata or a tool installed during setup, follow [Preparing proof inputs](references/proof-inputs.md) too.
+Only Boat gives a person a URL. When the claim is about macOS or Windows, run the check there and report that no URL is available, rather than show the result on Linux.
 
 ## Before you start
 
 - **Keys.** Each command on `PATH` reads its key from OpenBao on each call. A 403 is the Wyrwood policy: report it, as for any secret.
 - **Cost.** Each bills by the time a machine runs. The system's reference says how to check that a run is covered. When it is not, or you cannot estimate it, going on may be spending money: [ask first](../executing/SKILL.md#when-to-decide-and-when-to-ask).
 - **Secrets.** The machine is outside the workspace. Never send it a key, a token or a file that holds one. A check that cannot run without a secret is not a check for a clean machine: run it in the workspace, or ask the operator.
-- **What you copy.** Copying a checkout also sends files Git does not track and does not ignore, such as local settings. Push from a clean worktree, or make a directory that holds only the files the check needs. To a Mac or Windows machine, send only what is public or what the operator agreed to send.
+- **What you copy.** Copying a checkout also sends files Git does not track and does not ignore, such as local settings. To Boat, push from a clean worktree, or from a directory that holds only the files the check needs. To a Mac or Windows machine, always send such a directory, and put in it only what is public or what the operator agreed to send.
 
 ## Evidence
 

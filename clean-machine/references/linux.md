@@ -16,7 +16,7 @@ Prefer `boat run` when one command proves the claim. It creates a sandbox, copie
 boat run --no-env --type small --timeout 900 --push . ./install.sh
 ```
 
-`boat run --push` and `boat push` copy files Git tracks or does not ignore, including uncommitted changes, without Git metadata. To prove a commit, run from a clean worktree checked out at that commit and record its SHA with the result.
+`boat run --push` and `boat push` copy files Git tracks or does not ignore, including uncommitted changes, without Git metadata. To prove a commit, run from a clean worktree checked out at that commit and record its SHA with the result. When the check needs Git metadata or a tool installed during setup, follow [Preparing proof inputs](proof-inputs.md).
 
 ## Several steps: `boat new`
 
