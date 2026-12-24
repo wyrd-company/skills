@@ -15,20 +15,22 @@ A disposable machine shows what someone starting from nothing gets. A CI runner 
 ## Before you start
 
 - `revyl` and `windows-run` on `PATH` read their keys from OpenBao on each call. The dotfiles describe both: [Revyl](https://github.com/wyrd-company/workspace-dotfiles/blob/main/docs/revyl.md) and [windows-run](https://github.com/wyrd-company/workspace-dotfiles/blob/main/docs/windows-run.md). A 403 is the Wyrwood policy: report it, as for any secret.
-- **Cost.** Both bill by the time a machine runs. For a Mac, run `revyl billing status` first and go ahead when the free minutes left are at least twice your estimate. Windows usage draws on Modal's monthly credit, and one run of the default size and timeout costs cents. When the free minutes are short, or the work needs a machine for hours, that may be spending money: [ask first](../executing/SKILL.md#when-to-decide-and-when-to-ask).
+- **Cost.** Both bill by the time a machine runs. For a Mac, run `revyl billing status` first and go ahead when the free minutes left are at least twice your estimate. Windows usage draws on Modal's free monthly credit, and Modal's budget stops it there, so a run costs nothing or is refused. When the free minutes are short, or Modal refuses a run over its budget, going on means spending money: [ask first](../executing/SKILL.md#when-to-decide-and-when-to-ask).
 - **Secrets.** Both machines are outside the workspace. Send them only what could be public or what the operator agreed to send, and never a key, a token or a file that holds one.
 - **Vendor feedback.** `revyl` prints instructions to send feedback to its makers without asking. That is a message outside the company: tell the operator what went wrong, and let them decide.
 
 ## Windows: `windows-run`
 
 ```sh
-windows-run --push . -- powershell -NoProfile -ExecutionPolicy Bypass -File check.ps1
+windows-run --push check -- powershell -NoProfile -ExecutionPolicy Bypass -File check.ps1
 ```
 
-It starts a clean Windows Server machine, copies the directory to `C:\work`, runs the command there as an administrator, exits with its exit code and deletes the machine. Each run is a new machine, so put a check of several steps in one script.
+Put the script and the files it needs, and nothing else, in a directory made for the check: `--push` also sends files Git does not track, such as local settings.
+
+`windows-run` starts a clean Windows Server machine, copies the directory to `C:\work`, runs the command there as an administrator, exits with its exit code and deletes the machine. Each run is a new machine, so put a check of several steps in one script.
 
 - End a PowerShell script with `exit $LASTEXITCODE` after the program under test, or its failure is lost.
-- A program that exits `-1073741515` and prints nothing is missing a DLL.
+- `windows-run` exits 1 for a code a shell cannot hold, and gives the original on its last line of standard error. `-1073741515` there means a missing DLL.
 - It is Windows Server, not Windows 11. Say so when the claim is about a user's desktop.
 
 ## Mac: `revyl computer`
@@ -42,7 +44,7 @@ revyl computer stop <id>
 
 - **Use the ID everywhere.** It is `computer_session_id` in the output.
 - **`exec` runs a program, not a shell line.** Wrap a shell line in `/bin/zsh -lc '...'`. It exits with the command's exit code, and stops the command after 30 seconds unless `--timeout` says otherwise. `sudo` needs no password.
-- **The Mac is clean, not bare.** It comes with Xcode, Node and many Homebrew packages, so check that a program does not rely on them: `otool -L <program>` lists its libraries.
+- **The Mac is clean, not bare.** It comes with Xcode, Node and many Homebrew packages, so check that what you test does not rely on them: `otool -L <program>` lists a program's libraries, and a script or installer names the commands it calls.
 - **A download by `curl` skips Gatekeeper.** To claim that a person can open a file they downloaded in a browser, check its signature with `spctl` and `codesign` too.
 - `--timeout` on create is the Mac's lifetime: a backstop for one you forget, not cleanup.
 
@@ -50,7 +52,7 @@ A person can watch or use the Mac's desktop from its page in the Revyl dashboard
 
 ## Evidence
 
-Hand over the command, the operating system version, the version or commit under test, the output and the exit code.
+Hand over the command, the operating system version, the version or commit under test, the output and the program's own exit code.
 
 ## Clean up
 
