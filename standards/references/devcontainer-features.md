@@ -59,14 +59,17 @@ Service Features assume an s6-overlay 3 base image with `/init` as PID 1 and `"o
 
 What `root` does in a service script must not depend on an environment, a path or a file that the service user, or any other non-root account, controls. That includes a container `PATH` that lists a user's directory, a `BASH_ENV` that names a user's file, and a link in `/usr/local/bin` that points into a home directory.
 
-- **Start clean.** Every script that `root` runs for a service (`run`, `finish`, the script an `up` file calls, `data/healthcheck`, and the launcher of a `root` service) starts with `#!/bin/bash -p` and sets `export PATH=/command:/usr/sbin:/usr/bin:/sbin:/bin`. s6-overlay starts `run` with a clean environment unless the container sets `S6_KEEP_ENV=1`, and Docker's health check runs `data/healthcheck` with the container environment. `-p` and the fixed `PATH` keep `BASH_ENV` and command lookup out in both cases, but not loader variables such as `LD_PRELOAD`.
+- **Start clean.** Every script that `root` runs for a service (`run`, `finish`, the script an `up` file calls, `data/healthcheck`, and the launcher of a `root` service) starts with `#!/bin/bash -p` and sets `export PATH=/command:/usr/sbin:/usr/bin:/sbin:/bin`. s6-overlay starts `run` with a clean environment unless the container sets `S6_KEEP_ENV=1`, and Docker's health check runs `data/healthcheck` with the container environment. `-p` and the fixed `PATH` keep `BASH_ENV` and command lookup out in both cases, but not loader variables such as `LD_PRELOAD`, which take effect before the script's first line. The scripts cannot defend against those: the image and the container configuration that set the starting environment are trusted, and no loader variable in them may name anything a non-root account can write.
 - **A service with a non-root account** loads the container environment, with the user's Git, SSH and tools, only after it has left `root`:
 
   ```bash
   #!/bin/bash -p
   set -euo pipefail
+  service_path=$PATH
   export PATH=/command:/usr/sbin:/usr/bin:/sbin:/bin
   # work that needs root
+  # with-contenv reloads nothing under S6_KEEP_ENV=1, so give the service its PATH back
+  [ "${S6_KEEP_ENV:-}" != 1 ] || PATH=$service_path
   exec /command/s6-setuidgid <user> /command/with-contenv env HOME=<home> USER=<user> /usr/local/bin/<feature>-service
   ```
 
@@ -82,6 +85,7 @@ A directory that belongs to one Feature alone, such as `/var/lib/<feature>`, is 
 dir=/var/lib/<feature>
 owner="$(id -u <user>):$(id -g <user>)"
 if [ "$(stat -c %u:%g "$dir")" != "$owner" ]; then
+    awk -v d="$dir/" 'index($5, d) == 1 { m = 1 } END { exit m }' /proc/self/mountinfo
     chown root:root "$dir"
     chmod 0700 "$dir"
     find "$dir" -xdev -mindepth 1 -depth -execdir chown -h "$owner" {} +
@@ -96,13 +100,16 @@ A shared or bind-mounted directory, such as `/etc/<feature>/conf.d`, cannot be l
 dir=/etc/<feature>/conf.d
 uid="$(id -u <user>)"
 gid="$(id -g <user>)"
+awk -v d="$dir/" 'index($5, d) == 1 { m = 1 } END { exit m }' /proc/self/mountinfo
 [ "$gid" = <install-gid> ] || find "$dir" -xdev -depth -gid <install-gid> -execdir chgrp -h "$gid" {} +
 [ "$uid" = <install-uid> ] || find "$dir" -xdev -depth -uid <install-uid> -execdir chown -h "$uid" {} +
 ```
 
+Neither repair supports a mount inside the directory: `-xdev` still changes the mount point of another filesystem and walks into a bind mount of the same one. The `awk` line in each example stops the script under `set -e` when there is one. The directory itself may be a mount.
+
 Keep every part of these passes. `-execdir` runs the command from the directory `find` holds open, so swapping a parent for a link redirects nothing, where `-exec` follows the link. `-h` changes a link and not its target. `-depth`, with the group pass first, gives the new UID a `0755` directory only after its entries are done. A pass whose ID did not change has nothing to repair.
 
-Neither repair is free of races. `find` tests a name and `chown` or `chgrp` changes it later, and an account that can write that name's directory in between can put another file there: in a shared directory through group or world write or an unchanged owner, in a locked one through a directory it already holds open. A symbolic link changes only itself, but a hard link changes its target. `fs.protected_hardlinks=1`, the usual default and a host kernel setting that a Feature cannot set, limits hard links to files the account owns or can already read and write, including links made before the repair. A file moved in from a directory the account already writes changes too. Keep nothing that `root` trusts where the service user can write or move it.
+Neither repair is free of races. `find` tests a name and `chown` or `chgrp` changes it later, and an account that can write that name's directory in between can put another file there: in a shared directory through group or world write or an unchanged owner, in a locked one through a directory it already holds open. A symbolic link changes only itself, but a hard link changes its target. `fs.protected_hardlinks=1`, the usual default and a host kernel setting that a Feature cannot set, checks only when a link is made: an account can then link only a file it owns or can already read and write. A link that already exists stays, whatever owner or mode its target gets later. A file moved in from a directory the account already writes changes too. Keep nothing that `root` trusts where the service user can write or move it.
 
 ## State and mounts
 
@@ -126,7 +133,7 @@ Neither repair is free of races. `find` tests a name and `chown` or `chgrp` chan
 
 - **Use safe test values.** Use `example.test` domains and `sample-` prefixed values in all tests and examples.
 - **Autogenerated and scenario tests.** Provide `test.sh` for the default autogenerated scenario plus `scenarios.json` and named scenario scripts for non-default options (pinned versions, custom users, Caddy integration, optional modes). Match base images to Feature kind: test CLI Features on both a plain Debian image and a Microsoft Dev Container base image; test SDK Features on both a plain Debian image and the s6-overlay base image (enabling optional heavy components such as Android SDK on the s6-overlay base where applicable); and test service Features on the s6-overlay base image.
-- **Service runtime acceptance.** For every service Feature, add a `runtime.Dockerfile` and runtime test script that boots a container under `/init` and asserts: the supervised process runs as the resolved `serviceUser` (or the documented fixed account for services without `serviceUser`); a service with a non-root account receives `HOME`, `USER` and the container environment variables, and a `root` service only the variables it names; managed CLI flags override conflicting tool environment variables; and invalid options are rejected at install time. For Features that create user-owned directories outside `$HOME`, also test UID/GID remapping and assert that Feature-owned entries update while foreign-owned and mixed-ownership entries (such as a file owned by another user sharing the service group) keep their non-matching owner or group in shared directories. For Caddy-integrated Features, verify the `.caddy` and `.host` fragments and proxied access; for `conf.d` hot-reloading Features, verify add, change, remove and invalid-file preservation.
-- **Root isolation.** Boot every service Feature with `containerEnv` that puts a directory a non-root account can write first on `PATH` and points `BASH_ENV` at a file of that account, and plant there each command that the Feature's `root` scripts call by name. After checking that a planted command records itself when the account runs it, assert that the Feature's scripts run no planted command and no `BASH_ENV` file as `root`: at startup, during the ownership repair after UID remapping, and in `data/healthcheck` run as `root` with that environment, both with and without `S6_KEEP_ENV=1`.
+- **Service runtime acceptance.** For every service Feature, add a `runtime.Dockerfile` and runtime test script that boots a container under `/init` and asserts: the supervised process runs as the resolved `serviceUser` (or the documented fixed account for services without `serviceUser`); a service with a non-root account receives `HOME`, `USER` and the container environment variables, with the container's `PATH` entries both with and without `S6_KEEP_ENV=1`, and a `root` service only the variables it names; managed CLI flags override conflicting tool environment variables; and invalid options are rejected at install time. For Features that create user-owned directories outside `$HOME`, also test UID/GID remapping and assert that Feature-owned entries update while foreign-owned and mixed-ownership entries (such as a file owned by another user sharing the service group) keep their non-matching owner or group in shared directories. For Caddy-integrated Features, verify the `.caddy` and `.host` fragments and proxied access; for `conf.d` hot-reloading Features, verify add, change, remove and invalid-file preservation.
+- **Root isolation.** Boot every service Feature with `containerEnv` that puts a directory a non-root account can write first on `PATH` and points `BASH_ENV` at a file of that account, and plant there each command that the Feature's `root` scripts call by name. After checking that a planted command records itself when the account runs it, assert that the Feature's scripts run no planted command and no `BASH_ENV` file as `root`: at startup, during the ownership repair after UID remapping, and in `data/healthcheck`, each entered the way s6 and Docker's health check start it, both with and without `S6_KEEP_ENV=1`.
 - **Ansible startup dependency proof.** Test every service Feature that consumes `ansible-setup` (all service Features except the Ansible Feature itself) both with and without a fixture `ansible-setup` s6-rc oneshot, proving: `installsAfter` lists the Ansible Feature; only the expected service(s) gain `dependencies.d/ansible-setup`; `s6-rc-compile` compiles both service trees; the service waits for a succeeding oneshot, never starts after a failing oneshot, and starts normally when the oneshot is absent.
 - **Unrestricted `sudo` check.** Every test that builds a container image must verify that no non-root user can run an arbitrary command, shell or interpreter as any user or group through `sudo` (probing `sudo -n -l -U <user>` against every non-root user with sudo grants).
