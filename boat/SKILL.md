@@ -1,7 +1,7 @@
 ---
 name: boat
 description: >
-  Use when a check needs a clean, disposable machine: proving an install, setup steps or a clean clone on a fresh system, running something that would change this workspace, or giving a person an HTTPS URL to try a result. Covers Boat sandboxes: `boat run` and `boat new`, getting the work onto one, hosting a port, cost, secrets and deleting what you made. Not for deciding what to prove (`executing`) or how acceptance runs (`executing`'s user-acceptance-testing).
+  Use when a check needs a clean, disposable machine: proving an install, setup steps or a clean clone on a fresh system, running something that would change this workspace, or giving a person an HTTPS URL to try a result. Covers Boat sandboxes: `boat run` and `boat new`, getting the work onto one, hosting a port, cost, secrets and deleting what you made. Not for a check that needs macOS or Windows (`mac-and-windows`), deciding what to prove (`executing`) or how acceptance runs (`executing`'s user-acceptance-testing).
 ---
 
 A Boat sandbox is a Linux VM that starts in seconds and holds nothing from this workspace. A result there shows what someone starting from nothing gets, not what this machine happens to have installed.
