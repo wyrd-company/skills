@@ -35,7 +35,7 @@ This is our standard for repository folders. Repository folders:
 - Are created in a [project folder](#project-folders)
 - Has a T3 Code project named after the repository name using the repos icon when available or a chosen built-in icon/emoji.
 
-Each GitHub repository is setup in a repository folder in one workspace only.
+Each GitHub repository is set up in a repository folder in one workspace only, and changes to it are made from that workspace (see the [executing skill](../../executing/SKILL.md#scope-and-authority)).
 
 The _contents_ of every repository must follow the [current standard](repository.md).
 
@@ -151,4 +151,4 @@ The project folder is `.skills/` because its sibling `skills/` may be a reposito
 
 After editing an overlay, run `skills sync`. It updates the clean base clone at `~/.local/share/skills/base`, builds the base followed by `/skills/`, then each existing `/workspace/*/.skills/` in project-path order, and publishes the shared view. Every project's overlay is included, so keep each rule scoped to its project. The [standards skill](../SKILL.md) gives the order of precedence when instructions conflict.
 
-Codex and Pi read `~/.agents/skills/`, a generated real directory. Claude Code's per-skill links point into that same view. Each sync replaces edits to the view, including edits through Claude's links. Make shared skill changes in worktrees of `~/.local/share/skills/base`, keeping its `main` clean for fast-forward updates; make local changes in the overlay folders above. The dotfiles' [Skills guide](https://github.com/wyrd-company/workspace-dotfiles/blob/main/docs/skills.md) owns sync discovery, publication, failure recovery and migration.
+Codex and Pi read `~/.agents/skills/`, a generated real directory. Claude Code's per-skill links point into that same view. Each sync replaces edits to the view, including edits through Claude's links. Treat `~/.local/share/skills/base` as a sync-managed checkout: make shared skill changes from the workspace that owns the skills repository (see [Work in another workspace](../../executing/references/other-workspaces.md)), and make local changes in the overlay folders above. The dotfiles' [Skills guide](https://github.com/wyrd-company/workspace-dotfiles/blob/main/docs/skills.md) owns sync discovery, publication, failure recovery and migration.
