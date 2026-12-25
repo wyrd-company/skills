@@ -10,6 +10,7 @@ Use this skill to carry work from an agreed goal through verification, review ha
 | [User-acceptance testing](references/user-acceptance-testing.md) | Exercising the user's path and gathering evidence for acceptance |
 | [Review rounds](references/review-rounds.md) | Checking review verdicts and settling findings |
 | [Closing and merging](references/closing-and-merging.md) | Handling a review that closes during work and merging when authorized |
+| [Work in another workspace](references/other-workspaces.md) | Opening a thread in the owning workspace's T3 environment and project when work targets a repository outside this workspace |
 | [Blocked work](assets/blocked.md) | Template for handing off work that needs help to proceed |
 | [Handoff](assets/handoff.md) | Templates for the first handoff and subsequent review rounds |
 
