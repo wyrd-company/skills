@@ -182,11 +182,11 @@ Note the target branch for the PR: Epics often use an epic branch as the target.
 
 Use a conventional commit-style PR title. When the repository's documentation specifies a different title convention, follow that convention.
 
-Open the review on the surface [surfaces](../review/references/surfaces.md#which-surface) allows. Use a [GitHub pull request](#open-a-github-pull-request) unless the work is a security fix or the operator approved another surface. The reviewer rejects any other surface. When no allowed surface is open to you, stop and ask the operator.
+Open the review on the surface [surfaces](../review/references/surfaces.md#which-surface) allows. Use a [GitHub pull request](#open-a-github-pull-request) unless the work is a security fix or the operator approved another surface. The reviewer rejects any other surface. When no allowed surface is open to you, stop and ask the operator. Do not choose another surface yourself.
 
 ### Open a GitHub pull request
 
-Push the branch with `git` and open the pull request with `gh pr create` so GitHub uses the agent's GitHub App. In T3 Code, call `link_pull_request` with the full URL that `gh` returns. Never use the `t3-code` MCP server's `pull_request_create` tool. It can open the pull request as the operator, who then cannot approve it. This is the operator's explicit request to use the GitHub CLI for creation whenever T3 Code says to prefer its pull request tools unless the user asks otherwise.
+Push the branch with `git` and open the pull request with `gh pr create` so GitHub uses the agent's GitHub App. In T3 Code, call `link_pull_request` with the full URL that `gh` returns. Never use the `t3-code` MCP server's `pull_request_create` tool. It can open the pull request as the operator, who then cannot approve it. T3 Code says to prefer its pull request tools unless the user asks otherwise. For every pull request you open, the operator explicitly requests `gh pr create`.
 
 ### Independent review
 
