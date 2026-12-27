@@ -10,11 +10,11 @@ An answer page is an interactive HTML page that a person decides on. It turns th
 
 ## When a page earns its place
 
-Use the first of these that fits:
+When the person asks for a page, build one, however few the questions. Otherwise use the first of these that fits:
 
-1. **A question in your reply,** when there are one or two questions, or when each answer decides what you ask next and you have to think in between.
-2. **The harness's question prompt,** when it has one and there are a few separate questions, each with a few short options.
-3. **An answer page,** when the person asks for one, or when any of these is true:
+1. **A question in your reply,** when there are one or two questions that can be judged from words alone, or when each answer decides what you ask next and you have to think in between.
+2. **The harness's question prompt,** when it has one and there are a few separate questions, each with a few short options that can be judged from words alone.
+3. **An answer page,** when any of these is true:
    - the same question applies to many items;
    - they have to see, compare or try the thing to judge it;
    - the answer is itself a structure: an order, a grouping, a split, a set of values, or marks on a text or a diagram;
@@ -24,7 +24,7 @@ Ask only what is the person's to decide. [Executing](../executing/SKILL.md#when-
 
 ## Design the answer first
 
-Before you write any HTML, write the text you want back to a file, `answer.md`, beside where the page will go. Fill it in with one plausible set of answers: some decided, one left blank, one with a note. Then read it as the agent that receives it, with nothing else to go on. If that agent would have to ask again before acting, change the questions. You build the page to produce this file, and check it against it.
+Before you write any HTML, write the text you want back to a file, `answer.md`, beside where the page will go. Fill it in with one plausible set of answers that uses every kind of answer the questions allow, such as a choice, a blank, an "Other" and a note. Then read it as the agent that receives it, with nothing else to go on. If that agent would have to ask again before acting, change the questions. You build the page to produce this file, and check it against it.
 
 Then settle, for each question:
 
@@ -70,7 +70,9 @@ Read [Interactions](references/interactions.md) before you choose. It says when 
 - **Markdown is the default.** Use fenced YAML or JSON when a program reads the result, or when the values nest.
 - **It includes the reasons behind a value** when the value alone loses them: "compact spacing, 4px" tells you more than `4`.
 
-The person can take the text at any point, finished or not. Show it on the page as they will paste it, in a selectable box beside a copy button, and rebuild it on every change so it can never be out of date. In a deck or a questionnaire it is the last step, after a review of the answers with a way back to each one.
+Show the text on the page as they will paste it, in a selectable box beside a copy button, and rebuild it on every change so it can never be out of date. In a deck or a questionnaire it is the last step, after a review of the answers with a way back to each one.
+
+The text is an answer to act on, blanks and all. When a page takes more than a few minutes, add a second button, "Save for later", whose text opens with "Not finished: act on nothing, and show me the page again with these answers". Without that line, a person's saved progress reads exactly like their decision.
 
 ## Build
 
@@ -88,8 +90,8 @@ In T3 Code, read [T3 Code](references/t3-code.md) before you build: its inline f
 
 Use the page as the person will, before they do:
 
-- **Answer it.** Fill it with a mix of answers: a preset left alone, a preset changed, an "Other", an item left blank, and a note holding a line break, quotation marks and a backtick. Compare the whole text it produces with `answer.md`.
-- **Start from empty and from complete.** Both give a sensible text.
+- **Answer it as `answer.md` does.** Enter the same answers through the controls, with a line break, quotation marks and a backtick in a note. The whole text it produces matches the file.
+- **Put it in every other state it can reach,** and read the text of each: untouched, fully answered, a preset kept and a preset changed, a bulk action and its undo, saved for later. Skip a state the page does not have: a ranking has no blank.
 - **Look at it** at phone and desktop widths, in light and dark, at its fullest state as well as its first.
 - **Check the console** for errors.
 
@@ -97,12 +99,13 @@ Use the page as the person will, before they do:
 
 Say in a sentence what you need decided and that they paste the text back. The page carries the rest.
 
-The answers live only in the open page, and a reload clears them. When a page takes more than a few minutes, tell the person that they can copy a partial answer and paste it. Then continue from it: render the page again with those answers filled in and marked as theirs.
+The answers live only in the open page, and a reload clears them. When the page has "Save for later", say so: they paste that text when they want to go on.
 
 ## When the answer comes back
 
-1. **Read it against what you asked.** Every item is accounted for: decided, left at your preset, or undecided.
-2. **Compare each note with the facts.** When a note shows that the person had something else in mind, stop on that item, tell them what it is, and ask again. Carry on with the others.
-3. **Leave undecided items alone,** and list them in your reply.
-4. **Act within what was chosen.** A choice on a page authorizes what its option said, and nothing wider. An action that cannot be undone still follows [executing](../executing/SKILL.md#when-to-decide-and-when-to-ask).
-5. **Record the decisions** where the work keeps them, with the person's notes in their own words.
+1. **When it opens with "Not finished", act on nothing.** Render the page again with those answers filled in and marked as theirs.
+2. **Read it against what you asked.** Every item is accounted for: decided, left at your preset, or undecided.
+3. **Compare each note with the facts.** When a note shows that the person had something else in mind, stop on that item, tell them what it is, and ask again. Carry on with the others.
+4. **Leave undecided items alone,** and list them in your reply.
+5. **Act within what was chosen.** A choice on a page authorizes what its option said, and nothing wider. An action that cannot be undone still follows [executing](../executing/SKILL.md#when-to-decide-and-when-to-ask).
+6. **Record the decisions** where the work keeps them, with the person's notes in their own words.

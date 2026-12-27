@@ -24,7 +24,7 @@ For a page with more than one figure, write the outline first. List each section
 - **Label every control,** make it reachable by keyboard, and make it respond visibly.
 - **Lay it out for desktop and mobile widths.** Figures scroll sideways on narrow screens instead of shrinking until they are unreadable.
 - **Follow the [interface standard](../../standards/references/interface.md)** for layout, type, colour and motion. When the page mocks part of a product, use that product's look as its `DESIGN.md` records it.
-- **Label variants `A`, `B`, `C`...** so the reader can answer with a letter. When the answer is more than a letter, build the page with [asking](../../asking/SKILL.md). Keep one file across rounds, so the URL stays the same.
+- **Label variants `A`, `B`, `C`...** so the reader can answer with a letter. When the page itself collects the reader's decisions and gives them back as text, build it with [asking](../../asking/SKILL.md). Keep one file across rounds, so the URL stays the same.
 
 ## Check
 

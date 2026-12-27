@@ -47,10 +47,12 @@ The frame passes T3 Code's own shortcuts on to T3 Code, and Escape as well, unle
 
 ## Check it
 
-`html_preview` takes a picture and returns the console, but you cannot click in it. Drive the page from a script instead. Write the steps in a second file that answers the page through its own controls and logs the text, and preview the two together:
+`html_preview` takes a picture and returns the console, but you cannot click in it. Drive the page from a script instead. Write the steps in a second file that answers the page through its own controls and checks the text against `answer.md`, and preview them together:
 
 ```sh
-cat page.html drive.html > check.html
+{ cat page.html drive.html
+  printf '<script>compare(%s)</script>' "$(jq -Rs . answer.md | sed 's/</\\u003c/g')"
+} > check.html
 ```
 
 ```html
@@ -61,16 +63,24 @@ cat page.html drive.html > check.html
     field.value = text;
     field.dispatchEvent(new Event("input", { bubbles: true }));
   };
-  const report = (name) => {
-    const text = document.querySelector("#answers").value;
-    for (let i = 0; i < text.length; i += 450) console.log(`${name} ${i}:\n${text.slice(i, i + 450)}`);
+  const answers = () => document.querySelector("#answers").value.trimEnd();
+  const compare = (file) => {
+    const [got, want] = [answers(), file.trimEnd()];
+    if (got === want) return console.log(`Matches answer.md, ${got.length} characters`);
+    let at = 0;
+    while (got[at] === want[at]) at += 1;
+    console.log(`Differs at ${at} of ${got.length}\nwant: ${want.slice(at, at + 150)}\ngot: ${got.slice(at, at + 150)}`);
   };
-  // Answer through the controls, then:
-  report("mixed");
+  const report = (from = 0) => {
+    const text = answers();
+    console.log(`Showing ${from} to ${Math.min(from + 6750, text.length)} of ${text.length} characters`);
+    for (let i = from; i < Math.min(from + 6750, text.length); i += 450) console.log(text.slice(i, i + 450));
+  };
+  // Enter the answers of answer.md through the controls here.
 </script>
 ```
 
-`html_preview` cuts each console message at 500 characters and returns only the first 20, which is why `report` logs in pieces. Check one long text in each preview.
+`html_preview` cuts each console message at 500 characters and returns only the first 20, so a long text never comes back whole. `compare` checks all of it inside the page and logs one line. For the other states, there is no file to compare with: leave the `compare` line out and call `report()`, then preview again with `report(6750)` when the text is longer.
 
 The preview is a page of its own, not the sandboxed frame, and the two differ in both directions. Storage works in the preview and fails in the thread. Copying fails in the preview, where no person has clicked, and works in the thread. So a clean preview does not show that a blocked feature is safe, and the copy fallback appearing there is not a fault.
 
