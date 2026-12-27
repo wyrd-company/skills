@@ -1,7 +1,7 @@
 ---
 name: reporting
 description: >
-  Use when someone asks you to explain something, walk them through code or a change, or write a report, brief, summary, presentation or deck. Covers fitting the form to the reader and the question, choosing visuals, checking claims and figures, and delivery: in the thread, Postplan, a page served from this workspace, Discord and the public assets bucket. Not for a pull request's handoff (`executing`), a design document (`designing`), or documentation that ships with a repository (`standards`).
+  Use when someone asks you to explain something, walk them through code or a change, or write a report, brief, summary, presentation or deck. Covers fitting the form to the reader and the question, choosing visuals, checking claims and figures, and delivery: in the thread, Postplan, a page served from this workspace, Discord and the public assets bucket. Not for a page the person answers on (`asking`), a pull request's handoff (`executing`), a design document (`designing`), or documentation that ships with a repository (`standards`).
 ---
 
 # Reporting
@@ -46,7 +46,7 @@ Read the reference for the case in front of you:
 - **Proposing a change:** Read [Change proposals](references/change-proposals.md) for how to describe each candidate and state how strongly you recommend it.
 - **A report or brief for someone outside the work:** [Briefs](references/briefs.md) covers the structure of a brief and what a manager needs from it.
 - **A diagram that has to stand on its own:** [Diagrams](references/diagrams.md) covers choosing the type and keeping it legible.
-- **An interactive page:** [Interactive pages](references/interactive.md) covers when interactivity earns its place and how to build the page.
+- **An interactive page:** [Interactive pages](references/interactive.md) covers when interactivity earns its place and how to build the page. When the person has to hand decisions back from the page, use [asking](../asking/SKILL.md).
 - **A presentation or deck:** [Decks](references/decks.md) covers the deck source and its build script.
 
 ## Delivery

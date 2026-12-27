@@ -79,6 +79,7 @@ When you do ask, make the question cheap to answer:
 - Test any claim the question rests on first, and quote the result. The answer will be built on the claim, so an untested claim becomes the contract.
 - Trace each option through every rule and document it touches, found by search and not from memory, and state what each option changes. A person can only rule on the consequences you show.
 - Give your recommendation.
+- When there are many decisions, or they have to be seen to be judged, [asking](../asking/SKILL.md) covers a page the person answers on.
 
 ### Updating a pushed pull request branch
 
