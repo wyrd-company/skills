@@ -6,7 +6,7 @@ Read this on every pass of an epic whose **Pattern** section names Arena. Gladia
 
 1. The pass dispatches every gladiator, each on its own branch from the epic head, with the model and effort its task sets.
 2. Each gladiator delivers its candidate on its branch, and closes its task. The judging is its review, so a candidate is neither reviewed nor merged on its own.
-3. Once every gladiator is `done`, the pass opens a draft pull request for each candidate into the epic branch, and starts the judging.
+3. Once every gladiator is `done`, the pass opens a draft pull request for each candidate and starts the judging. For each one, follow [Open a GitHub pull request](../../executing/SKILL.md#open-a-github-pull-request) and use `gh pr create --draft` with the epic branch as the base.
 4. The judges grade the candidates, and their verdicts are combined into one ruling, logged on the epic task.
 5. The pass dispatches the synthesis task with the ruling. The synthesis releases for review and merges like any child.
 6. Once it has merged, the pass closes the candidate pull requests with a link to the synthesis, deleting their branches, and the epic goes to acceptance.
