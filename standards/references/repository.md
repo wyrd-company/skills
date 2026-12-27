@@ -1,6 +1,6 @@
 # Repository
 
-Read this when creating a repository, adding or reviewing one of the files every repository has, or bringing a repository or a fork up to the standard. It applies to every git repository we own, public and private. The repository's own `AGENTS.md` and docs win over it for that repository.
+Read this when creating a repository, adding or reviewing one of the files every repository has, setting up versioning, or bringing a repository or a fork up to the standard. It applies to every git repository we own, public and private. The repository's own `AGENTS.md` and docs win over it for that repository.
 
 Most files below have a template in [`assets/repository/`](../assets/repository/). Copy it to the path in the table, and fill in every `{slot}`. In a Markdown template, the `<!-- -->` comments tell whoever fills it in what each section holds, and when to leave one out. A finished Markdown file has no `{slot}` and no `<!-- -->` comment left from its template. A configuration template keeps its comments, drops the lines and tasks that do not apply to the repository, and has no `{slot}` left.
 
@@ -132,6 +132,14 @@ Start from the ignore file for the repository's stack in [github/gitignore](http
 | `LICENSES/` | Third-party licenses |
 | `DESIGN.md` | A product's visual language, as [designing](../../designing/references/interface.md#the-visual-language) describes |
 | `CHANGELOG.md` | The release history, written by the release tooling. Nobody edits it by hand. |
+
+## Release tags
+
+Write primary release tags without a `v` prefix. Use `{version}` for the repository's main product and `{id}@{version}` for every other release unit, where `{id}` is the release unit's ID and `{version}` is its version. The version number already identifies itself, so omitting `v` keeps tags visually simple and removes a parsing step.
+
+When an ecosystem requires a `v` prefix, add a second tag with that prefix, as for Go modules. In Intentional's `.intentional/config.yml`, use `role: primary` for the main tag and `role: projection` for the additional tag.
+
+For projects we do not own, keep their existing tags.
 
 ## Forks
 
