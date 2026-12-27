@@ -135,9 +135,9 @@ Start from the ignore file for the repository's stack in [github/gitignore](http
 
 ## Release tags
 
-Write primary release tags without a `v` prefix. Use `{version}` for the repository's main product and `{id}@{version}` for every other release unit, where `{id}` is the release unit's ID and `{version}` is its version. The version number already identifies itself, so omitting `v` keeps tags visually simple and removes a parsing step.
+Write each release unit's main tag without a `v` prefix. Use `{version}` for the repository's main product and `{id}@{version}` for every other release unit, where `{id}` is the release unit's ID and `{version}` is its version. The version number is clear on its own, so omitting `v` keeps tags visually simple and removes a parsing step.
 
-When an ecosystem requires a `v` prefix, add a second tag with that prefix, as for Go modules. In Intentional's `.intentional/config.yml`, use `role: primary` for the main tag and `role: projection` for the additional tag.
+Use a `v` prefix only when the ecosystem requires it, and then on a second tag, as for Go modules. In Intentional's `.intentional/config.yml`, put each tag's pattern in `template` and use `role: primary` for the main tag and `role: projection` for the second tag.
 
 For projects we do not own, keep their existing tags.
 

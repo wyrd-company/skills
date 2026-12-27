@@ -18,7 +18,7 @@ The rules our work is held to. The agent doing the work follows them, and the ag
 | [references/dependencies.md](references/dependencies.md) | Dependency and infrastructure management, including build versus adopt, vetting, vendoring and forking, pinning, updating, reviewing and pruning |
 | [references/dependency-security.md](references/dependency-security.md) | Release cooldowns, install-script policy, vulnerability and license audits, and their enforcement |
 | [references/devcontainer-features.md](references/devcontainer-features.md) | How Dev Container Features are built, supervised with s6-overlay, documented, released and tested in any repository |
-| [references/repository.md](references/repository.md) | What every repository holds: its README, `AGENTS.md`, `CONTRIBUTING.md`, license, automation with Task and Lefthook, configuration and layout, and how a fork is treated |
+| [references/repository.md](references/repository.md) | What every repository holds: its README, `AGENTS.md`, `CONTRIBUTING.md`, license, automation with Task and Lefthook, configuration, layout, release tags, and how a fork is treated |
 | [assets/repository/](assets/repository/) | Templates for those files |
 | [references/workspace.md](references/workspace.md) | How the workspace environment is provisioned and configured, including local extensions and workspaces on forks |
 
