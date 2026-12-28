@@ -18,7 +18,7 @@ conversations open 'xolotl/devcontainer/garden/codex/0123' --at 41
 - **Ask in a sentence, and name what you know:** the file, the command, the exact words of the error. The first finds other wordings, the second finds the place.
 - **When the first ten do not answer, ask again in other words before you narrow.** Then narrow with `--since`, `--until`, `--workspace` or `--harness`.
 - **Look for the output of a command with `--kind tool_result`.** A search without `--kind` leaves out tool calls, their results and reasoning. Use the words that the output has, as these are not searched by meaning.
-- **Read a `Note:` line.** It says that the answer came from keywords alone, and why. Such an answer misses other wordings, so ask again with the words that the conversation is likely to have.
+- **Read a `Note:` line.** It says what the search left out, and why. An answer from keywords alone misses other wordings, so ask again with the words that the conversation is likely to have. When the question had too many different words, ask again with the few that matter.
 
 When the command is not installed or cannot reach the store, say so in your report and go on with the repository, the issues and memory. `workspace-tools` lists it where it is installed.
 
