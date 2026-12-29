@@ -1,7 +1,6 @@
 ---
 name: catch-up
-description: >
-  Use when an operator asks to catch up or catch them up on an existing thread, branch, task or pull request, or wants to resume an older thread and decide whether its work is still needed. Covers checking live repository, GitHub and task state, deciding whether to drop or continue, closing and cleaning up obsolete work, checking conceptual fit before rebasing, and writing a scannable status summary. Not for ongoing implementation work (`executing`), claiming or logging active kanban-md tasks (`task-ownership`), writing standalone explanations or briefs (`reporting`), general resource teardown (`ledger`), or raising and replying on outside projects (`upstream`).
+description: Use only when an operator uses the phrase `catch me up`.
 ---
 
 # Catch Up
