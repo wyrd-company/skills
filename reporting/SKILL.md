@@ -1,7 +1,7 @@
 ---
 name: reporting
 description: >
-  Use when someone asks you to explain something, walk them through code or a change, or write a report, brief, summary, presentation or deck. Covers fitting the form to the reader and the question, choosing visuals, checking claims and figures, and delivery: in the thread, Postplan, a page served from this workspace, Discord and the public assets bucket. Not for a page the person answers on (`asking`), a pull request's handoff (`executing`), a design document (`designing`), or documentation that ships with a repository (`standards`).
+  Use when someone asks you to explain something, walk them through code or a change, or write a report, brief, summary, presentation or deck. Covers fitting the form to the reader and the question, choosing visuals, checking claims and figures, and delivery: in the thread, Postplan, a page served from this workspace, Discord and the public assets bucket. Not for a page the person answers on (`asking`), catching up on an older thread (`catch-up`), a pull request's handoff (`executing`), a design document (`designing`), or documentation that ships with a repository (`standards`).
 ---
 
 # Reporting
