@@ -23,5 +23,5 @@ Formats and tools the skill uses, rather than drew on:
 |---|---|---|
 | [cli/cli](https://github.com/cli/cli) (`gh`) | MIT | Reading live pull requests, issues, CI and review state, and closing or commenting on organization-owned items. |
 | [antopolskiy/kanban-md](https://github.com/antopolskiy/kanban-md) | MIT | Inspecting, logging and archiving standalone task records. |
-| `ledger` (`workspace-dotfiles`) | Ours | Listing, handing off and cleaning up thread-acquired resources, worktrees and branches. |
+| `ledger` (`workspace-dotfiles`) | MIT | Listing, handing off and cleaning up thread-acquired resources, worktrees and branches. |
 | [T3 Code](https://github.com/pingdotgg/t3code): `t3_thread_read`, `unwatch_pull_request`, `t3_thread_organize` | MIT | Reading compacted thread history, stopping pull-request watches, and settling a thread after a clean Drop. |
