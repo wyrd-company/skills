@@ -45,7 +45,7 @@ Our November 2026 skills drafts supplied the five patterns and how to run them, 
 | --- | --- | --- |
 | [kanban-md](https://github.com/antopolskiy/kanban-md) | MIT | Task boards, dependencies, claims and activity logs |
 | [T3 Code](https://github.com/wyrd-company/t3code) | MIT | Orchestrator sessions and pass schedules |
-| [Broam](https://github.com/wyrd-company/broam) | Apache-2.0 | Starts within the epic's budget, and the report of its end |
+| [Broam](https://github.com/wyrd-company/broam) | Apache-2.0 | Starts within the budget that pays for the epic |
 | [Vector](https://github.com/vectordotdev/vector) | MPL-2.0 | Filtering and publishing board events |
 | [Trowel](https://github.com/wyrd-company/trowel) | Apache-2.0 | Relaying GitHub and board events |
 | [NATS](https://github.com/nats-io/nats-server) | Apache-2.0 | Event subjects, streams and durable consumers |

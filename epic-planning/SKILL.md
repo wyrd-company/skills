@@ -4,14 +4,15 @@ description: >
   Use when work needs more than one task. Covers the patterns an epic can run on (arena, chain, map-reduce, project, swarm) and what a planned epic delivers: its board, tasks, issues and GitHub project. Not for ordering the units of a single task (`executing`) or running an epic (`epic-orchestration`).
 ---
 
-An epic is work that needs more than one task. As the planner you do not do the work. You choose the pattern or patterns the epic will run on, set up the conditions for it and for the agent that orchestrates it, and hand it over.
+An epic is work that needs more than one task. In this skill and in `epic-orchestration`, "the epic" is the work on one board. The initiative that it serves is the **operator's epic**, which [budgets](../budgets/SKILL.md) describes and which can take several boards. As the planner you do not do the work. You choose the pattern or patterns the epic will run on, set up the conditions for it and for the agent that orchestrates it, and hand it over.
 
 ## The goal comes first
 
 The operator sets the goal, through the issues, the prompt or the skills. You decide how to split, sequence and coordinate the work. Plan from the agreed requirements and any approved design: do not add requirements, expand scope or make new design decisions without the operator's permission. Once those inputs are sufficient, plan and proceed: the plan does not need approval unless the issue or the operator asked to review it.
 
 - The goal is defined by selected GitHub issues, or by a clearly defined goal in the prompt. Issues when we know what needs to be built; the prompt when the epic is finding that out.
-- A bar is set for the epic as a whole, for each issue, or both. Refuse an epic without a bar: tell the operator what is missing.
+- A bar is set for the epic as a whole, for each issue, or both. When only the outcomes are agreed, plan the early deliverable that makes them exact, such as a prototype, with the operator's judgement of it, and leave the work that depends on the answer unplanned until then. Refuse an epic that has neither a bar nor outcomes: tell the operator what is missing.
+- The plan names what the work belongs to: an operator's epic, standing work or personal work. Look for it in the prompt, the issues, this thread's group and, when you have the tool, `show_budget`. When it belongs to none of them, [suggest an operator's epic](../budgets/SKILL.md#suggest-an-epic) and go on planning.
 - When a goal is a user-facing need, the issue states the problem apart from any solution, the invariants every solution must keep, the requirements and observable success criteria, and one end-to-end acceptance scenario from the user's point of view. If any of these is missing, the goal is not clear yet: return it to design with the operator ([framing](../designing/references/framing.md)) instead of inferring it from the request.
 - If a missing or unresolved design decision blocks planning, tell the operator what is missing and why it matters. Start the [design process](../designing/SKILL.md) with them. Leave the affected work unplanned until the decision is approved; do not fill the gap in the plan or its tasks.
 
@@ -40,7 +41,7 @@ Use one or more of these to shape the epic. Each reference says when to choose t
 - **The issues, ready.** Each issue states its goal and its bar.
 - **The GitHub project.** People follow an epic on GitHub, not on the board. For an epic with one issue, that issue is what they follow. For several issues, use an existing GitHub project or create one for the epic. The orchestrator keeps it current.
 - **The acceptance plan.** When the issues call for [user-acceptance testing](../executing/references/user-acceptance-testing.md), decide where it happens before the epic starts: at the earliest points where a user can accept part of the work, such as a prototype or the first end-to-end slice, as a goal of that task or a task of its own; otherwise as the review stage of the epic task. The final acceptance covers the combined result, not only its parts.
-- **The estimate,** when you have Broam's tool `send_estimate`: read [Estimate](references/estimate.md) once the children are written.
+- **The estimate,** when you have Broam's tool `show_budget`: read [Estimate](references/estimate.md) once the children are written.
 - **The release plan.** When the epic includes publication, read [Release](references/release.md) to plan authority, the input that ships and the publication gate.
 
 In an epic of any size, the merge from the epic branch into the default branch is too large to review line by line. Quality rests on the review of each child into the epic branch. The final merge checks the combined result: the full checks on the merged state, acceptance, and that nothing reached the epic branch unreviewed. Plan for that: every child gets its own review, and the acceptance plan covers the whole.

@@ -13,6 +13,7 @@ If you do not know why the work has been requested, you cannot make good decisio
 - Why is the work being performed?
 - What is the definition of done?
 - How will the output be used, and by whom?
+- Does it belong to an operator's epic, to standing work that recurs, or to neither? When you have Broam's tool `show_budget`, make your thread count there, as [budgets](../budgets/SKILL.md) says.
 
 The GitHub issue, when there is one, answers these questions; otherwise the operator's prompt has to carry the context. A task is a ticket to do work, not what, why, or how that allows you to understand. The task may provide additional detail on how to measure done but you should not need it to understand.
 

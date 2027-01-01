@@ -22,7 +22,7 @@ Each pass:
 3. For each step the record shows, read the reference below that covers it, and take every step the record settles.
 4. Escalate every step that needs judgment.
 5. Check how the next actionable transition will wake a pass. When no verified event route or tracked completion covers it, size a temporary backstop to when you expect the transition. Record why it is active and when to restore the normal interval.
-6. When you have Broam's tool `send_estimate`, and a task was finished, added or dropped since the estimate in the epic's log was last sent, [send it again](../epic-planning/references/estimate.md#as-the-epic-runs).
+6. When the epic's log has an estimate, and a task was finished, added or dropped since it was last brought up to date, [do so](../epic-planning/references/estimate.md#as-the-epic-runs).
 7. Log what you did on the epic task. Publish board changes as below, then stop. A pass that finds nothing to do writes nothing because its writes can wake a pass.
 
 For a Git-backed board, name who publishes board changes before dispatching children. Before ending a pass that changed the board, ensure the owner commits and pushes those changes. Coordinate the snapshot with other writers and reconcile remote changes before pushing. Check the snapshot includes the affected task files, both paths of any rename, and the corresponding activity entries.

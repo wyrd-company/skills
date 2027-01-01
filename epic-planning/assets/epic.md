@@ -6,6 +6,10 @@
 
 {The bar for the epic as a whole, when the issues do not each set one.}
 
+## Belongs to
+
+{The operator's epic: its name, its outcomes or a link to them, its budget ID in Broam, and its thread group's id, name and icon. Or the type of standing work, or the operator whose personal work it is. Or the operator's epic that you suggested, and that it is not approved yet.}
+
 ## Pattern
 
 {The pattern or patterns, and what the orchestrator needs to run them that is specific to this epic. Each pattern's reference says what to add here.}
@@ -16,7 +20,7 @@
 
 ## Authority
 
-{What the operator delegated to the epic: merging into the epic branch, merging into the default branch, releasing. Leave out what was not delegated.}
+{What the operator delegated to the epic: merging into the epic branch, merging into the default branch, releasing, deciding that the outcomes of the operator's epic are met. Leave out what was not delegated.}
 
 ## Acceptance
 
