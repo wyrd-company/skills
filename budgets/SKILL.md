@@ -4,7 +4,7 @@ description: >
   Use when you plan, start, launch, label or end work in a workspace that shares its coding-agent subscriptions through Broam (you have tools such as `show_budget`), when you start recurring work, or when an operator's initiative looks finished. Covers the operator's epics, standing work and personal work, making a thread count for the right budget, suggesting an epic or a type of work, and ending an epic. Not for planning tasks (`epic-planning`), running them or asking Broam for a start (`epic-orchestration`).
 ---
 
-Operators and agents share one picture of what work there is and what matters. Anyone may suggest a change to it, and it changes when an operator approves. A suggestion never holds up work: make it, then carry on with the work as it counts today.
+Operators and agents share one picture of what work there is and what matters. Anyone may suggest a change to it, and it changes when an operator approves. A suggestion never holds up work: make it, then carry on with the work as it counts today. When the operator dismisses a suggestion, ask why and record the answer as an observation in memory, tagged `budgets`.
 
 ## What work belongs to
 
@@ -45,8 +45,6 @@ When work that needs more than one task belongs to no operator's epic, no standi
 - its share of the week, which is a first guess until there is an estimate, and which budget or Unassigned gives it, from `show_budget` with `all`.
 
 When the operator approves, put this thread in the new group first, because a group exists only once a thread is in it. Then tell them the steps, which only a person can do: on Broam's **Budgets** page, press **Add budget**, tick the group under **Covers**, enter the name and the share, and press **Add budget** again. Afterwards, [check](#make-a-thread-count-for-its-work) the thread.
-
-When the operator dismisses a suggestion, ask why and record the answer as an observation in memory, tagged `budgets`.
 
 ## End an epic
 
